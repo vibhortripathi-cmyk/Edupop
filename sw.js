@@ -1,4 +1,4 @@
-const CACHE_NAME = "edupop-v1";
+const CACHE_NAME = "edupop-v2";
 const ASSETS = [
   "/Edupop/",
   "/Edupop/index.html",
