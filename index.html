@@ -78,6 +78,9 @@
     ::-webkit-scrollbar-track { background: rgba(99, 102, 241, 0.06); }
     ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.25); border-radius: 9999px; }
   </style>
+  <!-- PWA Manifest & Theme Color -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6366f1">
 </head>
 <body class="text-slate-800 flex flex-col">
 
@@ -3168,6 +3171,14 @@
         else if (p2KeysB.indexOf(key) !== -1) handleSplitAnswer(2, p2KeysB.indexOf(key));
       });
     });
+  </script>
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js");
+      });
+    }
   </script>
 </body>
 </html>
