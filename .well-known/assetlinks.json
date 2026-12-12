@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.vibhortripathi_cmyk.edupop",
+      "sha256_cert_fingerprints": [
+        "58:DB:9C:A1:FE:12:A7:48:11:07:C0:FD:80:CC:3A:AE:6E:94:E6:9E:00:87:88:36:C4:D3:5A:E4:26:FE:39:D6"
+      ]
+    }
+  }
+]
