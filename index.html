@@ -6,16 +6,19 @@
   <title>Edupop — CBSE Classes 1–8 Interactive Quiz</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f3f6fc;
       --card: #ffffff;
-      --primary: #3b49df;
-      --primary-dark: #2835b8;
-      --accent: #00a878;
+      --primary: #3949ab;
+      --primary-dark: #283593;
+      --accent: #00897b;
+      --accent-soft: #e0f2f1;
       --warn: #d97706;
+      --warn-soft: #fef3c7;
       --danger: #dc2626;
-      --text: #182032;
-      --muted: #5a657d;
-      --border: #dfe5f2;
+      --danger-soft: #fee2e2;
+      --text: #151c2c;
+      --muted: #55607a;
+      --border: #dce3f2;
       --radius: 16px;
     }
 
@@ -34,27 +37,49 @@
     }
 
     .app {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
-    header {
-      background: linear-gradient(135deg, var(--primary), #6c5ce7);
-      color: #fff;
+    .topbar {
+      background: linear-gradient(135deg, #283593, #5c6bc0);
+      color: #ffffff;
       padding: 20px 22px;
       border-radius: var(--radius);
       margin-bottom: 16px;
-      box-shadow: 0 10px 25px rgba(59, 73, 223, 0.18);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 24px rgba(40, 53, 147, 0.18);
     }
 
-    header h1 {
+    .topbar h1 {
       font-size: 1.5rem;
-      margin-bottom: 4px;
+      letter-spacing: -0.01em;
     }
 
-    header p {
-      font-size: 0.92rem;
+    .topbar p {
+      font-size: 0.9rem;
       opacity: 0.92;
+      margin-top: 3px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
     }
 
     .card {
@@ -63,19 +88,19 @@
       border-radius: var(--radius);
       padding: 20px;
       margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(24, 32, 50, 0.05);
+      box-shadow: 0 4px 14px rgba(21, 28, 44, 0.05);
     }
 
     .controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 12px;
       margin-bottom: 14px;
     }
 
     label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -87,13 +112,13 @@
       width: 100%;
       padding: 11px 14px;
       border-radius: 12px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 600;
     }
 
     select {
       border: 1px solid var(--border);
-      background: #fff;
+      background: #ffffff;
       color: var(--text);
     }
 
@@ -103,22 +128,31 @@
       transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
     }
 
-    button:active {
-      transform: scale(0.99);
+    button:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .btn-primary {
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--primary-dark);
     }
 
     .btn-secondary {
-      background: #eef1fc;
+      background: #e8ecfc;
       color: var(--primary-dark);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #dce2fa;
     }
 
     .btn-ghost {
@@ -127,15 +161,33 @@
       color: var(--muted);
     }
 
-    .stats-bar {
+    .btn-ghost:hover:not(:disabled) {
+      background: #f8faff;
+      color: var(--text);
+    }
+
+    .meta-bar {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.88rem;
-      color: var(--muted);
       padding-top: 12px;
       border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .meta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-actions button {
+      width: auto;
+      padding: 6px 12px;
+      font-size: 0.8rem;
     }
 
     .badge-row {
@@ -154,9 +206,14 @@
       color: var(--primary-dark);
     }
 
-    .badge.type {
-      background: #e6f7f1;
-      color: #046c4e;
+    .badge.format {
+      background: var(--accent-soft);
+      color: #005b52;
+    }
+
+    .badge.chapter {
+      background: #f3f4f6;
+      color: #374151;
     }
 
     .statement-box {
@@ -164,16 +221,16 @@
       border-left: 4px solid var(--primary);
       padding: 12px 14px;
       border-radius: 10px;
-      margin: 12px 0 16px;
-      font-size: 0.96rem;
+      margin: 10px 0 14px;
+      font-size: 0.95rem;
       line-height: 1.5;
     }
 
     .statement-box p + p {
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
-    .q-text {
+    .question-prompt {
       font-size: 1.12rem;
       font-weight: 700;
       line-height: 1.45;
@@ -188,7 +245,7 @@
 
     .option-btn {
       text-align: left;
-      background: #f9fafe;
+      background: #fafbff;
       border: 1.5px solid var(--border);
       color: var(--text);
       padding: 13px 15px;
@@ -198,49 +255,49 @@
 
     .option-btn:hover:not(:disabled) {
       border-color: var(--primary);
-      background: #f2f4ff;
+      background: #f1f4ff;
     }
 
     .option-btn.correct {
-      background: #e7f8ef;
+      background: var(--accent-soft);
       border-color: var(--accent);
-      color: #065f46;
+      color: #004d40;
     }
 
     .option-btn.wrong {
-      background: #fef2f2;
+      background: var(--danger-soft);
       border-color: var(--danger);
       color: #991b1b;
     }
 
     .feedback {
+      display: none;
       padding: 14px 16px;
       border-radius: 12px;
       margin-bottom: 14px;
       font-size: 0.93rem;
       line-height: 1.5;
-      display: none;
     }
 
     .feedback.show {
       display: block;
     }
 
-    .feedback.ok {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
+    .feedback.correct {
+      background: var(--accent-soft);
+      border: 1px solid #80cbc4;
+      color: #004d40;
     }
 
-    .feedback.no {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
+    .feedback.wrong {
+      background: var(--danger-soft);
+      border: 1px solid #fca5a5;
       color: #991b1b;
     }
 
     .feedback.hint {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
+      background: var(--warn-soft);
+      border: 1px solid #fcd34d;
       color: #92400e;
     }
 
@@ -251,26 +308,22 @@
     }
 
     .action-row > button {
-      flex: 1 1 150px;
-    }
-
-    .summary-box h2 {
-      font-size: 1.3rem;
-      margin-bottom: 8px;
-    }
-
-    .summary-box p {
-      color: var(--muted);
-      margin-bottom: 16px;
-      line-height: 1.5;
+      flex: 1 1 160px;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <header>
-      <h1>Edupop</h1>
-      <p>CBSE Classes 1–8 Varied Practice • MCQ, Assertion–Reason, Odd One Out &amp; Smart Math</p>
+    <header class="topbar">
+      <div>
+        <h1>Edupop</h1>
+        <p>CBSE Classes 1–8 Varied Practice • MCQ, Assertion–Reason, Odd One Out &amp; Smart Math</p>
+      </div>
+      <div class="pill-row">
+        <span class="pill" id="xpPill">XP: 0</span>
+        <span class="pill" id="streakPill">Streak: 0</span>
+        <span class="pill" id="timerPill">Time: 0s</span>
+      </div>
     </header>
 
     <section class="card">
@@ -284,8 +337,8 @@
           <select id="subjectSelect"></select>
         </div>
         <div>
-          <label for="modeSelect">Question Mix</label>
-          <select id="modeSelect">
+          <label for="formatSelect">Question Format</label>
+          <select id="formatSelect">
             <option value="mixed">Varied Mix (All Formats)</option>
             <option value="mcq">Concept MCQ</option>
             <option value="assertion_reason">Assertion &amp; Reason</option>
@@ -295,114 +348,180 @@
         </div>
       </div>
 
-      <div class="stats-bar">
-        <span id="scoreDisplay">Score: 0 / 0</span>
-        <span id="seenDisplay">Fresh questions ready</span>
-        <button id="resetSeenBtn" class="btn-ghost" style="width:auto; padding:6px 12px; font-size:0.8rem;">
-          Reset Seen History
-        </button>
+      <div class="meta-bar">
+        <span id="scoreText">Score: 0 / 0</span>
+        <span id="poolText">Loading bank...</span>
+        <div class="meta-actions">
+          <button type="button" class="btn-ghost" id="soundToggleBtn">Sound: ON</button>
+          <button type="button" class="btn-ghost" id="resetSeenBtn">Reset Seen</button>
+        </div>
       </div>
     </section>
 
-    <main id="quizContainer" class="card"></main>
+    <main id="quizStage" class="card"></main>
   </div>
 
   <script>
-    const STORAGE_KEY = "edupop_cbse_seen_v1";
+    const SEEN_STORAGE_KEY = "edupop_cbse_seen_ids_v2";
+    const XP_STORAGE_KEY = "edupop_cbse_xp_v2";
 
-    // Curated CBSE-aligned question bank across Classes 1 to 8
-    const STATIC_QUESTIONS = [
+    // Subtle Web Audio feedback (zero external audio files needed)
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playTone(isCorrect) {
+      if (!soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = isCorrect ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(isCorrect ? 587.33 : 220, audioCtx.currentTime);
+        if (isCorrect) {
+          osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.09);
+        }
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.23);
+      } catch {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    // CBSE Classes 1–4 Question Bank
+    const BANK_PART_1 = [
       // CLASS 1
       {
-        id: "c1-eng-1",
+        id: "c1-eng-odd-1",
         class: 1,
         subject: "English",
         chapter: "Mridang — Letters & Sounds",
         type: "odd_one_out",
-        prompt: "Tap the word that does NOT start with a vowel sound:",
-        options: ["Apple", "Elephant", "Ball", "Umbrella"],
-        answer: "Ball",
-        hint: "A, E, I, O, U are vowels; B is a consonant.",
-        explanation: "Apple, Elephant, and Umbrella begin with vowel sounds, while Ball starts with the consonant sound /b/."
+        prompt: "Which word starts with a consonant sound rather than a vowel sound?",
+        options: ["Apple", "Elephant", "Orange", "Sun"],
+        answer: "Sun",
+        hint: "Vowels are A, E, I, O, U; 'S' is a consonant.",
+        explanation: "Apple, Elephant, and Orange start with vowel sounds, while Sun begins with the consonant sound /s/."
       },
       {
-        id: "c1-evs-1",
+        id: "c1-evs-mcq-1",
         class: 1,
         subject: "EVS",
-        chapter: "Our Surroundings & Habits",
+        chapter: "Our Body & Daily Habits",
         type: "mcq",
-        prompt: "Which habit helps keep your teeth healthy every day?",
-        options: ["Brushing twice a day", "Eating only toffees", "Skipping handwashing", "Drinking only soda"],
-        answer: "Brushing twice a day",
-        hint: "Dentists recommend morning and night care.",
-        explanation: "Brushing morning and night cleans food particles and protects teeth from cavities."
+        prompt: "Which habit keeps our hands clean before eating food?",
+        options: ["Washing with soap and water", "Wiping on clothes", "Blowing air on hands", "Rubbing with dry sand"],
+        answer: "Washing with soap and water",
+        hint: "Soap and clean water wash away germs.",
+        explanation: "Washing hands with soap and water removes dirt and germs before meals."
+      },
+      {
+        id: "c1-evs-odd-1",
+        class: 1,
+        subject: "EVS",
+        chapter: "Food We Eat",
+        type: "odd_one_out",
+        prompt: "Which item is NOT a fruit?",
+        options: ["Mango", "Banana", "Potato", "Guava"],
+        answer: "Potato",
+        hint: "One of these grows underground as a vegetable.",
+        explanation: "Mango, banana, and guava are fruits, while potato is a vegetable."
       },
 
       // CLASS 2
       {
-        id: "c2-hin-1",
+        id: "c2-hin-odd-1",
         class: 2,
         subject: "Hindi",
-        chapter: "Sarangi — मात्राएँ और शब्द",
+        chapter: "Sarangi — शब्द और अर्थ",
         type: "odd_one_out",
-        prompt: "इनमें से कौन-सा विकल्प 'पक्षी' (bird) नहीं है?",
-        options: ["तोता", "मोर", "कबूतर", "हाथी"],
-        answer: "हाथी",
-        hint: "पक्षी आकाश में उड़ते हैं और उनके पंख होते हैं।",
-        explanation: "तोता, मोर और कबूतर पक्षी हैं, जबकि हाथी एक बड़ा स्थलीय जानवर है।"
+        prompt: "इनमें से कौन-सा विकल्प 'पक्षी' नहीं है?",
+        options: ["मोर", "तोता", "कबूतर", "गाय"],
+        answer: "गाय",
+        hint: "पक्षी उड़ सकते हैं और उनके पंख होते हैं।",
+        explanation: "मोर, तोता और कबूतर पक्षी हैं, जबकि गाय एक पशु है।"
       },
       {
-        id: "c2-evs-1",
+        id: "c2-evs-mcq-1",
         class: 2,
         subject: "EVS",
-        chapter: "Seasons & Weather",
+        chapter: "Seasons & Clothing",
         type: "mcq",
-        prompt: "In India, which season brings heavy rainfall and umbrellas?",
-        options: ["Monsoon", "Winter", "Summer", "Spring"],
-        answer: "Monsoon",
-        hint: "Think of dark rain clouds and wet roads.",
-        explanation: "The monsoon season brings rain across most of India."
+        prompt: "During a cold winter morning, which clothing keeps you warmest?",
+        options: ["Woolen sweater", "Thin cotton shirt", "Raincoat only", "Swimwear"],
+        answer: "Woolen sweater",
+        hint: "Wool traps body heat in cold weather.",
+        explanation: "Woolen clothes trap warm air close to the body during winter."
+      },
+      {
+        id: "c2-eng-mcq-1",
+        class: 2,
+        subject: "English",
+        chapter: "Mridang — Naming & Doing Words",
+        type: "mcq",
+        prompt: "In the sentence 'Riya reads a book', which word is the action word (verb)?",
+        options: ["reads", "Riya", "book", "a"],
+        answer: "reads",
+        hint: "Look for what Riya is doing.",
+        explanation: "'Reads' shows the action being performed."
       },
 
       // CLASS 3
       {
-        id: "c3-evs-1",
+        id: "c3-evs-mcq-1",
         class: 3,
         subject: "EVS",
-        chapter: "Water — Our Lifeline",
+        chapter: "The World Around Us — Water",
         type: "mcq",
-        prompt: "Which of these is a safe way to save water at home?",
+        prompt: "Which practice helps conserve water at home?",
         options: [
-          "Turn off the tap while brushing teeth",
-          "Leave the garden hose running all day",
-          "Wash a single cup under a full tap",
-          "Throw clean water away"
+          "Turning off the tap while brushing teeth",
+          "Leaving a tap dripping all night",
+          "Using drinking water to wash a driveway",
+          "Hosing a small mat continuously"
         ],
-        answer: "Turn off the tap while brushing teeth",
-        hint: "Small daily habits prevent wasting running water.",
-        explanation: "Closing the tap while brushing saves several liters of water every day."
+        answer: "Turning off the tap while brushing teeth",
+        hint: "Avoid letting clean water run unused.",
+        explanation: "Closing the tap while brushing prevents many liters of water from going down the drain."
       },
       {
-        id: "c3-eng-1",
+        id: "c3-eng-odd-1",
         class: 3,
         subject: "English",
-        chapter: "Santoor — Action Words (Verbs)",
+        chapter: "Santoor — Parts of Speech",
         type: "odd_one_out",
-        prompt: "Which word is a naming word (noun) rather than an action word (verb)?",
-        options: ["Jump", "Sing", "Pencil", "Write"],
-        answer: "Pencil",
-        hint: "Look for a classroom object you hold in your hand.",
-        explanation: "Jump, sing, and write are actions (verbs), whereas pencil is the name of an object (noun)."
+        prompt: "Which word is a noun (naming word) rather than a verb (action word)?",
+        options: ["Notebook", "Skip", "Draw", "Sing"],
+        answer: "Notebook",
+        hint: "Find the object you write inside.",
+        explanation: "Skip, draw, and sing are verbs (actions), whereas notebook is a noun."
+      },
+      {
+        id: "c3-evs-mcq-2",
+        class: 3,
+        subject: "EVS",
+        chapter: "Animals & Shelters",
+        type: "mcq",
+        prompt: "Where does a bird usually build its nest?",
+        options: ["On trees or safe ledges", "Underground in burrows", "Inside water tanks", "Inside rocks like a snail"],
+        answer: "On trees or safe ledges",
+        hint: "Birds use twigs, grass, and leaves in elevated or sheltered spots.",
+        explanation: "Birds build nests on branches, bushes, or ledges to protect eggs and chicks."
       },
 
       // CLASS 4
       {
-        id: "c4-evs-1",
+        id: "c4-evs-ar-1",
         class: 4,
         subject: "EVS",
         chapter: "Plants & Roots",
         type: "assertion_reason",
-        assertion: "Roots hold a plant firmly in the soil.",
+        assertion: "Roots fix a plant firmly into the soil.",
         reason: "Roots absorb water and minerals from the soil for the plant.",
         options: [
           "Both A and R are true, and R explains A",
@@ -411,57 +530,156 @@
           "A is false, but R is true"
         ],
         answer: "Both A and R are true, and R explains A",
-        hint: "Check if both sentences are true and whether R gives a valid reason for A.",
-        explanation: "Both statements are true, and anchoring into soil helps roots reach water and nutrients effectively."
+        hint: "Check whether both statements are true and connected to root function.",
+        explanation: "Both A and R are true: anchoring in soil keeps the plant upright while absorbing water and minerals."
       },
       {
-        id: "c4-sci-1",
+        id: "c4-sci-mcq-1",
         class: 4,
         subject: "Science",
-        chapter: "States of Matter",
+        chapter: "Matter & Changes of State",
         type: "mcq",
-        prompt: "When ice cubes are left in a warm room, what change of state happens?",
-        options: ["Solid to liquid", "Liquid to gas", "Gas to solid", "Liquid to solid"],
-        answer: "Solid to liquid",
-        hint: "Ice is frozen water; warmth melts it.",
-        explanation: "Heating ice causes melting—changing it from a solid into liquid water."
+        prompt: "What happens when liquid water is heated strongly in a kettle?",
+        options: ["It turns into water vapor (steam)", "It turns into solid ice", "It becomes heavier in mass", "It loses all its volume instantly"],
+        answer: "It turns into water vapor (steam)",
+        hint: "Heating liquid water causes evaporation or boiling.",
+        explanation: "Adding heat energy turns liquid water into gaseous water vapor/steam."
       },
+      {
+        id: "c4-sst-mcq-1",
+        class: 4,
+        subject: "Social Science",
+        chapter: "Directions & Mapping",
+        type: "mcq",
+        prompt: "If you face the rising Sun in the morning, which direction is directly behind you?",
+        options: ["West", "North", "South", "East"],
+        answer: "West",
+        hint: "The Sun rises in the East and sets in the West.",
+        explanation: "Facing East puts West directly behind you, North to your left, and South to your right."
+      }
+    ];
 
+    // Parameterized Math Generator for Classes 1–8
+    function generateDynamicMathQuestions() {
+      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const list = [];
+
+      const n1 = randInt(10, 35);
+      const n2 = randInt(8, 29);
+      const sum12 = n1 + n2;
+      list.push({
+        id: `dyn-c12-${n1}-${n2}`,
+        class: n1 < 22 ? 1 : 2,
+        subject: "Maths",
+        chapter: "Joyful Mathematics — Addition",
+        type: "math_gen",
+        prompt: `Add the numbers: ${n1} + ${n2} = ?`,
+        options: [String(sum12), String(sum12 + 10), String(sum12 - 3), String(sum12 + 4)],
+        answer: String(sum12),
+        hint: `Add ${n1} and ${n2} carefully.`,
+        explanation: `${n1} + ${n2} = ${sum12}.`
+      });
+
+      const r34 = randInt(5, 11);
+      const c34 = randInt(4, 9);
+      const prod34 = r34 * c34;
+      list.push({
+        id: `dyn-c34-${r34}-${c34}`,
+        class: r34 <= 7 ? 3 : 4,
+        subject: "Maths",
+        chapter: "Maths Mela — Multiplication",
+        type: "math_gen",
+        prompt: `There are ${r34} shelves with ${c34} storybooks on each shelf. How many books in total?`,
+        options: [String(prod34), String(prod34 + c34), String(prod34 - r34), String(r34 + c34)],
+        answer: String(prod34),
+        hint: `Multiply ${r34} shelves by ${c34} books.`,
+        explanation: `${r34} × ${c34} = ${prod34} books.`
+      });
+
+      const len = randInt(8, 16);
+      const wid = randInt(4, 10);
+      const peri = 2 * (len + wid);
+      list.push({
+        id: `dyn-c56-${len}-${wid}`,
+        class: len <= 12 ? 5 : 6,
+        subject: "Maths",
+        chapter: "Ganita Prakash — Perimeter",
+        type: "math_gen",
+        prompt: `Find the perimeter of a rectangle with length ${len} cm and breadth ${wid} cm.`,
+        options: [`${peri} cm`, `${len * wid} cm`, `${len + wid} cm`, `${peri + 2} cm`],
+        answer: `${peri} cm`,
+        hint: `Perimeter = 2 × (length + breadth).`,
+        explanation: `2 × (${len} + ${wid}) = 2 × ${len + wid} = ${peri} cm.`
+      });
+
+      const x = randInt(3, 8);
+      const m = randInt(2, 5);
+      const k = randInt(3, 10);
+      const val = m * x + k;
+      list.push({
+        id: `dyn-c78-${m}-${x}-${k}`,
+        class: m <= 3 ? 7 : 8,
+        subject: "Maths",
+        chapter: "Algebraic Expressions",
+        type: "math_gen",
+        prompt: `Evaluate ${m}x + ${k} when x = ${x}.`,
+        options: [String(val), String(m * (x + k)), String(val - k), String(val + m)],
+        answer: String(val),
+        hint: `Replace x with ${x}: (${m} × ${x}) + ${k}.`,
+        explanation: `${m}(${x}) + ${k} = ${m * x} + ${k} = ${val}.`
+      });
+
+      return list;
+    }
+    // CBSE Classes 5–8 Question Bank
+    const BANK_PART_2 = [
       // CLASS 5
       {
-        id: "c5-sci-1",
+        id: "c5-sci-mcq-1",
         class: 5,
         subject: "Science",
         chapter: "Super Senses & Seed Dispersal",
         type: "mcq",
-        prompt: "Light seeds with hair or wings (like dandelion or drumstick seeds) are mainly dispersed by:",
-        options: ["Wind", "Magnetism", "Earthquakes", "Sound"],
+        prompt: "Light seeds with tufts of hair or wing-like structures are primarily dispersed by:",
+        options: ["Wind", "Gravity only", "Magnetism", "Sound waves"],
         answer: "Wind",
-        hint: "Lightweight structures help seeds float in moving air.",
-        explanation: "Wind carries light, winged, or hairy seeds away from the parent plant."
+        hint: "Air currents carry light, winged, or hairy seeds away from the parent plant.",
+        explanation: "Wind easily carries lightweight or winged seeds to new places where they can sprout."
       },
       {
-        id: "c5-sst-1",
+        id: "c5-sst-mcq-1",
         class: 5,
         subject: "Social Science",
-        chapter: "Globes & Maps",
+        chapter: "Globes, Maps & Latitudes",
         type: "mcq",
-        prompt: "Which imaginary line divides the Earth into the Northern and Southern Hemispheres?",
-        options: ["Equator", "Prime Meridian", "Tropic of Cancer", "Arctic Circle"],
+        prompt: "Which line of latitude lies at 0° and divides the Earth into Northern and Southern Hemispheres?",
+        options: ["Equator", "Prime Meridian", "Tropic of Capricorn", "International Date Line"],
         answer: "Equator",
-        hint: "It is at 0° latitude halfway between the poles.",
-        explanation: "The Equator (0° latitude) splits the Earth into Northern and Southern Hemispheres."
+        hint: "It runs halfway between the North Pole and South Pole.",
+        explanation: "The Equator is at 0° latitude and separates the Northern and Southern Hemispheres."
+      },
+      {
+        id: "c5-evs-odd-1",
+        class: 5,
+        subject: "EVS",
+        chapter: "Community Helpers & Public Services",
+        type: "odd_one_out",
+        prompt: "Which of these is a public service or facility rather than a private household object?",
+        options: ["Public library", "Personal toothbrush", "Family sofa", "Bedroom pillow"],
+        answer: "Public library",
+        hint: "Look for a place shared by the wider community.",
+        explanation: "A public library serves the community, whereas the other items belong inside a home."
       },
 
       // CLASS 6
       {
-        id: "c6-sci-1",
+        id: "c6-sci-ar-1",
         class: 6,
         subject: "Science",
-        chapter: "Ganita Prakash / Curiosity — Light & Shadows",
+        chapter: "Curiosity — Light, Shadows & Reflections",
         type: "assertion_reason",
         assertion: "A shadow is formed when an opaque object blocks light.",
-        reason: "Opaque objects allow almost all light to pass straight through.",
+        reason: "Opaque objects allow light to pass through them without hindrance.",
         options: [
           "Both A and R are true, and R explains A",
           "Both A and R are true, but R does not explain A",
@@ -469,43 +687,55 @@
           "A is false, but R is true"
         ],
         answer: "A is true, but R is false",
-        hint: "Transparent materials let light pass; opaque ones block it.",
-        explanation: "A is true because opaque objects block light to cast a shadow, while R is false."
+        hint: "Opaque means blocking light, not letting it pass through.",
+        explanation: "Assertion A is true because opaque objects block light to cast a shadow, while Reason R is false."
       },
       {
-        id: "c6-sst-1",
+        id: "c6-sst-mcq-1",
         class: 6,
         subject: "Social Science",
-        chapter: "Exploring Society — Governance & Panchayati Raj",
+        chapter: "Exploring Society — Grassroots Democracy",
         type: "mcq",
-        prompt: "In rural India, which body includes all adult voters of a village?",
-        options: ["Gram Sabha", "Lok Sabha", "High Court", "Municipal Corporation"],
+        prompt: "In India's Panchayati Raj system, which body includes all adult citizens registered as voters in a village?",
+        options: ["Gram Sabha", "Rajya Sabha", "Supreme Court", "District Collectorate"],
         answer: "Gram Sabha",
-        hint: "It meets at the village level with registered voters.",
-        explanation: "The Gram Sabha consists of all adults registered as voters in the Panchayat area."
+        hint: "It operates at the village level with adult voters.",
+        explanation: "The Gram Sabha consists of all adult voters in a village Panchayat area."
+      },
+      {
+        id: "c6-sci-odd-1",
+        class: 6,
+        subject: "Science",
+        chapter: "Materials Around Us",
+        type: "odd_one_out",
+        prompt: "Which material is generally transparent rather than opaque?",
+        options: ["Clear window glass", "Wooden plank", "Brick wall", "Steel plate"],
+        answer: "Clear window glass",
+        hint: "You can see objects clearly through it.",
+        explanation: "Clear glass lets light pass through cleanly, while wood, brick, and steel are opaque."
       },
 
       // CLASS 7
       {
-        id: "c7-sci-1",
+        id: "c7-sci-odd-1",
         class: 7,
         subject: "Science",
-        chapter: "Nutrition in Plants & Respiration",
+        chapter: "Nutrition in Plants & Organisms",
         type: "odd_one_out",
-        prompt: "Which item is NOT an autotroph (producer that makes its own food via photosynthesis)?",
-        options: ["Mango tree", "Spinach plant", "Mushroom", "Rose bush"],
+        prompt: "Which organism is NOT a green autotroph making food via photosynthesis?",
+        options: ["Mushroom", "Tulsi plant", "Neem tree", "Spinach plant"],
         answer: "Mushroom",
-        hint: "Mushrooms are fungi and lack chlorophyll.",
-        explanation: "Mango, spinach, and rose are green plants that perform photosynthesis; mushrooms are saprotrophic fungi."
+        hint: "Mushrooms are fungi and do not contain chlorophyll.",
+        explanation: "Tulsi, neem, and spinach contain chlorophyll and photosynthesize, whereas mushrooms are fungi."
       },
       {
-        id: "c7-sst-1",
+        id: "c7-sst-ar-1",
         class: 7,
         subject: "Social Science",
-        chapter: "Environment & Atmosphere",
+        chapter: "Environment, Soil & Water",
         type: "assertion_reason",
-        assertion: "Trees help reduce soil erosion on slopes.",
-        reason: "Plant roots bind soil particles together and slow down rainwater runoff.",
+        assertion: "Vegetation cover on slopes helps reduce soil erosion during heavy rain.",
+        reason: "Plant roots bind soil particles together and slow down surface water flow.",
         options: [
           "Both A and R are true, and R explains A",
           "Both A and R are true, but R does not explain A",
@@ -513,319 +743,328 @@
           "A is false, but R is true"
         ],
         answer: "Both A and R are true, and R explains A",
-        hint: "Think about what happens on deforested hillsides during heavy rain.",
-        explanation: "Root networks grip the soil and reduce surface runoff velocity, preventing erosion."
+        hint: "Consider how roots hold soil when rain hits a slope.",
+        explanation: "Both A and R are true, and root binding plus reduced runoff velocity directly curb erosion."
+      },
+      {
+        id: "c7-sci-mcq-1",
+        class: 7,
+        subject: "Science",
+        chapter: "Heat & Temperature",
+        type: "mcq",
+        prompt: "In solids, heat is transferred mainly by which mode?",
+        options: ["Conduction", "Radiation in vacuum only", "Evaporation", "Condensation"],
+        answer: "Conduction",
+        hint: "Particles pass thermal energy neighbor-to-neighbor without bulk movement.",
+        explanation: "Conduction transfers heat through vibrating/adjacent particles, especially in solids and metals."
       },
 
       // CLASS 8
       {
-        id: "c8-sci-1",
+        id: "c8-sci-mcq-1",
         class: 8,
         subject: "Science",
-        chapter: "Force, Pressure & Microorganisms",
+        chapter: "Force & Pressure",
         type: "mcq",
-        prompt: "Why do school bags have wide straps instead of thin strings?",
+        prompt: "Why do school bags and travel backpacks use broad shoulder straps instead of thin cords?",
         options: [
-          "Larger area reduces pressure on the shoulders for the same force",
-          "Wide straps decrease the mass of the books",
-          "Thin strings increase friction with air",
-          "Wide straps remove gravity"
+          "Greater surface area reduces pressure on the shoulders for the same force",
+          "Broad straps reduce the gravitational mass of the bag",
+          "Thin cords increase air resistance",
+          "Broad straps eliminate friction"
         ],
-        answer: "Larger area reduces pressure on the shoulders for the same force",
-        hint: "Pressure = Force / Area.",
-        explanation: "Spreading the same weight over a larger contact area lowers the pressure exerted on your shoulders."
+        answer: "Greater surface area reduces pressure on the shoulders for the same force",
+        hint: "Pressure = Force ÷ Area.",
+        explanation: "Increasing the contact area spreads the same force over more area, lowering pressure."
       },
       {
-        id: "c8-sst-1",
+        id: "c8-sst-mcq-1",
         class: 8,
         subject: "Social Science",
-        chapter: "The Indian Constitution & Judiciary",
+        chapter: "The Indian Constitution & Fundamental Rights",
         type: "mcq",
-        prompt: "Which Fundamental Right in the Indian Constitution guarantees equality before the law?",
+        prompt: "Which Fundamental Right in the Indian Constitution provides equality before law and equal protection of laws?",
         options: [
           "Right to Equality",
-          "Right against Exploitation",
+          "Right to Freedom of Religion",
           "Cultural and Educational Rights",
-          "Right to Constitutional Remedies"
+          "Right against Exploitation"
         ],
         answer: "Right to Equality",
-        hint: "Covered under Articles 14–18 of the Constitution.",
-        explanation: "The Right to Equality ensures equal protection of laws and prohibits discrimination on specified grounds."
+        hint: "Guaranteed under Articles 14–18.",
+        explanation: "The Right to Equality guarantees legal equality and prohibits unlawful discrimination."
+      },
+      {
+        id: "c8-sci-ar-1",
+        class: 8,
+        subject: "Science",
+        chapter: "Microorganisms: Friend and Foe",
+        type: "assertion_reason",
+        assertion: "Yeast is used in baking bread and making dough rise.",
+        reason: "Yeast respires and produces carbon dioxide gas, which forms bubbles in the dough.",
+        options: [
+          "Both A and R are true, and R explains A",
+          "Both A and R are true, but R does not explain A",
+          "A is true, but R is false",
+          "A is false, but R is true"
+        ],
+        answer: "Both A and R are true, and R explains A",
+        hint: "Think about what gas makes batter or dough puff up.",
+        explanation: "Both statements are true: carbon dioxide released by yeast gets trapped in dough and makes it rise."
       }
     ];
 
-    // Dynamic math generator so Class 1-8 arithmetic/algebra/mensuration never repeats identically
-    function generateMathQuestions() {
-      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-      const items = [];
-
-      // Class 1-2 addition
-      const a12 = randInt(12, 45);
-      const b12 = randInt(10, 39);
-      const sum12 = a12 + b12;
-      items.push({
-        id: `gen-c12-add-${a12}-${b12}`,
-        class: a12 < 25 ? 1 : 2,
-        subject: "Maths",
-        chapter: "Numbers & Addition",
-        type: "math_gen",
-        prompt: `What is ${a12} + ${b12}?`,
-        options: [String(sum12), String(sum12 + 10), String(sum12 - 2), String(sum12 + 5)],
-        answer: String(sum12),
-        hint: `Add the tens (${Math.floor(a12 / 10) * 10} + ${Math.floor(b12 / 10) * 10}) and ones separately.`,
-        explanation: `${a12} + ${b12} = ${sum12}.`
-      });
-
-      // Class 3-4 multiplication
-      const a34 = randInt(6, 12);
-      const b34 = randInt(4, 9);
-      const prod34 = a34 * b34;
-      items.push({
-        id: `gen-c34-mul-${a34}-${b34}`,
-        class: a34 <= 8 ? 3 : 4,
-        subject: "Maths",
-        chapter: "Multiplication Tables",
-        type: "math_gen",
-        prompt: `A box has ${a34} rows of ${b34} stickers. How many stickers are there in total?`,
-        options: [String(prod34), String(prod34 + b34), String(prod34 - a34), String(a34 + b34)],
-        answer: String(prod34),
-        hint: `Multiply rows by items per row: ${a34} × ${b34}.`,
-        explanation: `${a34} × ${b34} = ${prod34} stickers.`
-      });
-
-      // Class 5-6 rectangle perimeter
-      const len = randInt(8, 18);
-      const wid = randInt(4, 10);
-      const peri = 2 * (len + wid);
-      items.push({
-        id: `gen-c56-peri-${len}-${wid}`,
-        class: len <= 12 ? 5 : 6,
-        subject: "Maths",
-        chapter: "Mensuration — Perimeter",
-        type: "math_gen",
-        prompt: `Find the perimeter of a rectangular park of length ${len} m and breadth ${wid} m.`,
-        options: [`${peri} m`, `${len * wid} m`, `${len + wid} m`, `${peri + 4} m`],
-        answer: `${peri} m`,
-        hint: `Perimeter of a rectangle = 2 × (length + breadth).`,
-        explanation: `2 × (${len} + ${wid}) = 2 × ${len + wid} = ${peri} m.`
-      });
-
-      // Class 7-8 linear expression evaluation
-      const xVal = randInt(3, 9);
-      const coeff = randInt(2, 5);
-      const offset = randInt(4, 12);
-      const ans78 = coeff * xVal + offset;
-      items.push({
-        id: `gen-c78-alg-${coeff}-${xVal}-${offset}`,
-        class: coeff <= 3 ? 7 : 8,
-        subject: "Maths",
-        chapter: "Algebraic Expressions",
-        type: "math_gen",
-        prompt: `If x = ${xVal}, find the value of ${coeff}x + ${offset}.`,
-        options: [String(ans78), String(coeff * (xVal + offset)), String(ans78 - offset), String(ans78 + coeff)],
-        answer: String(ans78),
-        hint: `Substitute x = ${xVal} first: (${coeff} × ${xVal}) + ${offset}.`,
-        explanation: `${coeff}(${xVal}) + ${offset} = ${coeff * xVal} + ${offset} = ${ans78}.`
-      });
-
-      return items;
-    }
-
     const classSelect = document.getElementById("classSelect");
     const subjectSelect = document.getElementById("subjectSelect");
-    const modeSelect = document.getElementById("modeSelect");
-    const quizContainer = document.getElementById("quizContainer");
-    const scoreDisplay = document.getElementById("scoreDisplay");
-    const seenDisplay = document.getElementById("seenDisplay");
+    const formatSelect = document.getElementById("formatSelect");
+    const quizStage = document.getElementById("quizStage");
+
+    const xpPill = document.getElementById("xpPill");
+    const streakPill = document.getElementById("streakPill");
+    const timerPill = document.getElementById("timerPill");
+    const scoreText = document.getElementById("scoreText");
+    const poolText = document.getElementById("poolText");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
     const resetSeenBtn = document.getElementById("resetSeenBtn");
 
+    let xp = loadSavedXp();
+    let streak = 0;
     let score = 0;
-    let totalAnswered = 0;
-    let currentQuestion = null;
+    let answeredCount = 0;
+    let elapsedSeconds = 0;
+    let activeQuestion = null;
 
-    function loadSeen() {
+    function loadSavedXp() {
       try {
-        return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+        const val = Number(localStorage.getItem(XP_STORAGE_KEY) || "0");
+        return Number.isFinite(val) && val >= 0 ? val : 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function saveXp(value) {
+      try {
+        localStorage.setItem(XP_STORAGE_KEY, String(value));
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    function loadSeenSet() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(SEEN_STORAGE_KEY) || "[]"));
       } catch {
         return new Set();
       }
     }
 
-    function saveSeen(set) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+    function saveSeenSet(seenSet) {
+      try {
+        localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify([...seenSet]));
+      } catch {
+        // Ignore storage errors
+      }
     }
 
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
+    function shuffle(items) {
+      const arr = [...items];
+      for (let i = arr.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+        [arr[i], arr[j]] = [arr[j], arr[i]];
       }
-      return copy;
+      return arr;
     }
 
-    function initSelectors() {
-      for (let c = 1; c <= 8; c++) {
-        const opt = document.createElement("option");
-        opt.value = String(c);
-        opt.textContent = `Class ${c}`;
-        classSelect.appendChild(opt);
-      }
-      classSelect.value = "6";
-
-      const subjects = ["All", "Maths", "Science", "EVS", "Social Science", "English", "Hindi"];
-      for (const s of subjects) {
-        const opt = document.createElement("option");
-        opt.value = s;
-        opt.textContent = s === "All" ? "All Subjects" : s;
-        subjectSelect.appendChild(opt);
-      }
-      subjectSelect.value = "All";
-    }
-
-    function getPool() {
-      const selectedClass = Number(classSelect.value);
-      const selectedSubject = subjectSelect.value;
-      const selectedMode = modeSelect.value;
-
-      const combined = [...STATIC_QUESTIONS, ...generateMathQuestions()];
-      let filtered = combined.filter((q) => {
-        const classMatch = q.class === selectedClass || (selectedMode === "math_gen" && Math.abs(q.class - selectedClass) <= 1);
-        const subjectMatch = selectedSubject === "All" || q.subject === selectedSubject;
-        const modeMatch = selectedMode === "mixed" || q.type === selectedMode;
-        return classMatch && subjectMatch && modeMatch;
-      });
-
-      // Fallback to same class across any subject/mode if filter is narrow
-      if (filtered.length === 0) {
-        filtered = combined.filter((q) => q.class === selectedClass);
-      }
-      if (filtered.length === 0) {
-        filtered = combined;
-      }
-      return filtered;
-    }
-
-    function formatTypeLabel(type) {
-      const map = {
+    function formatLabel(type) {
+      const labels = {
         mcq: "Concept MCQ",
         assertion_reason: "Assertion & Reason",
         odd_one_out: "Odd One Out",
         math_gen: "Dynamic Math"
       };
-      return map[type] || "Quiz";
+      return labels[type] || "Quiz";
     }
 
-    function updateHeaderStats(poolCount, unseenCount) {
-      scoreDisplay.textContent = `Score: ${score} / ${totalAnswered}`;
-      seenDisplay.textContent = `${unseenCount} unseen of ${poolCount} matching`;
+    function populateFilters() {
+      for (let cls = 1; cls <= 8; cls++) {
+        const option = document.createElement("option");
+        option.value = String(cls);
+        option.textContent = `Class ${cls}`;
+        classSelect.appendChild(option);
+      }
+      classSelect.value = "6";
+
+      const subjects = ["All", "Maths", "Science", "EVS", "Social Science", "English", "Hindi"];
+      for (const subj of subjects) {
+        const option = document.createElement("option");
+        option.value = subj;
+        option.textContent = subj === "All" ? "All Subjects" : subj;
+        subjectSelect.appendChild(option);
+      }
+      subjectSelect.value = "All";
     }
 
-    function renderQuestion() {
-      const seen = loadSeen();
-      const pool = getPool();
-      const unseen = pool.filter((q) => !seen.has(q.id));
-      updateHeaderStats(pool.length, unseen.length);
+    function getMatchingQuestions() {
+      const selectedClass = Number(classSelect.value);
+      const selectedSubject = subjectSelect.value;
+      const selectedFormat = formatSelect.value;
 
-      const candidates = unseen.length > 0 ? unseen : pool;
-      currentQuestion = shuffleArray(candidates)[0];
-      const shuffledOptions = shuffleArray(currentQuestion.options);
+      const fullBank = [...BANK_PART_1, ...BANK_PART_2, ...generateDynamicMathQuestions()];
 
-      const assertionBlock =
-        currentQuestion.type === "assertion_reason"
+      let matches = fullBank.filter((q) => {
+        const classOk =
+          q.class === selectedClass ||
+          (selectedFormat === "math_gen" && Math.abs(q.class - selectedClass) <= 1);
+        const subjectOk = selectedSubject === "All" || q.subject === selectedSubject;
+        const formatOk = selectedFormat === "mixed" || q.type === selectedFormat;
+        return classOk && subjectOk && formatOk;
+      });
+
+      if (matches.length === 0) {
+        matches = fullBank.filter((q) => q.class === selectedClass);
+      }
+      if (matches.length === 0) {
+        matches = fullBank;
+      }
+      return matches;
+    }
+
+    function refreshHud(poolSize, unseenSize) {
+      xpPill.textContent = `XP: ${xp}`;
+      streakPill.textContent = `Streak: ${streak}`;
+      timerPill.textContent = `Time: ${elapsedSeconds}s`;
+      scoreText.textContent = `Score: ${score} / ${answeredCount}`;
+      poolText.textContent = `${unseenSize} unseen of ${poolSize} in view`;
+    }
+
+    function renderNextQuestion() {
+      const seenSet = loadSeenSet();
+      const pool = getMatchingQuestions();
+      const unseenPool = pool.filter((q) => !seenSet.has(q.id));
+      refreshHud(pool.length, unseenPool.length);
+
+      const candidates = unseenPool.length > 0 ? unseenPool : pool;
+      activeQuestion = shuffle(candidates)[0];
+      const choices = shuffle(activeQuestion.options);
+
+      const assertionHtml =
+        activeQuestion.type === "assertion_reason"
           ? `<div class="statement-box">
-               <p><strong>Assertion (A):</strong> ${currentQuestion.assertion}</p>
-               <p><strong>Reason (R):</strong> ${currentQuestion.reason}</p>
+               <p><strong>Assertion (A):</strong> ${activeQuestion.assertion}</p>
+               <p><strong>Reason (R):</strong> ${activeQuestion.reason}</p>
              </div>`
           : "";
 
-      quizContainer.innerHTML = `
+      quizStage.innerHTML = `
         <div class="badge-row">
-          <span class="badge">Class ${currentQuestion.class} • ${currentQuestion.subject}</span>
-          <span class="badge type">${formatTypeLabel(currentQuestion.type)}</span>
-          <span class="badge">${currentQuestion.chapter}</span>
+          <span class="badge">Class ${activeQuestion.class} • ${activeQuestion.subject}</span>
+          <span class="badge format">${formatLabel(activeQuestion.type)}</span>
+          <span class="badge chapter">${activeQuestion.chapter}</span>
         </div>
-        ${assertionBlock}
-        <div class="q-text">${currentQuestion.prompt}</div>
-        <div class="options" id="optionsBox"></div>
-        <div class="feedback" id="feedbackBox"></div>
+        ${assertionHtml}
+        <div class="question-prompt">${activeQuestion.prompt}</div>
+        <div class="options" id="choicesContainer"></div>
+        <div class="feedback" id="feedbackPanel"></div>
         <div class="action-row">
-          <button type="button" class="btn-secondary" id="hintBtn">Show Hint</button>
-          <button type="button" class="btn-primary" id="nextBtn">Next Question</button>
+          <button type="button" class="btn-secondary" id="hintButton">Show Hint</button>
+          <button type="button" class="btn-primary" id="nextButton">Next Question</button>
         </div>
       `;
 
-      const optionsBox = document.getElementById("optionsBox");
-      const feedbackBox = document.getElementById("feedbackBox");
-      const hintBtn = document.getElementById("hintBtn");
-      const nextBtn = document.getElementById("nextBtn");
+      const choicesContainer = document.getElementById("choicesContainer");
+      const feedbackPanel = document.getElementById("feedbackPanel");
+      const hintButton = document.getElementById("hintButton");
+      const nextButton = document.getElementById("nextButton");
 
-      let answered = false;
+      let locked = false;
 
-      shuffledOptions.forEach((optText) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
-        btn.textContent = optText;
+      choices.forEach((choiceText) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option-btn";
+        button.textContent = choiceText;
 
-        btn.addEventListener("click", () => {
-          if (answered) return;
-          answered = true;
-          totalAnswered += 1;
+        button.addEventListener("click", () => {
+          if (locked) return;
+          locked = true;
+          answeredCount += 1;
 
-          const updatedSeen = loadSeen();
-          updatedSeen.add(currentQuestion.id);
-          saveSeen(updatedSeen);
+          const updatedSeen = loadSeenSet();
+          updatedSeen.add(activeQuestion.id);
+          saveSeenSet(updatedSeen);
 
-          const allOptionBtns = [...optionsBox.querySelectorAll("button")];
-          allOptionBtns.forEach((b) => {
-            b.disabled = true;
-            if (b.textContent === currentQuestion.answer) {
-              b.classList.add("correct");
+          const allChoiceButtons = [...choicesContainer.querySelectorAll("button")];
+          allChoiceButtons.forEach((btn) => {
+            btn.disabled = true;
+            if (btn.textContent === activeQuestion.answer) {
+              btn.classList.add("correct");
             }
           });
 
-          if (optText === currentQuestion.answer) {
+          const isRight = choiceText === activeQuestion.answer;
+          playTone(isRight);
+
+          if (isRight) {
             score += 1;
-            btn.classList.add("correct");
-            feedbackBox.className = "feedback show ok";
-            feedbackBox.innerHTML = `<strong>Correct!</strong> ${currentQuestion.explanation}`;
+            streak += 1;
+            xp += 10 + Math.min(streak * 2, 10);
+            saveXp(xp);
+            button.classList.add("correct");
+            feedbackPanel.className = "feedback show correct";
+            feedbackPanel.innerHTML = `<strong>Correct!</strong> ${activeQuestion.explanation}`;
           } else {
-            btn.classList.add("wrong");
-            feedbackBox.className = "feedback show no";
-            feedbackBox.innerHTML = `<strong>Not quite.</strong> Correct answer: <strong>${currentQuestion.answer}</strong>. ${currentQuestion.explanation}`;
+            streak = 0;
+            button.classList.add("wrong");
+            feedbackPanel.className = "feedback show wrong";
+            feedbackPanel.innerHTML = `<strong>Not quite.</strong> Answer: <strong>${activeQuestion.answer}</strong>. ${activeQuestion.explanation}`;
           }
 
-          const refreshedPool = getPool();
-          const refreshedUnseen = refreshedPool.filter((q) => !loadSeen().has(q.id));
-          updateHeaderStats(refreshedPool.length, refreshedUnseen.length);
+          const updatedPool = getMatchingQuestions();
+          const updatedUnseen = updatedPool.filter((q) => !loadSeenSet().has(q.id));
+          refreshHud(updatedPool.length, updatedUnseen.length);
         });
 
-        optionsBox.appendChild(btn);
+        choicesContainer.appendChild(button);
       });
 
-      hintBtn.addEventListener("click", () => {
-        if (answered) return;
-        feedbackBox.className = "feedback show hint";
-        feedbackBox.innerHTML = `<strong>Hint:</strong> ${currentQuestion.hint}`;
+      hintButton.addEventListener("click", () => {
+        if (locked) return;
+        feedbackPanel.className = "feedback show hint";
+        feedbackPanel.innerHTML = `<strong>Hint:</strong> ${activeQuestion.hint}`;
       });
 
-      nextBtn.addEventListener("click", renderQuestion);
+      nextButton.addEventListener("click", renderNextQuestion);
     }
 
-    classSelect.addEventListener("change", renderQuestion);
-    subjectSelect.addEventListener("change", renderQuestion);
-    modeSelect.addEventListener("change", renderQuestion);
+    classSelect.addEventListener("change", renderNextQuestion);
+    subjectSelect.addEventListener("change", renderNextQuestion);
+    formatSelect.addEventListener("change", renderNextQuestion);
 
-    resetSeenBtn.addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      score = 0;
-      totalAnswered = 0;
-      renderQuestion();
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.textContent = `Sound: ${soundEnabled ? "ON" : "OFF"}`;
     });
 
-    initSelectors();
-    renderQuestion();
+    resetSeenBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(SEEN_STORAGE_KEY);
+      } catch {
+        // Ignore storage errors
+      }
+      score = 0;
+      answeredCount = 0;
+      streak = 0;
+      renderNextQuestion();
+    });
+
+    setInterval(() => {
+      elapsedSeconds += 1;
+      timerPill.textContent = `Time: ${elapsedSeconds}s`;
+    }, 1000);
+
+    populateFilters();
+    renderNextQuestion();
   </script>
 </body>
 </html>
