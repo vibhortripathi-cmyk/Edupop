@@ -623,7 +623,7 @@
        1. STATE & PERSISTENCE
        ========================================================================= */
     const STORAGE_KEY = "edupop_cbse_v5";
-    const SESSION_SEEN_KEY = "edupop_seen_v9";
+    const SESSION_SEEN_KEY = "edupop_seen_v10";
 
     const appState = {
       selectedClass: 1,
@@ -885,19 +885,21 @@
       1: {
         stage: "🌱 Foundational Stage (NEP 2020)",
         stageColor: "text-emerald-700 bg-emerald-50 border-emerald-200",
-        summary: "Numbers up to 20, basic 2D shapes, clock hours, ABAB patterns, sense organs, phonics & simple Devanagari.",
+        summary: "Joyful Maths 1 (Numbers 1–99, Tens-Ones, Add/Sub up to 20, 2D Shapes, Clock, Patterns & Data), Mridang 1 English & Sarangi 1 Hindi.",
         mathsTopics: [
+          { id: "place_value", label: "Numbers 1–99", icon: "🔢", sub: "Before/after, tens-ones & compare" },
           { id: "addition", label: "Addition", icon: "➕", sub: "1-digit & up to 20" },
           { id: "subtraction", label: "Subtraction", icon: "➖", sub: "Within 20" },
           { id: "shapes", label: "Shapes", icon: "📐", sub: "2D basic shapes (SVG)" },
           { id: "measurements", label: "Measurements", icon: "📏", sub: "Clock, length, weight & ₹" },
-          { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "ABAB/AABB & skip count" }
+          { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "ABAB/AABB & skip count" },
+          { id: "data_handling", label: "Data Handling", icon: "📊", sub: "Count & compare picture bars" }
         ],
         details: {
-          Maths: "Addition & Subtraction up to 20, 2D Shapes, Clock hours & Heavier/Longer, ABAB/AABB Patterns.",
-          English: "Articles (a/an), Naming & Doing words, Singular/Plural, Opposites, Short picture stories, Word ordering.",
-          EVS: "Sense organs, My Family, Healthy Food, Clean Habits, Domestic & Wild Animals, Seasons.",
-          Hindi: "वर्ण, सरल विलोम, एकवचन-बहुवचन, लिंग, छोटे अपठित गद्यांश, सरल वाक्यक्रम।",
+          Maths: "NCERT Joyful Mathematics 1: Numbers 1–99 (Before/After, Tens & Ones, Comparing), Addition & Subtraction up to 20, 2D Shapes, Clock Hours, Length/Weight/Money (₹), ABAB Patterns & Picture Data Handling.",
+          English: "NCERT Mridang 1 (Two Little Hands, Greetings, Cap-seller & Monkeys, A Farm, The Food We Eat, Four Seasons, Anandi's Rainbow), a/an, Naming & Doing words, Singular/Plural, Opposites & Stories.",
+          EVS: "Sense organs, My Family, Healthy Food, Clean Habits, Domestic & Wild Animals, Seasons & Neighbourhood.",
+          Hindi: "NCERT सारंगी 1: वर्ण, सरल विलोम, एकवचन-बहुवचन, लिंग, छोटे अपठित गद्यांश, सरल वाक्यक्रम।",
           Marathi: "सोपे शब्द, विरुद्धार्थी-समानार्थी, लिंग-वचन, छोटा उतारा, सोपी वाक्यरचना.",
           Social_GK: "National Symbols, Indian Festivals, Good Habits, Safety Rules, Seasons & Community Helpers.",
           Puzzles: "2×2 Sum Grids, Fruit/Emoji Math Balance, Odd One Out, Tallest/Shortest & Shape Counting."
@@ -959,119 +961,128 @@
       4: {
         stage: "🚀 Preparatory Stage (NEP 2020)",
         stageColor: "text-sky-700 bg-sky-50 border-sky-200",
-        summary: "4-digit ops, Tables 2–12, Fractions intro, Perimeter/Angles, Water Cycle, Pollination & P/Q/R/S order.",
+        summary: "4 & 5-digit Numbers & Roman Numerals, 4-digit Ops, Tables 2–12, Equivalent/Like Fractions, Circles & Angles, Conversions, Data Charts & NCERT Class 4 Books.",
         mathsTopics: [
-          { id: "addition", label: "Addition", icon: "➕", sub: "4-digit numbers" },
-          { id: "subtraction", label: "Subtraction", icon: "➖", sub: "4-digit numbers" },
+          { id: "place_value", label: "4 & 5-Digit Numbers", icon: "🏛️", sub: "Place value, Roman (I–L) & rounding" },
+          { id: "addition", label: "Addition", icon: "➕", sub: "4-digit numbers & word Qs" },
+          { id: "subtraction", label: "Subtraction", icon: "➖", sub: "4-digit numbers & word Qs" },
           { id: "multiplication", label: "Multiplication", icon: "✖️", sub: "Multi-digit products" },
           { id: "division", label: "Division", icon: "➗", sub: "2d & 3d division" },
           { id: "tables", label: "Tables", icon: "🔢", sub: "Tables 2 to 12" },
-          { id: "fractions", label: "Fractions", icon: "🍕", sub: "Intro & equivalent" },
-          { id: "shapes", label: "Shapes", icon: "📐", sub: "Perimeter, circles & angles" },
-          { id: "measurements", label: "Measurements", icon: "📏", sub: "Conversions, perimeter, time & ₹" },
-          { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "Number & shape logic" }
+          { id: "fractions", label: "Fractions", icon: "🍕", sub: "Equivalent, compare & like add" },
+          { id: "shapes", label: "Shapes & Circles", icon: "📐", sub: "Radius, diameter, angles & perimeter" },
+          { id: "measurements", label: "Measurements", icon: "📏", sub: "km/m, kg/g, L/mL, perimeter & ₹" },
+          { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "Number & shape logic" },
+          { id: "data_handling", label: "Data Handling", icon: "📊", sub: "Bar charts & pictographs" }
         ],
         details: {
-          Maths: "4-digit Add/Sub/Mult/Div, Tables 2–12, Fractions Intro, Perimeter/Circles/Angles, Unit Conversions, Patterns.",
-          English: "Collective Nouns, Comparatives, Adverbs, Leave Application, Unseen Passages, P/Q/R/S Sequencing.",
-          EVS: "Roots & Flowers, Pollination & Bees, Water Cycle, Animal Ears, Bridges, Digestion Intro, States of Matter.",
-          Hindi: "क्रिया, काल, पर्यायवाची, मुहावरे, अपठित गद्यांश, प्रार्थना-पत्र व वाक्यक्रम।",
-          Marathi: "क्रियापद, काळ, म्हणी, समानार्थी-विरुद्धार्थी, उतारा आकलन, औपचारिक पत्र.",
-          Social_Science: "Physical Divisions of India, Climate & Soils, Forests, Transport, Heritage Monuments & Rights.",
+          Maths: "NCERT Class 4 Maths: 4 & 5-Digit Place Value, Roman Numerals (I–L), 4-Digit Add/Sub/Mult/Div, Tables 2–12, Equivalent & Like Fractions, Circles (Radius/Diameter), Angles, Perimeter, km/m/kg/L Conversions, Patterns & Bar Charts.",
+          English: "NCERT Class 4 English (Wake Up!, Neha's Alarm Clock, Nasruddin's Aim, Alice in Wonderland, Hiawatha, Scholar's Mother Tongue, Giving Tree); Collective Nouns, Comparatives, Adverbs, Leave Application, Passages & P/Q/R/S.",
+          EVS: "NCERT Class 4 EVS: Going to School, Ear to Ear, Omana's Journey, Valley of Flowers, Pollination & Bees, Water Cycle, Hu Tu Tu, Defence Officer Wahida, Digestion Intro, States of Matter & Assertion–Reason.",
+          Hindi: "कक्षा 4 हिन्दी: क्रिया, काल, पर्यायवाची, मुहावरे, अपठित गद्यांश, प्रार्थना-पत्र व वाक्यक्रम।",
+          Marathi: "इयत्ता 4 मराठी: क्रियापद, काळ, म्हणी, समानार्थी-विरुद्धार्थी, उतारा आकलन, औपचारिक पत्र.",
+          Social_Science: "Physical Divisions of India, Coastal Plains & Islands, Climate & Soils, Forests, Transport, Heritage Monuments & Fundamental Rights.",
           Puzzles: "3×3 Magic Squares, Letter-Shift Coding & Number Machines, Verbal Analogies, Calendar & Row Ranking."
         }
       },
       5: {
         stage: "🚀 Preparatory Stage (NEP 2020)",
         stageColor: "text-sky-700 bg-sky-50 border-sky-200",
-        summary: "Large ops, Tables 2–15, Fractions & Decimals, Area/Volume intro, Super Senses, Solar System & Notice Writing.",
+        summary: "Indian/International Numbers, Factors/Multiples/LCM, Fractions & Decimals, Area & Volume, Data Averages, NCERT Class 5 English, EVS & SST.",
         mathsTopics: [
+          { id: "place_value", label: "Large Nos & Factors", icon: "🌐", sub: "Lakhs/Millions, HCF/LCM & Roman" },
           { id: "addition", label: "Addition", icon: "➕", sub: "Large numbers" },
           { id: "subtraction", label: "Subtraction", icon: "➖", sub: "Large numbers" },
           { id: "multiplication", label: "Multiplication", icon: "✖️", sub: "Large products" },
           { id: "division", label: "Division", icon: "➗", sub: "Long division" },
           { id: "tables", label: "Tables", icon: "🔢", sub: "Tables 2 to 15" },
-          { id: "fractions", label: "Fractions & Decimals", icon: "🍕", sub: "Decimals & fractions" },
-          { id: "shapes", label: "Shapes", icon: "📐", sub: "Angles, triangles & area" },
-          { id: "measurements", label: "Measurements", icon: "📏", sub: "Area, perimeter, volume" },
-          { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "Squares & sequences" }
+          { id: "fractions", label: "Fractions & Decimals", icon: "🍕", sub: "Decimals, mixed & tenths" },
+          { id: "shapes", label: "Shapes & Angles", icon: "📐", sub: "Angles, triangles & symmetry" },
+          { id: "measurements", label: "Measurements", icon: "📏", sub: "Area, perimeter & volume" },
+          { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "Squares & sequences" },
+          { id: "data_handling", label: "Data & Averages", icon: "📊", sub: "Bar graphs & simple average" }
         ],
         details: {
-          Maths: "Large Add/Sub/Mult/Div, Tables 2–15, Fractions & Decimals, Angles/Triangles, Area/Perimeter/Volume, Patterns.",
-          English: "Tenses, Modals, Active/Passive intro, Notice/Diary/Letter Writing, Unseen Passages, P/Q/R/S Sequencing.",
-          EVS: "Super Senses, Seed Dispersal, Simple Machines, Solar System, Deficiency Diseases, Heart, Rocks & Minerals.",
-          Hindi: "विशेषण, कारक, मुहावरे, संधि परिचय, अपठित गद्यांश, सूचना व पत्र लेखन।",
-          Marathi: "शब्दांच्या जाती, म्हणी, वाक्प्रचार, काळ, उतारा आकलन, पत्र व निबंध लेखन.",
-          Social_Science: "Globes & Latitudes, Freedom Struggle Intro, UN & World Heritage, Natural Disasters & Governance.",
+          Maths: "NCERT Class 5 Maths: Indian & International Number System (Lakhs/Crores vs Millions), Factors/Multiples/HCF/LCM, Large Ops, Tables 2–15, Fractions & Decimals, Angles/Triangles, Area/Perimeter/Volume, Patterns & Averages.",
+          English: "NCERT Class 5 English (Ice-cream Man, Wonderful Waste!, Teamwork, Flying Together, Robinson Crusoe, Rip Van Winkle, Gulliver's Travels, Who Will be Ningthou?); Tenses, Modals, Passive intro, Notice/Diary/Letter & Passages.",
+          EVS: "NCERT Class 5 EVS: Super Senses, Snake Charmer's Story, Tasting to Digesting, Mangoes Round the Year, Every Drop Counts, Seed Dispersal, Simple Machines, Solar System, Deficiency Diseases & Assertion–Reason.",
+          Hindi: "कक्षा 5 हिन्दी: विशेषण, कारक, मुहावरे, संधि परिचय, अपठित गद्यांश, सूचना व पत्र लेखन।",
+          Marathi: "इयत्ता 5 मराठी: शब्दांच्या जाती, म्हणी, वाक्प्रचार, काळ, उतारा आकलन, पत्र व निबंध लेखन.",
+          Social_Science: "Globes & Latitudes, Climate Zones, Freedom Struggle, UN Organs & World Heritage, Natural Disasters & Governance.",
           Puzzles: "Magic Squares & Row-Rule Grids, Caesar Coding & Number Machines, Prime/Square Odd-One-Out, Directions & Ranking."
         }
       },
       6: {
         stage: "🔬 Middle Stage (NEP 2020)",
         stageColor: "text-purple-700 bg-purple-50 border-purple-200",
-        summary: "EVS becomes Science! Integers & Algebra, Tables to 20, Polygons, Circuits, Magnets, Food & Formal Letters.",
+        summary: "Ganita Prakash (Prime Time, HCF/LCM, Integers, Algebra, Ratio, Mensuration, Data), Poorvi English, Curiosity Science & Exploring Society SST.",
         mathsTopics: [
+          { id: "place_value", label: "Prime Time & HCF/LCM", icon: "🔐", sub: "Primes, divisibility, HCF & LCM" },
           { id: "addition", label: "Add & Sub (Integers)", icon: "➕", sub: "Large & integer ops" },
           { id: "multiplication", label: "Mult & Division", icon: "✖️", sub: "Whole numbers & factors" },
           { id: "tables", label: "Tables", icon: "🔢", sub: "Tables up to 20" },
           { id: "fractions", label: "Fractions & Decimals", icon: "🍕", sub: "Operations & conversions" },
-          { id: "algebra", label: "Integers & Algebra", icon: "🔤", sub: "Expressions & ratios" },
-          { id: "shapes", label: "Shapes & Polygons", icon: "📐", sub: "Polygons & angles" },
+          { id: "algebra", label: "Algebra & Ratio", icon: "🔤", sub: "Expressions & ratio-proportion" },
+          { id: "shapes", label: "Shapes & Polygons", icon: "📐", sub: "Polygons, angles & lines" },
           { id: "measurements", label: "Mensuration", icon: "📏", sub: "Perimeter & area" },
-          { id: "patterns", label: "Patterns & Series", icon: "🧩", sub: "Squares, Fibonacci, SVG" }
+          { id: "patterns", label: "Patterns & Series", icon: "🧩", sub: "Squares, Fibonacci & SVG" },
+          { id: "data_handling", label: "Data Handling", icon: "📊", sub: "Frequency & bar graphs" }
         ],
         details: {
-          Maths: "Integers, Mult/Div, Tables to 20, Fractions/Decimals, Algebra & Ratio, Polygons/Angles, Mensuration, Series.",
-          English: "Tenses, Modals, Determiners, Voice, Formal Letter/Message/Diary, Unseen Passages, P/Q/R/S Sequencing.",
-          Science: "Food Components, Sorting Materials, Separation, Body Joints, Electric Circuits, Magnets, Light & Shadows.",
-          Hindi: "संधि-विच्छेद, समास परिचय, उपसर्ग-प्रत्यय, मुहावरे, अपठित गद्यांश, औपचारिक पत्र।",
-          Marathi: "संधी, विभक्ती, वाक्प्रचार व म्हणी, काळ, उतारा आकलन, औपचारिक पत्रलेखन.",
-          Social_Science: "Exploring Society: Harappan Civilisation, Mauryan Empire, Latitudes/Longitudes, Landforms, Panchayati Raj.",
+          Maths: "NCERT Ganita Prakash (Class 6): Prime Time (Primes, Divisibility Rules, HCF/LCM), Integers, Fractions/Decimals, Algebra & Ratio-Proportion, Polygons/Angles, Mensuration, Patterns & Data Handling.",
+          English: "NCERT Poorvi (Class 6): A Bottle of Dew, The Raven and the Fox, Rama to the Rescue, Unlikely Best Friends, Neem Baba, Spices that Heal Us, Yoga, Hamara Bharat; Tenses, Modals, Determiners, Voice & Writing.",
+          Science: "NCERT Curiosity (Class 6): Mindful Eating, Exploring Magnets, Measurement of Length & Motion, Temperature, States of Water, Electric Circuits, Body Joints, Light & Shadows, Beyond Earth & Assertion–Reason.",
+          Hindi: "NCERT मल्हार (कक्षा 6): संधि-विच्छेद, समास परिचय, उपसर्ग-प्रत्यय, मुहावरे, अपठित गद्यांश, औपचारिक पत्र।",
+          Marathi: "इयत्ता 6 मराठी: संधी, विभक्ती, वाक्प्रचार व म्हणी, काळ, उतारा आकलन, औपचारिक पत्रलेखन.",
+          Social_Science: "NCERT Exploring Society (Class 6): Harappan Civilisation, Vedas & Mauryan Empire, Oceans & Continents, Landforms, Latitudes/Longitudes, Panchayati Raj & Governance.",
           Puzzles: "Scaled 3×3 Magic Squares & Matrices, Word-Sum & Shift Coding, Numeric/Verbal Analogies, Compass Directions & Blood Relations."
         }
       },
       7: {
         stage: "🔬 Middle Stage (NEP 2020)",
         stageColor: "text-purple-700 bg-purple-50 border-purple-200",
-        summary: "Integers, Fractions/Decimals/%, Linear Equations, Triangle Angles, Circle/Triangle Area, Acids/Bases & Heat.",
+        summary: "Integers, Comparing Quantities (%, Profit/Loss, SI), Linear Equations, Lines & Triangles, Mean/Median/Mode, Honeycomb English, Science & Medieval SST.",
         mathsTopics: [
-          { id: "integers", label: "Integers & Ops", icon: "🌡️", sub: "Signed arithmetic" },
-          { id: "fractions", label: "Fractions & Decimals", icon: "📊", sub: "Decimals & percentages" },
-          { id: "tables", label: "Tables & Powers", icon: "⚡", sub: "Tables & exponents" },
+          { id: "integers", label: "Integers & Ops", icon: "🌡️", sub: "Signed arithmetic & rules" },
+          { id: "fractions", label: "Comparing Quantities", icon: "💹", sub: "%, Profit/Loss & Simple Interest" },
+          { id: "tables", label: "Tables & Powers", icon: "⚡", sub: "Tables, squares & exponents" },
           { id: "algebra", label: "Algebra", icon: "🔤", sub: "Simple linear equations" },
-          { id: "shapes", label: "Geometry", icon: "📐", sub: "Triangle angles & lines" },
-          { id: "measurements", label: "Mensuration", icon: "📏", sub: "Area of triangle & circle" },
+          { id: "shapes", label: "Lines & Triangles", icon: "📐", sub: "Comp/Supp & triangle angles" },
+          { id: "measurements", label: "Mensuration", icon: "📏", sub: "Triangle, parallelogram & circle" },
+          { id: "data_handling", label: "Mean, Median & Mode", icon: "📊", sub: "Central tendency & range" },
           { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "Number & geometric series" }
         ],
         details: {
-          Maths: "Integers, Fractions/Decimals/%, Tables & Powers, Linear Equations, Triangle Angle Sum, Triangle/Circle Area.",
-          English: "Active/Passive Voice, Reported Speech, Clauses, Conditionals, Formal Email/Report, Passages, P/Q/R/S.",
-          Science: "Nutrition, Heat Transfer (Conduction/Convection/Radiation), Acids/Bases, Physical vs Chemical, Respiration.",
-          Hindi: "संधि, समास, वाच्य, मुहावरे-लोकोक्तियाँ, अपठित गद्यांश, संवाद व औपचारिक पत्र।",
-          Marathi: "प्रयोग (कर्तरी/कर्मणी), समास, संधी, उतारा आकलन, निबंध व पत्रलेखन.",
-          Social_Science: "Medieval India (Cholas, Delhi Sultanate, Mughals), Atmosphere & Interior of Earth, State Government & Equality.",
+          Maths: "NCERT Class 7 Maths: Integers, Comparing Quantities (%, Profit/Loss, Simple Interest), Exponents & Powers, Linear Equations, Lines & Angles (Complementary/Supplementary), Triangle Angle Sum, Mensuration & Mean/Median/Mode/Range.",
+          English: "NCERT Class 7 Honeycomb (Three Questions, Gift of Chappals, Gopal & Hilsa-Fish, Ashes That Made Trees Bloom, Quality, Expert Detectives, Vita-Wonk); Voice, Reported Speech, Clauses, Conditionals & Writing.",
+          Science: "NCERT Class 7 Science: Nutrition in Plants & Animals, Heat Transfer, Acids/Bases & Neutralisation, Physical vs Chemical, Respiration, Transportation, Electric Current, Light, Forests & Assertion–Reason.",
+          Hindi: "कक्षा 7 हिन्दी: संधि, समास, वाच्य, मुहावरे-लोकोक्तियाँ, अपठित गद्यांश, संवाद व औपचारिक पत्र।",
+          Marathi: "इयत्ता 7 मराठी: प्रयोग (कर्तरी/कर्मणी), समास, संधी, उतारा आकलन, निबंध व पत्रलेखन.",
+          Social_Science: "Medieval India (Cholas, Delhi Sultanate, Mughals, Bhakti Movement), Atmosphere, Water & Earth's Interior, State Government, Media & Equality.",
           Puzzles: "Square/Multiplicative Matrices, Coding-Decoding & Function Machines, Logic Analogies, Multi-Turn Directions & Row Ranking."
         }
       },
       8: {
         stage: "🔬 Middle Stage (NEP 2020)",
         stageColor: "text-purple-700 bg-purple-50 border-purple-200",
-        summary: "Rationals, Exponents/Squares/Cubes, Linear Equations, Pythagoras, TSA/Volume, Microorganisms, Sound & Light.",
+        summary: "Rationals, Exponents/Roots, Algebraic Identities, Discount/GST/CI, Quadrilaterals & Pythagoras, Mensuration, Probability, Honeydew English & Class 8 Science/SST.",
         mathsTopics: [
-          { id: "integers", label: "Rational & Integers", icon: "🌡️", sub: "Signed & rational ops" },
-          { id: "exponents", label: "Exponents & Cubes", icon: "⚡", sub: "Squares, cubes & powers" },
-          { id: "algebra", label: "Algebra", icon: "🔤", sub: "Linear equations & factors" },
+          { id: "integers", label: "Rational & Integers", icon: "🌡️", sub: "Signed & rational properties" },
+          { id: "fractions", label: "Discount, GST & CI", icon: "💹", sub: "Tax, compound interest & proportion" },
+          { id: "exponents", label: "Exponents & Roots", icon: "⚡", sub: "Laws of powers, √ & ∛" },
+          { id: "algebra", label: "Algebra & Identities", icon: "🔤", sub: "Linear eqs, (a±b)² & factors" },
           { id: "shapes", label: "Geometry", icon: "📐", sub: "Pythagoras & quadrilaterals" },
           { id: "measurements", label: "Mensuration", icon: "📏", sub: "TSA & Volume (Cuboid/Cube)" },
+          { id: "data_handling", label: "Probability & Pie", icon: "🎲", sub: "Dice/coin chance & pie angles" },
           { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "Cubes, algebraic & SVG" }
         ],
         details: {
-          Maths: "Rationals & Integers, Exponents/Squares/Cubes, Linear Equations, Pythagoras/Quadrilaterals, TSA & Volume.",
-          English: "Voice, Direct/Indirect Speech, Gerunds/Participles, Conditionals, Idioms, Editor Letter/Debate/Article, Passages.",
-          Science: "Crop Production, Microorganisms, Coal/Petroleum, Combustion, Cell Structure, Force/Pressure, Sound, Light.",
-          Hindi: "संधि, समास, अलंकार, पद-परिचय, अपठित गद्यांश, संपादक को पत्र व अनुच्छेद लेखन।",
-          Marathi: "प्रयोग, समास, अलंकार, शुद्धलेखन, उतारा आकलन, निबंध व औपचारिक पत्र.",
-          Social_Science: "Modern India (1857 Revolt, Freedom Movement), Resources & Agriculture, Indian Constitution, Parliament & Judiciary.",
+          Maths: "NCERT Class 8 Maths: Rational Numbers, Discount/GST/Compound Interest & Direct-Inverse Proportion, Exponents & Square/Cube Roots, Linear Equations & Algebraic Identities, Quadrilaterals & Pythagoras, TSA & Volume, Probability & Pie Charts.",
+          English: "NCERT Class 8 Honeydew (Best Christmas Present, The Tsunami, Glimpses of the Past, Bepin Choudhury, Summit Within, Jody's Fawn, Visit to Cambridge, Ant & Cricket); Voice, Speech, Gerunds, Conditionals, Idioms & Writing.",
+          Science: "NCERT Class 8 Science: Crop Production, Microorganisms, Coal & Petroleum, Combustion, Conservation, Cell Structure, Reproduction, Force/Pressure, Friction, Sound, Chemical Effects of Current, Light & Assertion–Reason.",
+          Hindi: "कक्षा 8 हिन्दी: संधि, समास, अलंकार, पद-परिचय, अपठित गद्यांश, संपादक को पत्र व अनुच्छेद लेखन।",
+          Marathi: "इयत्ता 8 मराठी: प्रयोग, समास, अलंकार, शुद्धलेखन, उतारा आकलन, निबंध व औपचारिक पत्र.",
+          Social_Science: "Modern India (1857 Revolt, Social Reformers, Freedom Movement), Resources, Agriculture & Industries, Indian Constitution, Secularism, Parliament & Judiciary.",
           Puzzles: "Advanced Magic Squares & Matrices, Cipher Coding & Algebraic Machines, Olympiad Analogies, Compass Sense, Ranking & Blood Relations."
         }
       }
@@ -1103,7 +1114,14 @@
             { id: "eng_mridang", label: "Mridang Book Quiz", icon: "📕", sub: "Units 1–4 Stories, Poems & Phonics" }
           ] : cls === 3 ? [
             { id: "eng_santoor", label: "Santoor Book Quiz", icon: "📘", sub: "NCERT Santoor Stories, Poems & Vocab" }
-          ] : [])
+          ] : [
+            {
+              id: "eng_book",
+              label: ({ 1: "Mridang 1 Quiz", 4: "Class 4 Book Quiz", 5: "Class 5 Book Quiz", 6: "Poorvi Book Quiz", 7: "Honeycomb Quiz", 8: "Honeydew Quiz" })[cls] || "NCERT Book Quiz",
+              icon: "📗",
+              sub: ({ 1: "NCERT Mridang 1 Poems & Stories", 4: "NCERT Class 4 Chapters & Vocab", 5: "NCERT Class 5 Chapters & Vocab", 6: "NCERT Poorvi Units & Chapters", 7: "NCERT Honeycomb Stories & Poems", 8: "NCERT Honeydew Stories & Poems" })[cls]
+            }
+          ])
         },
         {
           id: "evs", label: isMiddle ? "Science" : "EVS", icon: isMiddle ? "🔬" : "🌿",
@@ -1221,6 +1239,129 @@
        6. PROCEDURAL MATHS & LOGIC GENERATORS (100% DYNAMIC + DEDUPED)
        ========================================================================= */
     function genPlaceValue(cls) {
+      if (cls === 1) {
+        const roll = Math.random();
+        if (roll < 0.35) {
+          const n = randInt(11, 89), askAfter = Math.random() < 0.5, ans = askAfter ? n + 1 : n - 1;
+          return {
+            topicLabel: "Numbers 1–99 (Before & After)",
+            prompt: askAfter ? `Which number comes JUST AFTER ${n}?` : `Which number comes JUST BEFORE ${n}?`,
+            options: makeNumericOptions(ans, 3),
+            answer: String(ans),
+            method: { title: askAfter ? "Count 1 Forward" : "Count 1 Backward", steps: [askAfter ? `Add 1 to ${n}: ${n} + 1 = ${ans}.` : `Subtract 1 from ${n}: ${n} − 1 = ${ans}.`], finalStep: `Answer = ${ans}`, tip: "After = +1; Before = −1!" }
+          };
+        }
+        if (roll < 0.70) {
+          const t = randInt(1, 8), o = randInt(1, 9), num = t * 10 + o;
+          return {
+            topicLabel: "Numbers 1–99 (Tens & Ones)",
+            prompt: `How many TENS and ONES make the number ${num}?`,
+            options: shuffle([`${t} tens and ${o} ones`, `${o} tens and ${t} ones`, `${t + 1} tens and ${o} ones`, `${t} tens and ${Math.max(0, o - 1)} ones`]),
+            answer: `${t} tens and ${o} ones`,
+            method: { title: "Splitting into Tens & Ones", steps: [`${num} = ${t * 10} + ${o}.`, `Left digit = ${t} tens, right digit = ${o} ones.`], finalStep: `${t} tens and ${o} ones`, tip: "Every bundle of 10 is 1 ten!" }
+          };
+        }
+        const a = randInt(12, 85), b = a + randInt(3, 12), askBig = Math.random() < 0.5;
+        return {
+          topicLabel: "Comparing Numbers (1–99)",
+          prompt: `Compare ${a} and ${b}. Which number is ${askBig ? "BIGGER" : "SMALLER"}?`,
+          options: shuffle([String(a), String(b), String(b + 5), String(Math.max(1, a - 4))]),
+          answer: String(askBig ? b : a),
+          method: { title: "Compare Tens First", steps: [`Check tens digit of ${a} and ${b}.`, `${b} > ${a}.`], finalStep: `Answer = ${askBig ? b : a}`, tip: "More tens always means a bigger number!" }
+        };
+      }
+      if (cls === 4) {
+        const roll = Math.random();
+        if (roll < 0.35) {
+          const d = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4);
+          const num = d[0] * 1000 + d[1] * 100 + d[2] * 10 + d[3];
+          const posIdx = randInt(0, 3);
+          const posNames = ["Thousands", "Hundreds", "Tens", "Ones"];
+          const mults = [1000, 100, 10, 1];
+          const dig = d[posIdx], pv = dig * mults[posIdx];
+          return {
+            topicLabel: "4-Digit Place Value",
+            prompt: `What is the PLACE VALUE of the digit ${dig} in ${num}?`,
+            options: shuffle(Array.from(new Set([String(pv), String(dig), String(dig * 10), String(dig * 100), String(dig * 1000)])).slice(0, 4)),
+            answer: String(pv),
+            method: { title: "Th–H–T–O Place Value", steps: [`Digit ${dig} is in the ${posNames[posIdx]} place.`, `${dig} × ${mults[posIdx]} = ${pv}.`], finalStep: `Place Value = ${pv}`, tip: "Count places from right: O, T, H, Th!" }
+          };
+        }
+        if (roll < 0.70) {
+          const rom = pick([
+            ["XIV", 14], ["XIX", 19], ["XXIV", 24], ["XXIX", 29], ["XXXV", 35], ["XL", 40], ["XLII", 42], ["XLV", 45], ["XLIX", 49], ["L", 50]
+          ]);
+          return {
+            topicLabel: "Roman Numerals (I–L)",
+            prompt: `What Hindu-Arabic number does the Roman numeral '${rom[0]}' represent?`,
+            options: makeNumericOptions(rom[1], 4),
+            answer: String(rom[1]),
+            method: { title: "Reading Roman Numerals", steps: ["I=1, V=5, X=10, L=50.", "Smaller numeral before a larger one is subtracted (IV=4, IX=9, XL=40)."], finalStep: `${rom[0]} = ${rom[1]}`, tip: "XL = 50 − 10 = 40; XIX = 10 + 9 = 19!" }
+          };
+        }
+        const n = randInt(1120, 8880), rounded = Math.round(n / 100) * 100;
+        return {
+          topicLabel: "Rounding to Nearest 100",
+          prompt: `Round ${n} to the nearest 100:`,
+          options: shuffle(Array.from(new Set([String(rounded), String(rounded + 100), String(Math.max(1000, rounded - 100)), String(Math.round(n / 10) * 10)])).slice(0, 4)),
+          answer: String(rounded),
+          method: { title: "Nearest 100 Rule", steps: [`Look at the tens digit of ${n} (which is ${Math.floor((n % 100) / 10)}).`, `${(n % 100) >= 50 ? "50 or more → round UP" : "Less than 50 → round DOWN"}.`], finalStep: `${n} rounds to ${rounded}`, tip: "Last two digits ≥ 50 climb up to the next hundred!" }
+        };
+      }
+      if (cls === 5) {
+        const roll = Math.random();
+        if (roll < 0.38) {
+          const q5 = pick([
+            { q: "In the Indian vs International Number System, 1 MILLION equals how many LAKHS?", opts: ["10 Lakhs", "1 Lakh", "100 Lakhs", "1000 Lakhs"], ans: "10 Lakhs", steps: ["1,000,000 = 10,00,000 = 10 Lakhs."], tip: "1 Million = 10 Lakhs; 1 Crore = 10 Millions!" },
+            { q: "How many MILLIONS make 1 CRORE?", opts: ["10 Millions", "1 Million", "100 Millions", "1000 Millions"], ans: "10 Millions", steps: ["1 Crore = 1,00,00,000 = 10,000,000 = 10 Millions."], tip: "1 Crore has 7 zeros; 1 Million has 6 zeros!" },
+            { q: "What is the Hindu-Arabic value of the Roman numeral 'XC'?", opts: ["90", "110", "40", "60"], ans: "90", steps: ["C = 100, X = 10. Smaller before larger → 100 − 10 = 90."], tip: "XL = 40, XC = 90, CD = 400, CM = 900!" },
+            { q: "What is the value of the Roman numeral 'CD'?", opts: ["400", "600", "900", "150"], ans: "400", steps: ["D = 500, C = 100 → 500 − 100 = 400."], tip: "C=100, D=500, M=1000!" }
+          ]);
+          return {
+            topicLabel: "Large Numbers & Roman (Class 5)",
+            prompt: q5.q,
+            options: shuffle(q5.opts),
+            answer: q5.ans,
+            method: { title: "Number System Conversion", steps: q5.steps, finalStep: `Answer: ${q5.ans}`, tip: q5.tip }
+          };
+        }
+        const pairs = [[6, 8, 24, 2], [4, 6, 12, 2], [8, 12, 24, 4], [9, 12, 36, 3], [10, 15, 30, 5], [12, 18, 36, 6]];
+        const pr = pick(pairs), askLCM = Math.random() < 0.5, ans = askLCM ? pr[2] : pr[3];
+        return {
+          topicLabel: askLCM ? "LCM (Multiples)" : "HCF (Common Factors)",
+          prompt: `Find the ${askLCM ? "LCM (Lowest Common Multiple)" : "HCF (Highest Common Factor)"} of ${pr[0]} and ${pr[1]}:`,
+          options: makeNumericOptions(ans, askLCM ? 6 : 2),
+          answer: String(ans),
+          method: { title: askLCM ? "Listing Multiples" : "Listing Factors", steps: [askLCM ? `List multiples of ${pr[0]} and ${pr[1]} and find the first common one.` : `List factors of ${pr[0]} and ${pr[1]} and find the largest common one.`], finalStep: `${askLCM ? "LCM" : "HCF"} = ${ans}`, tip: "HCF is always ≤ smaller number; LCM is always ≥ larger number!" }
+        };
+      }
+      if (cls === 6) {
+        const roll = Math.random();
+        if (roll < 0.35) {
+          const pQ = pick([
+            { q: "Which is the ONLY EVEN PRIME number?", opts: ["2", "4", "0", "1"], ans: "2", steps: ["2 has exactly two factors: 1 and 2. Every other even number is divisible by 2."], tip: "1 is neither prime nor composite; 2 is the smallest & only even prime!" },
+            { q: "Which of these numbers is a PRIME number?", opts: ["29", "27", "33", "39"], ans: "29", steps: ["27=3×9, 33=3×11, 39=3×13; 29 has only factors 1 and 29."], tip: "Check divisibility by 2, 3, 5, and 7!" },
+            { q: "A number is divisible by 3 if:", opts: ["The sum of its digits is divisible by 3", "Its last digit is 3", "It is an odd number", "Its first digit is 3"], ans: "The sum of its digits is divisible by 3", steps: ["Example: 123 → 1+2+3 = 6 (divisible by 3)."], tip: "Same digit-sum rule works for 9 too!" },
+            { q: "Which pair of numbers is CO-PRIME (HCF = 1)?", opts: ["8 and 15", "6 and 9", "12 and 18", "10 and 25"], ans: "8 and 15", steps: ["Factors of 8: 1,2,4,8; Factors of 15: 1,3,5,15 → only common factor is 1!"], tip: "Co-prime numbers don't need to be prime themselves, just have HCF = 1." }
+          ]);
+          return {
+            topicLabel: "Prime Time (Ganita Prakash)",
+            prompt: pQ.q,
+            options: shuffle(pQ.opts),
+            answer: pQ.ans,
+            method: { title: "Primes & Divisibility", steps: pQ.steps, finalStep: `Answer: ${pQ.ans}`, tip: pQ.tip }
+          };
+        }
+        const pairs = [[12, 16, 48, 4], [15, 20, 60, 5], [18, 24, 72, 6], [14, 21, 42, 7], [16, 24, 48, 8], [20, 30, 60, 10]];
+        const pr = pick(pairs), askLCM = Math.random() < 0.5, ans = askLCM ? pr[2] : pr[3];
+        return {
+          topicLabel: askLCM ? "LCM (Class 6)" : "HCF (Class 6)",
+          prompt: `Find the ${askLCM ? "LCM" : "HCF"} of ${pr[0]} and ${pr[1]}:`,
+          options: makeNumericOptions(ans, askLCM ? 8 : 2),
+          answer: String(ans),
+          method: { title: "Prime Factorisation", steps: [`Factorise ${pr[0]} and ${pr[1]} into primes.`, askLCM ? "Take highest powers of all primes." : "Multiply only the common prime factors."], finalStep: `${askLCM ? "LCM" : "HCF"} = ${ans}`, tip: "Remember: HCF × LCM = Product of the two numbers!" }
+        };
+      }
       if (cls === 3) {
         const roll = Math.random();
         if (roll < 0.25) {
@@ -1390,6 +1531,73 @@
     }
 
     function genDataHandling(cls) {
+      if (cls === 7) {
+        const roll = Math.random();
+        if (roll < 0.35) {
+          const avg = randInt(8, 22), d1 = randInt(2, 5), d2 = randInt(1, 4);
+          const arr = shuffle([avg - d1, avg - d2, avg, avg + d2, avg + d1]);
+          const sum = arr.reduce(function (a, b) { return a + b; }, 0);
+          return {
+            topicLabel: "Data Handling (Mean)",
+            prompt: `Find the ARITHMETIC MEAN (average) of: ${arr.join(", ")}`,
+            options: makeNumericOptions(avg, 3),
+            answer: String(avg),
+            method: { title: "Mean Formula", steps: [`Sum = ${arr.join(" + ")} = ${sum}.`, `Divide by count (5): ${sum} ÷ 5 = ${avg}.`], finalStep: `Mean = ${avg}`, tip: "Mean = Sum of observations ÷ Number of observations!" }
+          };
+        }
+        if (roll < 0.68) {
+          const sorted = [randInt(3, 8), randInt(9, 14), randInt(15, 22), randInt(23, 30), randInt(31, 40)];
+          const askMedian = Math.random() < 0.55;
+          const ans = askMedian ? sorted[2] : (sorted[4] - sorted[0]);
+          const disp = shuffle(sorted);
+          return {
+            topicLabel: askMedian ? "Data Handling (Median)" : "Data Handling (Range)",
+            prompt: askMedian
+              ? `Find the MEDIAN (middle value) of: ${disp.join(", ")}`
+              : `Find the RANGE of the observations: ${disp.join(", ")}`,
+            options: makeNumericOptions(ans, 4),
+            answer: String(ans),
+            method: { title: askMedian ? "Arrange & Pick Middle" : "Max − Min", steps: [askMedian ? `Sort ascending: ${sorted.join(", ")}. Middle (3rd) value = ${sorted[2]}.` : `Highest = ${sorted[4]}, Lowest = ${sorted[0]}. Range = ${sorted[4]} − ${sorted[0]}.`], finalStep: `Answer = ${ans}`, tip: askMedian ? "Always sort the data BEFORE finding the median!" : "Range = Highest − Lowest!" }
+          };
+        }
+        const m = randInt(4, 15);
+        const others = shuffle([m - 2, m + 1, m + 3, m + 5]).slice(0, 3);
+        const arr = shuffle([m, m, m, others[0], others[1], others[2]]);
+        return {
+          topicLabel: "Data Handling (Mode)",
+          prompt: `Find the MODE of the data set: ${arr.join(", ")}`,
+          options: shuffle([String(m), String(others[0]), String(others[1]), String(others[2])]),
+          answer: String(m),
+          method: { title: "Most Frequent Observation", steps: [`Count how many times each number appears.`, `${m} appears 3 times (most often).`], finalStep: `Mode = ${m}`, tip: "MOde = MOst often!" }
+        };
+      }
+      if (cls === 8) {
+        const roll = Math.random();
+        if (roll < 0.60) {
+          const pq = pick([
+            { q: "A fair 6-sided die is rolled once. What is the probability of getting an EVEN number (2, 4, or 6)?", opts: ["1/2", "1/3", "1/6", "2/3"], ans: "1/2", steps: ["Favourable outcomes = {2, 4, 6} → 3. Total outcomes = 6.", "P = 3/6 = 1/2."], tip: "Probability = Favourable outcomes ÷ Total equally likely outcomes!" },
+            { q: "A fair 6-sided die is rolled once. What is the probability of getting a number GREATER THAN 4?", opts: ["1/3", "1/2", "1/6", "2/3"], ans: "1/3", steps: ["Numbers > 4 are {5, 6} → 2 outcomes out of 6.", "P = 2/6 = 1/3."], tip: "Always simplify the fraction (2/6 = 1/3)!" },
+            { q: "A bag has 3 red balls and 5 blue balls. One ball is drawn at random. Probability of drawing a RED ball?", opts: ["3/8", "5/8", "3/5", "1/3"], ans: "3/8", steps: ["Total balls = 3 + 5 = 8. Red balls = 3.", "P(Red) = 3/8."], tip: "Add all balls to get the denominator!" },
+            { q: "A fair coin is tossed once. What is the probability of getting a HEAD?", opts: ["1/2", "1/4", "1", "0"], ans: "1/2", steps: ["2 equally likely outcomes: Head or Tail → 1/2."], tip: "50-50 chance = 1/2!" },
+            { q: "What is the probability of an IMPOSSIBLE event (like rolling a 7 on a standard 1–6 die)?", opts: ["0", "1", "1/6", "1/2"], ans: "0", steps: ["0 favourable outcomes out of 6 → 0."], tip: "Probability is always between 0 (impossible) and 1 (certain)!" }
+          ]);
+          return {
+            topicLabel: "Probability (Class 8)",
+            prompt: pq.q,
+            options: shuffle(pq.opts),
+            answer: pq.ans,
+            method: { title: "Probability Formula", steps: pq.steps, finalStep: `Probability = ${pq.ans}`, tip: pq.tip }
+          };
+        }
+        const frac = pick([["1/4", 90], ["1/2", 180], ["1/3", 120], ["1/6", 60], ["1/5", 72], ["1/8", 45]]);
+        return {
+          topicLabel: "Pie Chart (Central Angle)",
+          prompt: `In a Pie Chart, a sector represents ${frac[0]} of the total data. What is its CENTRAL ANGLE?`,
+          options: makeNumericOptions(frac[1], 15).map(function (v) { return v + "°"; }),
+          answer: frac[1] + "°",
+          method: { title: "Pie Chart Sector Angle", steps: ["A full circle has 360°.", `Central angle = ${frac[0]} × 360° = ${frac[1]}°.`], finalStep: `Angle = ${frac[1]}°`, tip: "Always multiply the fraction by 360°!" }
+        };
+      }
       if (cls === 3 && Math.random() < 0.35) {
         const groups = randInt(1, 4), extra = randInt(0, 4), total = groups * 5 + extra;
         const tallyText = `${groups} bundle(s) of 5 (|||| crossed) and ${extra} single line(s)`;
@@ -1870,6 +2078,63 @@
           method: { title: "Decimal Addition", steps: ["Align decimal points vertically.", `Add tenths, then ones: ${a.toFixed(1)} + ${b.toFixed(1)}.`], finalStep: `Sum = ${ans.toFixed(1)}`, tip: "Decimal points always stay in one straight line!" }
         };
       }
+      if (cls === 7 && Math.random() < 0.55) {
+        if (Math.random() < 0.5) {
+          const p = pick([500, 1000, 2000, 4000]), r = pick([5, 8, 10]), t = pick([2, 3, 4]);
+          const si = (p * r * t) / 100;
+          return {
+            topicLabel: "Simple Interest (Class 7)",
+            prompt: `Find the Simple Interest (SI) on ₹${p} at ${r}% per annum for ${t} years:`,
+            options: makeNumericOptions(si, 40).map(function (v) { return "₹" + v; }),
+            answer: "₹" + si,
+            method: { title: "SI = (P × R × T) / 100", steps: [`SI = (${p} × ${r} × ${t}) ÷ 100 = ${p * r * t} ÷ 100.`], finalStep: `SI = ₹${si}`, tip: "Always divide P × R × T by 100!" }
+          };
+        }
+        const cp = pick([200, 400, 500, 800]), pctGain = pick([10, 20, 25]), sp = cp + (cp * pctGain) / 100;
+        return {
+          topicLabel: "Profit % (Class 7)",
+          prompt: `A shopkeeper buys a bag for ₹${cp} (CP) and sells it for ₹${sp} (SP). What is his PROFIT PERCENT?`,
+          options: makeNumericOptions(pctGain, 5).map(function (v) { return v + "%"; }),
+          answer: pctGain + "%",
+          method: { title: "Profit % Formula", steps: [`Profit = SP − CP = ₹${sp} − ₹${cp} = ₹${sp - cp}.`, `Profit % = (${sp - cp} ÷ ${cp}) × 100 = ${pctGain}%.`], finalStep: `Profit = ${pctGain}%`, tip: "Profit % and Loss % are ALWAYS calculated on Cost Price (CP)!" }
+        };
+      }
+      if (cls === 8) {
+        const roll = Math.random();
+        if (roll < 0.45) {
+          const mp = pick([400, 500, 800, 1000, 1200]), disc = pick([10, 15, 20, 25]);
+          const sp = mp - (mp * disc) / 100;
+          return {
+            topicLabel: "Discount & Sale Price (Class 8)",
+            prompt: `An item has a Marked Price of ₹${mp} with a ${disc}% discount. What is the SALE PRICE?`,
+            options: makeNumericOptions(sp, 35).map(function (v) { return "₹" + v; }),
+            answer: "₹" + sp,
+            method: { title: "Discount Calculation", steps: [`Discount = ${disc}% of ₹${mp} = ₹${(mp * disc) / 100}.`, `Sale Price = ₹${mp} − ₹${(mp * disc) / 100} = ₹${sp}.`], finalStep: `Sale Price = ₹${sp}`, tip: "Discount is always subtracted from Marked Price!" }
+          };
+        }
+        if (roll < 0.75) {
+          const base = pick([500, 1000, 2000]), gst = pick([5, 12, 18]), total = base + (base * gst) / 100;
+          return {
+            topicLabel: "GST / Sales Tax (Class 8)",
+            prompt: `A mixer costs ₹${base} plus ${gst}% GST. What is the final bill amount?`,
+            options: makeNumericOptions(total, 40).map(function (v) { return "₹" + v; }),
+            answer: "₹" + total,
+            method: { title: "Adding GST", steps: [`GST = ${gst}% of ₹${base} = ₹${(base * gst) / 100}.`, `Bill = ₹${base} + ₹${(base * gst) / 100} = ₹${total}.`], finalStep: `Final Bill = ₹${total}`, tip: "GST is added to the price; Discount is subtracted!" }
+          };
+        }
+        const workers1 = pick([4, 6, 8]), days1 = pick([6, 8, 12]), workers2 = pick([2, 3, 4]);
+        const prod = workers1 * days1;
+        if (prod % workers2 === 0) {
+          const days2 = prod / workers2;
+          return {
+            topicLabel: "Inverse Proportion (Class 8)",
+            prompt: `If ${workers1} workers can paint a wall in ${days1} days, how many days will ${workers2} workers take at the same rate?`,
+            options: makeNumericOptions(days2, 3).map(function (v) { return v + " days"; }),
+            answer: days2 + " days",
+            method: { title: "Inverse Proportion (x₁y₁ = x₂y₂)", steps: [`Fewer workers need MORE days (inverse proportion).`, `${workers1} × ${days1} = ${workers2} × ? → ${prod} ÷ ${workers2} = ${days2}.`], finalStep: `${days2} days`, tip: "In inverse proportion, the product x × y stays constant!" }
+          };
+        }
+      }
       const pct = pick([10, 15, 20, 25, 40, 50, 75]);
       const base = pick([40, 60, 80, 100, 120, 200, 400]);
       const ans = (pct * base) / 100;
@@ -1901,6 +2166,21 @@
     }
 
     function genExponents(cls) {
+      if (cls === 8 && Math.random() < 0.45) {
+        const eQ = pick([
+          { q: "Using Laws of Exponents, simplify: 2³ × 2⁴ = ?", opts: ["2⁷ (128)", "2¹²", "4⁷", "2¹"], ans: "2⁷ (128)", steps: ["aᵐ × aⁿ = aᵐ⁺ⁿ → 2³⁺⁴ = 2⁷ = 128."], tip: "Same base multiplying → ADD the exponents!" },
+          { q: "What is the value of any non-zero number raised to power 0, e.g., 15⁰?", opts: ["1", "0", "15", "−1"], ans: "1", steps: ["Law of Exponents: a⁰ = 1 for any a ≠ 0."], tip: "Anything (non-zero) to the power 0 is ALWAYS 1!" },
+          { q: "Find the square root √225:", opts: ["15", "25", "14", "16"], ans: "15", steps: ["15 × 15 = 225, so √225 = 15."], tip: "Numbers ending in 5 have squares ending in 25!" },
+          { q: "Find the cube root ∛125:", opts: ["5", "25", "15", "3"], ans: "5", steps: ["5 × 5 × 5 = 125, so ∛125 = 5."], tip: "Memorise cubes 1³ to 10³!" }
+        ]);
+        return {
+          topicLabel: "Exponents & Roots (Class 8)",
+          prompt: eQ.q,
+          options: shuffle(eQ.opts),
+          answer: eQ.ans,
+          method: { title: "Exponent & Root Laws", steps: eQ.steps, finalStep: `Answer: ${eQ.ans}`, tip: eQ.tip }
+        };
+      }
       if (Math.random() < 0.55) {
         const n = randInt(3, cls === 8 ? 19 : 14), ans = n * n;
         return {
@@ -1922,6 +2202,21 @@
     }
 
     function genAlgebra(cls) {
+      if (cls === 8 && Math.random() < 0.5) {
+        const idQ = pick([
+          { q: "Using the identity (a + b)(a − b) = a² − b², evaluate 51 × 49:", opts: ["2499", "2501", "2490", "2599"], ans: "2499", steps: ["51 × 49 = (50 + 1)(50 − 1) = 50² − 1² = 2500 − 1."], tip: "a² − b² = (a + b)(a − b) makes mental multiplication super fast!" },
+          { q: "Expand using identity: (x + 5)² = ?", opts: ["x² + 10x + 25", "x² + 25", "x² + 5x + 25", "x² − 10x + 25"], ans: "x² + 10x + 25", steps: ["(a + b)² = a² + 2ab + b² = x² + 2(x)(5) + 5²."], tip: "Never forget the middle '2ab' term!" },
+          { q: "Factorise completely: x² − 36", opts: ["(x + 6)(x − 6)", "(x − 6)²", "(x + 6)²", "(x − 18)(x + 2)"], ans: "(x + 6)(x − 6)", steps: ["x² − 6² uses a² − b² = (a + b)(a − b)."], tip: "Difference of two squares!" },
+          { q: "Factorise: 6x + 18", opts: ["6(x + 3)", "3(x + 6)", "6(x + 18)", "x(6 + 18)"], ans: "6(x + 3)", steps: ["Take out the highest common factor 6: 6x + 6×3 = 6(x + 3)."], tip: "Check by multiplying back: 6×x + 6×3 = 6x + 18!" }
+        ]);
+        return {
+          topicLabel: "Algebraic Identities (Class 8)",
+          prompt: idQ.q,
+          options: shuffle(idQ.opts),
+          answer: idQ.ans,
+          method: { title: "Standard Algebraic Identity", steps: idQ.steps, finalStep: `Answer: ${idQ.ans}`, tip: idQ.tip }
+        };
+      }
       if (cls === 6) {
         const x = randInt(2, 14), k = randInt(2, 12), m = randInt(2, 5), ans = m * x + k;
         return {
@@ -2832,10 +3127,62 @@
       ];
     }
 
+    function buildNCERTBookPool(cls) {
+      if (cls === 1) return [
+        { q: "In Mridang 1 'Two Little Hands', what do our two little eyes help us do?", opts: ["Open wide and see","Clap loudly","Walk fast","Jump high"], ans: "Open wide and see", steps: ["'Two little eyes are open wide' to see the world."], tip: "Action rhyme about body parts!" },
+        { q: "In Mridang 1 'The Cap-seller and the Monkeys', how did the cap-seller get his caps back from the monkeys?", opts: ["He threw his own cap down, and the monkeys copied him!","He climbed the tree","He called a lion","He gave them ice cream"], ans: "He threw his own cap down, and the monkeys copied him!", steps: ["Monkeys love to imitate—when he threw his cap, they threw theirs too!"], tip: "Smart thinking beats anger!" },
+        { q: "In Mridang 1 'Anandi's Rainbow', what did Anandi paint on the flowers in her garden?", opts: ["Colours of the rainbow (except yellow, which she left for the sun)","Only black","Only grey","Nothing"], ans: "Colours of the rainbow (except yellow, which she left for the sun)", steps: ["Anandi loved the bright rainbow and shared its colours with her garden."], tip: "7 colours of rainbow: VIBGYOR!" },
+        { q: "In Mridang 1 'A Farm', which sound does a cow make?", opts: ["Moo... moo...","Meow... meow...","Quack... quack...","Chirp... chirp..."], ans: "Moo... moo...", steps: ["Cow = Moo, Duck = Quack, Cat = Meow, Hen = Cluck."], tip: "Match farm animals to their sounds!" },
+        { q: "In Mridang 1 'The Four Seasons', in which season do we eat cool mangoes and wear cotton clothes?", opts: ["Summer","Winter","Monsoon","Spring"], ans: "Summer", steps: ["Summer is hot and sunny—cotton clothes keep us cool."], tip: "Summer = Cotton & Mangoes; Winter = Woollen!" },
+        { q: "In Mridang 1 'Greetings', what polite word do we say when someone helps us?", opts: ["Thank you","Go away","Quiet","Never"], ans: "Thank you", steps: ["Magic polite words: Please, Sorry, Thank you, Excuse me."], tip: "Good manners make everyone smile!" }
+      ];
+      if (cls === 4) return [
+        { q: "In Class 4 'Neha's Alarm Clock', after her alarm clock stopped and birds stayed quiet, what STILL woke Neha up at 6 o'clock?", opts: ["The bright warm Sun and her own body clock!","A loud drum","A telephone","Her pet dog"], ans: "The bright warm Sun and her own body clock!", steps: ["Our body has an internal clock that wakes us at our daily habit time."], tip: "Regular sleep builds a natural body clock!" },
+        { q: "In Class 4 'Nasruddin's Aim', what did Nasruddin say when his THIRD arrow finally hit the target?", opts: ["'Did you see that? It was MY aim!'","'It was Azad's aim'","'It was the chief guard's aim'","'I missed again'"], ans: "'Did you see that? It was MY aim!'", steps: ["He blamed misses on others, then happily claimed the lucky hit!"], tip: "A classic funny Mulla Nasruddin tale!" },
+        { q: "In Class 4 'Alice in Wonderland', why did Alice follow the White Rabbit?", opts: ["It wore a waistcoat, carried a pocket watch, and spoke!","It stole her book","It was chasing a cat","It was flying"], ans: "It wore a waistcoat, carried a pocket watch, and spoke!", steps: ["Alice's curiosity led her down the rabbit hole."], tip: "Curiosity starts great adventures!" },
+        { q: "In Class 4 'The Scholar's Mother Tongue', how did Birbal find out the Pundit's real mother tongue?", opts: ["He tickled the sleeping Pundit's ear with a feather, and he cried out in Telugu!","He asked the king","He read his passport","He gave him a test"], ans: "He tickled the sleeping Pundit's ear with a feather, and he cried out in Telugu!", steps: ["In times of sudden surprise, people naturally speak their mother tongue."], tip: "Birbal's wit solved the riddle!" },
+        { q: "In Class 4 'The Giving Tree', what did the tree keep giving to the boy throughout his life?", opts: ["Apples, branches, trunk, and finally its stump to rest on","Gold coins","New clothes","Bicycles"], ans: "Apples, branches, trunk, and finally its stump to rest on", steps: ["The story shows the selfless love and generosity of nature."], tip: "Respect and care for trees!" },
+        { q: "In Class 4 'Hiawatha', what special gift did young Hiawatha learn from nature?", opts: ["The language of all birds and beasts","How to drive a train","How to build skyscrapers","How to bake cakes"], ans: "The language of all birds and beasts", steps: ["He called the birds 'Hiawatha's Chickens' and animals 'Hiawatha's Brothers'."], tip: "Poem by H. W. Longfellow!" }
+      ];
+      if (cls === 5) return [
+        { q: "In Class 5 'Wonderful Waste!', what famous Kerala dish did the cook invent using leftover vegetable scraps?", opts: ["Avial","Biryani","Dhokla","Jalebi"], ans: "Avial", steps: ["He washed and cooked the scraps with coconut, curry leaves, curd, and coconut oil."], tip: "Waste can be turned into something wonderful!" },
+        { q: "In Class 5 'Flying Together', how did the wise old goose help the flock escape the hunter's net?", opts: ["He told them to pretend to be dead until all were thrown down, then fly away together!","He fought the hunter alone","He hid in a cave","He cut the tree"], ans: "He told them to pretend to be dead until all were thrown down, then fly away together!", steps: ["Teamwork and listening to wise advice saved every goose."], tip: "Unity is strength!" },
+        { q: "In Class 5 'Rip Van Winkle', how many years did Rip sleep in the Kaatskill Mountains?", opts: ["20 years","2 years","5 years","100 years"], ans: "20 years", steps: ["When he woke up, his beard was long and white and his village had changed."], tip: "Story by Washington Irving!" },
+        { q: "In Class 5 'Who Will be Ningthou?', why was Sanatombi chosen as the future ruler of Manipur?", opts: ["Because she felt the pain of trees, birds, and all living beings","Because she won the horse race","Because she was the tallest","Because she cut the banyan tree"], ans: "Because she felt the pain of trees, birds, and all living beings", steps: ["A true ruler (Leima/Ningthou) loves and protects all life with empathy."], tip: "Kindness and empathy make great leaders!" },
+        { q: "In Class 5 'Robinson Crusoe', what frightened Robinson on the sandy beach of his island?", opts: ["A single human footprint in the sand","A falling coconut","A colourful shell","A small crab"], ans: "A single human footprint in the sand", steps: ["He had been alone for years, so a mysterious footprint startled him."], tip: "Classic novel by Daniel Defoe!" },
+        { q: "In Class 5 'Ice-cream Man', what does the poet compare the ice-cream cart to?", opts: ["A flower bed of roses and sweet peas","A fast train","A snowy mountain","A giant ship"], ans: "A flower bed of roses and sweet peas", steps: ["Children cluster around the cart just like honeybees around flowers!"], tip: "Simile/Metaphor in poetry!" }
+      ];
+      if (cls === 6) return [
+        { q: "In Poorvi (Class 6) 'A Bottle of Dew', how did Rama Natha actually become rich?", opts: ["Through his own hard work growing a huge banana plantation—not magic!","By finding buried gold","By selling a magic potion","By winning a lottery"], ans: "Through his own hard work growing a huge banana plantation—not magic!", steps: ["Sage Mahipati tricked him into working hard for 6 years; the banana crop made him wealthy."], tip: "Hard work is the real magic potion!" },
+        { q: "In Poorvi 'The Raven and the Fox', how did Reynard the Fox trick the Raven into dropping the morsel of food?", opts: ["By flattering the Raven's voice so he opened his beak to sing","By climbing the tree","By throwing stones","By trading cheese"], ans: "By flattering the Raven's voice so he opened his beak to sing", steps: ["Pride and foolish flattery cost the Raven his meal."], tip: "Beware of sweet flattery!" },
+        { q: "In Poorvi 'The Unlikely Best Friends', which two animals formed a heartwarming bond?", opts: ["Gajaraj the elephant and Buntee the dog","A lion and a mouse","A fox and a stork","A cat and a parrot"], ans: "Gajaraj the elephant and Buntee the dog", steps: ["They even refused to eat when separated, proving true friendship knows no size."], tip: "Unit 2: Friendship!" },
+        { q: "In Poorvi 'Neem Baba', why is the Neem tree called 'the magic tree' or 'village pharmacy'?", opts: ["Its leaves, bark, twigs, and oil have natural medicinal & insect-repelling uses","It grows diamonds","It glows in the dark","It produces chocolate"], ans: "Its leaves, bark, twigs, and oil have natural medicinal & insect-repelling uses", steps: ["Neem is a cornerstone of traditional Indian wellness."], tip: "Unit 3: Nurturing Nature!" },
+        { q: "In Poorvi 'Spices that Heal Us', which spice is famous for relieving toothache?", opts: ["Clove (Laung)","Sugar","Salt","Chilli"], ans: "Clove (Laung)", steps: ["Dadi's letter explains turmeric for wounds, ginger for cough, and clove for toothache."], tip: "Indian kitchen spices = Natural remedies!" },
+        { q: "In Poorvi 'Yoga — A Way of Life', on which date is International Yoga Day celebrated worldwide?", opts: ["21 June","15 August","2 October","5 September"], ans: "21 June", steps: ["Recognised by the UN in 2014; 21 June is the Summer Solstice."], tip: "Yoga unites mind, body, and breath!" }
+      ];
+      if (cls === 7) return [
+        { q: "In Honeycomb (Class 7) 'Three Questions' by Leo Tolstoy, what is the MOST IMPORTANT TIME?", opts: ["'Now' — the present moment","Yesterday","Next year","Midnight"], ans: "'Now' — the present moment", steps: ["The hermit taught: Now is the only time we have power to act; the most important person is the one with you."], tip: "Live and do good in the present!" },
+        { q: "In Honeycomb 'Gopal and the Hilsa-Fish', how did Gopal bring a Hilsa-fish to the palace without anyone talking about it?", opts: ["He dressed in rags with half-shaved face and ash, so everyone stared at HIM instead of the fish!","He hid the fish in a trunk","He came at midnight","He used a boat"], ans: "He dressed in rags with half-shaved face and ash, so everyone stared at HIM instead of the fish!", steps: ["Smart distraction won the King's challenge!"], tip: "Wit and humour win the day!" },
+        { q: "In Honeycomb 'Quality', what made Mr. Gessler's boots extraordinary?", opts: ["He treated bootmaking as a true art using the finest leather and care","He used cheap plastic","He advertised on billboards","He made them in 5 minutes"], ans: "He treated bootmaking as a true art using the finest leather and care", steps: ["Story by John Galsworthy on craftsmanship vs mass production."], tip: "Quality over quick profit!" },
+        { q: "In Honeycomb 'The Ashes That Made Trees Bloom', why did the kind old couple's withered cherry tree burst into blossoms?", opts: ["Because of their kindness and the magic ashes from their loyal dog Muko's mortar","Because of winter snow","Because the wicked neighbour watered it","Because of a storm"], ans: "Because of their kindness and the magic ashes from their loyal dog Muko's mortar", steps: ["A Japanese folktale contrasting kindness with greed."], tip: "Kindness is rewarded!" },
+        { q: "In Honeycomb 'A Gift of Chappals', why did Mridu and Ravi give the music-master's chappals to the beggar?", opts: ["Because the beggar had painful blisters from walking barefoot on the hot road","Because they wanted to sell them","Because they were too small","Because it was raining"], ans: "Because the beggar had painful blisters from walking barefoot on the hot road", steps: ["Children's innocent compassion led to a hilarious mix-up."], tip: "Empathy + humour!" },
+        { q: "In Honeycomb 'Expert Detectives', why did Nishad (Seven) disagree with Maya about Mr. Nath being a crook?", opts: ["Nishad saw Mr. Nath was thin, lonely, polite, and tipped Ramesh well","Nishad never met Mr. Nath","Maya liked Mr. Nath","Mr. Nath was a policeman"], ans: "Nishad saw Mr. Nath was thin, lonely, polite, and tipped Ramesh well", steps: ["Nishad judged with kindness instead of jumping to conclusions."], tip: "Don't judge a book by its cover!" }
+      ];
+      return [
+        { q: "In Honeydew (Class 8) 'The Best Christmas Present in the World', what did British and German soldiers do on Christmas Day 1914?", opts: ["They laid down weapons, shared food, and played football in No Man's Land","They fought harder","They sailed home","They built a wall"], ans: "They laid down weapons, shared food, and played football in No Man's Land", steps: ["Jim Macpherson's letter describes the famous Christmas Truce of WWI."], tip: "Peace and humanity rise above war!" },
+        { q: "In Honeydew 'The Tsunami', how did 10-year-old Tilly Smith save dozens of tourists on a beach in Thailand?", opts: ["She remembered from her Geography lesson that bubbling, receding sea water signals a tsunami!","She heard a radio announcement","She saw a helicopter","She swam out to sea"], ans: "She remembered from her Geography lesson that bubbling, receding sea water signals a tsunami!", steps: ["School geography knowledge literally saved lives on 26 Dec 2004!"], tip: "Awareness and education save lives!" },
+        { q: "In Honeydew 'The Summit Within', what is the 'internal summit' that Major H. P. S. Ahluwalia says is even higher than Mount Everest?", opts: ["The summit of one's own mind (self-knowledge and inner strength)","K2 peak","The Himalayas","A tall tower"], ans: "The summit of one's own mind (self-knowledge and inner strength)", steps: ["Climbing Everest teaches humility, endurance, and inner conquest."], tip: "Conquering oneself is the greatest climb!" },
+        { q: "In Honeydew 'Bepin Choudhury's Lapse of Memory', who played the practical joke of the 'Ranchi trip' on Bepin Babu?", opts: ["Chunilal (his old school friend whom Bepin had refused to help)","Parimal Ghose","Dr. Paresh Chanda","Dinesh Mukerji"], ans: "Chunilal (his old school friend whom Bepin had refused to help)", steps: ["Satyajit Ray's twist ending teaches us never to abandon old friends in need."], tip: "Story by Satyajit Ray!" },
+        { q: "In Honeydew 'This is Jody's Fawn', why did Jody insist on bringing the orphaned fawn home?", opts: ["They had killed the doe to save Jody's father from snakebite, so Jody felt responsible for the fawn","He wanted to sell it","His teacher asked him","It wandered into his school"], ans: "They had killed the doe to save Jody's father from snakebite, so Jody felt responsible for the fawn", steps: ["Jody's compassion and sense of responsibility shine throughout the story."], tip: "Empathy towards all creatures!" },
+        { q: "In Honeydew 'The Ant and the Cricket', what moral does the fable teach?", opts: ["Work hard and save for hard times instead of wasting sunny days","Never sing","Sleep all summer","Ignore winter"], ans: "Work hard and save for hard times instead of wasting sunny days", steps: ["Adapted from Aesop's Fables."], tip: "Prepare today for tomorrow's needs!" }
+      ];
+    }
+
     function genEnglish(cls, subTopic) {
       let pool = [], label = "English", mTitle = "English Strategy";
       if (subTopic === "eng_mridang") { pool = buildMridangBookPool(); label = "Mridang Book Quiz"; mTitle = "NCERT Mridang Concept"; }
       else if (subTopic === "eng_santoor") { pool = buildSantoorBookPool(); label = "Santoor Book Quiz"; mTitle = "NCERT Santoor Concept"; }
+      else if (subTopic === "eng_book") { pool = buildNCERTBookPool(cls); label = `Class ${cls} NCERT Book Quiz`; mTitle = "NCERT Chapter Concept"; }
       else if (subTopic === "eng_grammar") { pool = buildEnglishGrammarPool(cls); label = "English Grammar"; mTitle = "Grammar Rule"; }
       else if (subTopic === "eng_writing") { pool = buildEnglishWritingPool(cls); label = "Writing Skills"; mTitle = "CBSE Writing Format"; }
       else if (subTopic === "eng_passage") { pool = buildEnglishPassagePool(cls); label = "Unseen Passage"; mTitle = "Comprehension Strategy"; }
@@ -2999,7 +3346,10 @@
         { q: "Which Indian state is famous for living root bridges made from rubber tree roots?", opts: ["Meghalaya","Rajasthan","Punjab","Gujarat"], ans: "Meghalaya", steps: ["Khasi and Jaintia tribes weave living roots across streams."], tip: "Meghalaya = Abode of Clouds." },
         { q: "Why do desert plants like cacti have spines instead of broad leaves?", opts: ["To reduce water loss","To attract rain","To absorb more dust","To grow faster in snow"], ans: "To reduce water loss", steps: ["Broad leaves lose water via transpiration; spines conserve it."], tip: "Desert adaptation = Save water!" },
         { q: "Which process turns wet clothes dry on a sunny, windy day?", opts: ["Evaporation","Condensation","Freezing","Melting"], ans: "Evaporation", steps: ["Liquid water turns into vapour."], tip: "Heat + wind speed up evaporation." },
-        { q: "Which teeth are sharp and pointed for tearing food?", opts: ["Canines","Molars","Incisors","Milk teeth only"], ans: "Canines", steps: ["Incisors cut, Canines tear, Molars grind."], tip: "Canines = Tearing." }
+        { q: "Which teeth are sharp and pointed for tearing food?", opts: ["Canines","Molars","Incisors","Milk teeth only"], ans: "Canines", steps: ["Incisors cut, Canines tear, Molars grind."], tip: "Canines = Tearing." },
+        { q: "In NCERT Class 4 'Defence Officer: Wahida', Wahida Prism became the first woman to lead a parade in which Indian force?", opts: ["Indian Navy (Doctor)","Indian Railways","Forest Service","Postal Service"], ans: "Indian Navy (Doctor)", steps: ["Lt. Commander Wahida Prism served as a doctor in the Indian Navy."], tip: "Inspiring Indian role model!" },
+        { q: "In 'The Valley of Flowers' (Class 4 EVS), Madhubani folk art using rice paste and natural colours comes from which state?", opts: ["Bihar","Gujarat","Kerala","Punjab"], ans: "Bihar", steps: ["Madhubani district in Bihar is world-famous for Mithila/Madhubani paintings."], tip: "Bihar → Madhubani art!" },
+        { q: "Why do birds migrate thousands of kilometres every winter?", opts: ["To escape extreme cold and find food","To learn swimming","To change their feathers to blue","To hide from the sun"], ans: "To escape extreme cold and find food", steps: ["Seasonal migration helps birds survive harsh winters."], tip: "Siberian cranes visit India in winter!" }
       ];
       if (cls === 5) return [
         { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> A steel bowl floats on water, while a steel pin sinks.<br><strong>Reason (R):</strong> The hollow bowl displaces more water, creating greater upward buoyant force.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[0], steps: ["Both A and R are true.", "Shape affects displaced water volume and buoyancy."], tip: "NCERT Class 5 'Experiments with Water'." },
@@ -3007,7 +3357,10 @@
         { q: "Which gas makes up the largest share (~78%) of Earth's atmosphere?", opts: ["Nitrogen","Oxygen","Carbon dioxide","Argon"], ans: "Nitrogen", steps: ["Air is ~78% Nitrogen and ~21% Oxygen."], tip: "78% N₂, 21% O₂." },
         { q: "Deficiency of Vitamin A leads to which condition?", opts: ["Night blindness","Scurvy","Rickets","Goitre"], ans: "Night blindness", steps: ["Vitamin A keeps eyes healthy (carrots, papaya)."], tip: "A = Eyes; C = Gums; D = Bones." },
         { q: "Which part of a seed stores food for the baby plant?", opts: ["Cotyledons","Seed coat","Stem","Petal"], ans: "Cotyledons", steps: ["Cotyledons nourish the embryo until leaves grow."], tip: "Seed leaves = Cotyledons." },
-        { q: "Why do astronauts float inside a spacecraft in orbit?", opts: ["Microgravity (weightlessness)","No oxygen inside","Magnets push them up","Air is frozen"], ans: "Microgravity (weightlessness)", steps: ["Both spacecraft and astronauts are in continuous free fall."], tip: "NCERT Class 5 'Sunita in Space'." }
+        { q: "Why do astronauts float inside a spacecraft in orbit?", opts: ["Microgravity (weightlessness)","No oxygen inside","Magnets push them up","Air is frozen"], ans: "Microgravity (weightlessness)", steps: ["Both spacecraft and astronauts are in continuous free fall."], tip: "NCERT Class 5 'Sunita in Space'." },
+        { q: "In Class 5 'Every Drop Counts', what is a traditional stepwell used to store rainwater in Rajasthan & Gujarat called?", opts: ["Bavdi (Baoli / Vav)","Canal","Dam only","Glacier"], ans: "Bavdi (Baoli / Vav)", steps: ["Stepwells have steps leading down to cool stored water."], tip: "Rani ki Vav & Ghadsisar are famous water structures!" },
+        { q: "In Class 5 'Mangoes Round the Year', how is Mamidi Tandra (Aam Papad) preserved for months?", opts: ["By drying mango pulp with jaggery and sugar in bright sunlight","By soaking it in plain water","By keeping it in a dark wet box","By adding salt water"], ans: "By drying mango pulp with jaggery and sugar in bright sunlight", steps: ["Sun-drying removes moisture so microbes cannot spoil it."], tip: "Sugar + Drying = Natural preservation!" },
+        { q: "Which Indian mountaineer became the first Indian woman to climb Mount Everest (Class 5 'Up You Go!')?", opts: ["Bachendri Pal","Sunita Williams","Kalpana Chawla","Karnam Malleswari"], ans: "Bachendri Pal", steps: ["Bachendri Pal reached the summit of Mt. Everest in May 1984."], tip: "1984 → Bachendri Pal!" }
       ];
       if (cls === 6) return [
         { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> A shadow is formed when an opaque object blocks light.<br><strong>Reason (R):</strong> Opaque objects allow light to pass through them completely.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[2], steps: ["A is true: opaque objects block light.", "R is false: transparent objects let light pass, not opaque ones."], tip: "Opaque = Blocks light." },
@@ -3015,7 +3368,10 @@
         { q: "ODD ONE OUT — Which material is NOT magnetic?", opts: ["Aluminium","Iron","Nickel","Cobalt"], ans: "Aluminium", steps: ["Iron, nickel, and cobalt are magnetic; aluminium is non-magnetic."], tip: "Only Fe, Ni, Co are strongly magnetic." },
         { q: "Which test confirms the presence of STARCH in a potato slice?", opts: ["Iodine solution turns blue-black","Litmus turns red","Limewater turns milky","Soap forms foam"], ans: "Iodine solution turns blue-black", steps: ["Iodine reacts with starch to give a blue-black colour."], tip: "Starch + Iodine = Blue-Black!" },
         { q: "Which part of a flower develops into a fruit after fertilisation?", opts: ["Ovary","Sepal","Petal","Anther"], ans: "Ovary", steps: ["Ovary → Fruit; Ovules → Seeds."], tip: "Ovary = Fruit, Ovule = Seed." },
-        { q: "Which joint in our elbow or knee works like a door?", opts: ["Hinge joint","Ball and socket joint","Pivot joint","Fixed joint"], ans: "Hinge joint", steps: ["Allows back-and-forth movement in one plane."], tip: "Door hinge = Elbow & Knee." }
+        { q: "Which joint in our elbow or knee works like a door?", opts: ["Hinge joint","Ball and socket joint","Pivot joint","Fixed joint"], ans: "Hinge joint", steps: ["Allows back-and-forth movement in one plane."], tip: "Door hinge = Elbow & Knee." },
+        { q: "In Curiosity (Class 6) 'Beyond Earth', which star appears stationary in the northern sky and helps travellers find North?", opts: ["Pole Star (Dhruva Tara)","Sirius","Proxima Centauri","Sun"], ans: "Pole Star (Dhruva Tara)", steps: ["It lies almost directly above Earth's North Pole axis."], tip: "Big Dipper (Saptarishi) points straight to Dhruva Tara!" },
+        { q: "In Curiosity 'Temperature and its Measurement', what is the boiling point of pure water at sea level?", opts: ["100°C","0°C","37°C","50°C"], ans: "100°C", steps: ["Pure water freezes at 0°C and boils at 100°C."], tip: "0°C = Freezing; 100°C = Boiling!" },
+        { q: "What type of motion does a swinging pendulum or a child on a swing show?", opts: ["Oscillatory (Periodic) motion","Rectilinear motion","Random motion","Circular motion"], ans: "Oscillatory (Periodic) motion", steps: ["To-and-fro motion repeating in equal time intervals."], tip: "Back-and-forth = Oscillatory!" }
       ];
       if (cls === 7) return [
         { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> Coastal areas experience sea breeze during the daytime.<br><strong>Reason (R):</strong> Land heats up faster than sea water, so warm air rises over land and cool sea air moves in.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[0], steps: ["Both A and R are true, and convection explains sea breeze."], tip: "Day = Sea breeze; Night = Land breeze." },
@@ -3023,7 +3379,10 @@
         { q: "ODD ONE OUT — Which organism is NOT an autotroph?", opts: ["Mushroom","Mango tree","Spinach","Algae"], ans: "Mushroom", steps: ["Mushrooms are saprotrophic fungi without chlorophyll."], tip: "Fungi cannot photosynthesize." },
         { q: "What is the reaction between an acid and a base to form salt and water called?", opts: ["Neutralisation","Evaporation","Sublimation","Combustion"], ans: "Neutralisation", steps: ["Acid + Base → Salt + Water + Heat."], tip: "Antacid neutralises excess stomach acid!" },
         { q: "Which blood cells help fight infections and germs in our body?", opts: ["White Blood Cells (WBC)","Red Blood Cells (RBC)","Platelets","Plasma only"], ans: "White Blood Cells (WBC)", steps: ["RBC carry oxygen; WBC fight germs; Platelets clot blood."], tip: "WBC = Body's soldiers!" },
-        { q: "Which gas turns freshly prepared limewater milky?", opts: ["Carbon dioxide (CO₂)","Oxygen (O₂)","Nitrogen (N₂)","Hydrogen (H₂)"], ans: "Carbon dioxide (CO₂)", steps: ["CO₂ reacts with calcium hydroxide to form white CaCO₃."], tip: "Standard CBSE test for CO₂!" }
+        { q: "Which gas turns freshly prepared limewater milky?", opts: ["Carbon dioxide (CO₂)","Oxygen (O₂)","Nitrogen (N₂)","Hydrogen (H₂)"], ans: "Carbon dioxide (CO₂)", steps: ["CO₂ reacts with calcium hydroxide to form white CaCO₃."], tip: "Standard CBSE test for CO₂!" },
+        { q: "Which tiny pores on the underside of leaves help plants exchange gases and lose water vapour?", opts: ["Stomata","Xylem","Roots","Petals"], ans: "Stomata", steps: ["Guard cells open and close stomata for gas exchange & transpiration."], tip: "Stomata = Breathing pores of leaves!" },
+        { q: "Which device in household circuits melts and breaks the circuit to prevent fires during overload?", opts: ["Electric Fuse","Switch","Bulb","Compass"], ans: "Electric Fuse", steps: ["Works on the heating effect of electric current."], tip: "Fuse & MCB protect home appliances!" },
+        { q: "Which type of respiration takes place in the ABSENCE of oxygen (e.g., in yeast)?", opts: ["Anaerobic respiration","Aerobic respiration","Photosynthesis","Transpiration"], ans: "Anaerobic respiration", steps: ["An-aerobic = without air/oxygen; produces alcohol & CO₂ in yeast."], tip: "Aerobic = With O₂; Anaerobic = Without O₂!" }
       ];
       return [
         { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> School bags have broad shoulder straps.<br><strong>Reason (R):</strong> Increasing the contact area decreases pressure for the same force.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[0], steps: ["Pressure = Force ÷ Area.", "Wider straps spread weight over larger area, reducing pressure."], tip: "Larger area → Lower pressure." },
@@ -3031,7 +3390,10 @@
         { q: "ODD ONE OUT — Which of these is a Rabi (winter) crop rather than a Kharif crop?", opts: ["Wheat","Paddy (Rice)","Maize","Cotton"], ans: "Wheat", steps: ["Wheat, gram, and mustard are Rabi crops; paddy, maize, cotton are Kharif."], tip: "Rabi = Winter; Kharif = Monsoon." },
         { q: "Which cell organelle controls all activities of the cell and contains chromosomes?", opts: ["Nucleus","Vacuole","Ribosome","Cell membrane"], ans: "Nucleus", steps: ["The nucleus is the control centre of the cell."], tip: "Nucleus = Brain of the cell." },
         { q: "Which law of reflection is ALWAYS true for any reflecting surface?", opts: ["Angle of incidence = Angle of reflection","Angle of incidence > Angle of reflection","Reflected ray bends 90°","Light stops at mirrors"], ans: "Angle of incidence = Angle of reflection", steps: ["∠i = ∠r always holds."], tip: "First Law of Reflection: ∠i = ∠r." },
-        { q: "Which zone of a candle flame is the HOTTEST (complete combustion)?", opts: ["Outermost non-luminous (blue) zone","Middle luminous (yellow) zone","Innermost dark zone","Wick base"], ans: "Outermost non-luminous (blue) zone", steps: ["Abundant oxygen gives complete combustion in the outer blue zone."], tip: "Goldsmiths blow air to use the outermost zone!" }
+        { q: "Which zone of a candle flame is the HOTTEST (complete combustion)?", opts: ["Outermost non-luminous (blue) zone","Middle luminous (yellow) zone","Innermost dark zone","Wick base"], ans: "Outermost non-luminous (blue) zone", steps: ["Abundant oxygen gives complete combustion in the outer blue zone."], tip: "Goldsmiths blow air to use the outermost zone!" },
+        { q: "Which type of friction is the SMALLEST, which is why suitcases and machines use ball bearings/wheels?", opts: ["Rolling friction","Static friction","Sliding friction","Fluid drag"], ans: "Rolling friction", steps: ["Static > Sliding > Rolling friction."], tip: "Wheels turn sliding into rolling to save effort!" },
+        { q: "The process of depositing a thin layer of a desired metal on another material using electricity is called:", opts: ["Electroplating","Evaporation","Galvanisation only","Combustion"], ans: "Electroplating", steps: ["Chromium electroplating gives bicycle handles shine and rust protection."], tip: "Chemical effect of electric current → Electroplating!" },
+        { q: "Which book published by IUCN keeps a record of all ENDANGERED plant and animal species?", opts: ["Red Data Book","Green Atlas","Blue Book","White Ledger"], ans: "Red Data Book", steps: ["Class 8 'Conservation of Plants and Animals'."], tip: "Red = Alert for endangered species!" }
       ];
     }
 
@@ -3306,7 +3668,9 @@
           { q: "'विद्यालय' का सही संधि-विच्छेद क्या है?", opts: ["विद्या + आलय","विद्य + आलय","विद्या + लय","विद + आलय"], ans: "विद्या + आलय", steps: ["आ + आ = आ (दीर्घ स्वर संधि)।"], tip: "विद्या का घर।" },
           { q: "'राजपुत्र' में कौन-सा समास है?", opts: ["तत्पुरुष समास","द्वंद्व समास","द्विगु समास","अव्ययीभाव"], ans: "तत्पुरुष समास", steps: ["राजा का पुत्र — 'का' कारक चिह्न का लोप।"], tip: "कारक चिह्न छिपा हो = तत्पुरुष।" },
           { q: "'माता-पिता' में कौन-सा समास है?", opts: ["द्वंद्व समास","तत्पुरुष","द्विगु","बहुव्रीहि"], ans: "द्वंद्व समास", steps: ["दोनों पद प्रधान हैं (माता और पिता)।"], tip: "योजक चिह्न (-) और 'और' = द्वंद्व।" },
-          { q: "'चौराहा' में कौन-सा समास है?", opts: ["द्विगु समास","द्वंद्व समास","तत्पुरुष","कर्मधारय"], ans: "द्विगु समास", steps: ["पहला पद संख्यावाचक (चार) है।"], tip: "संख्या वाला पहला पद = द्विगु।" }
+          { q: "'चौराहा' में कौन-सा समास है?", opts: ["द्विगु समास","द्वंद्व समास","तत्पुरुष","कर्मधारय"], ans: "द्विगु समास", steps: ["पहला पद संख्यावाचक (चार) है।"], tip: "संख्या वाला पहला पद = द्विगु।" },
+          { q: "'उपकार' शब्द में कौन-सा उपसर्ग (Prefix) लगा है?", opts: ["उप","कार","उ","पर"], ans: "उप", steps: ["उपसर्ग शब्द के आरंभ में जुड़ता है: उप + कार।"], tip: "उपसर्ग आगे, प्रत्यय पीछे!" },
+          { q: "'चारु चंद्र की चंचल किरणें' में कौन-सा अलंकार है? (कक्षा 8)", opts: ["अनुप्रास अलंकार","उपमा अलंकार","रूपक अलंकार","अतिशयोक्ति"], ans: "अनुप्रास अलंकार", steps: ["यहाँ 'च' वर्ण की बार-बार आवृत्ति हुई है।"], tip: "एक ही वर्ण की आवृत्ति = अनुप्रास अलंकार!" }
         );
       }
       return pool;
@@ -3719,6 +4083,7 @@
       let pool = [];
       if (topicId === "eng_mridang") pool = buildMridangBookPool();
       else if (topicId === "eng_santoor") pool = buildSantoorBookPool();
+      else if (topicId === "eng_book") pool = buildNCERTBookPool(cls);
       else if (topicId === "eng_grammar") pool = buildEnglishGrammarPool(cls);
       else if (topicId === "eng_writing") pool = buildEnglishWritingPool(cls);
       else if (topicId === "eng_passage") pool = buildEnglishPassagePool(cls);
@@ -3757,7 +4122,7 @@
 
       const validMaths = CBSE_SYLLABUS[cls].mathsTopics.map(function (t) { return t.id; });
       const validSST = cls >= 6 ? ["sst_history","sst_geo","sst_civics"] : ["sst_all"];
-      const validAll = validMaths.concat(validSST, cls === 2 ? ["eng_mridang"] : cls === 3 ? ["eng_santoor"] : [], ["puz_grid","puz_code","puz_odd","puz_logic","eng_grammar","eng_writing","eng_passage","eng_sequence","evs_all","hin_vyakaran","hin_gadyansh","hin_lekhan","mar_vyakaran","mar_utara","mar_lekhan"]);
+      const validAll = validMaths.concat(validSST, cls === 2 ? ["eng_mridang"] : cls === 3 ? ["eng_santoor"] : ["eng_book"], ["puz_grid","puz_code","puz_odd","puz_logic","eng_grammar","eng_writing","eng_passage","eng_sequence","evs_all","hin_vyakaran","hin_gadyansh","hin_lekhan","mar_vyakaran","mar_utara","mar_lekhan"]);
       return generateQuestionForTopic(cls, pick(validAll));
     }
 
