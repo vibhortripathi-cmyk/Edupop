@@ -365,7 +365,6 @@
     const SEEN_STORAGE_KEY = "edupop_cbse_seen_ids_v2";
     const XP_STORAGE_KEY = "edupop_cbse_xp_v2";
 
-    // Subtle Web Audio feedback (zero external audio files needed)
     let soundEnabled = true;
     let audioCtx = null;
 
@@ -393,7 +392,6 @@
       }
     }
 
-    // CBSE Classes 1–4 Question Bank
     const BANK_PART_1 = [
       // CLASS 1
       {
@@ -559,79 +557,6 @@
       }
     ];
 
-    // Parameterized Math Generator for Classes 1–8
-    function generateDynamicMathQuestions() {
-      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-      const list = [];
-
-      const n1 = randInt(10, 35);
-      const n2 = randInt(8, 29);
-      const sum12 = n1 + n2;
-      list.push({
-        id: `dyn-c12-${n1}-${n2}`,
-        class: n1 < 22 ? 1 : 2,
-        subject: "Maths",
-        chapter: "Joyful Mathematics — Addition",
-        type: "math_gen",
-        prompt: `Add the numbers: ${n1} + ${n2} = ?`,
-        options: [String(sum12), String(sum12 + 10), String(sum12 - 3), String(sum12 + 4)],
-        answer: String(sum12),
-        hint: `Add ${n1} and ${n2} carefully.`,
-        explanation: `${n1} + ${n2} = ${sum12}.`
-      });
-
-      const r34 = randInt(5, 11);
-      const c34 = randInt(4, 9);
-      const prod34 = r34 * c34;
-      list.push({
-        id: `dyn-c34-${r34}-${c34}`,
-        class: r34 <= 7 ? 3 : 4,
-        subject: "Maths",
-        chapter: "Maths Mela — Multiplication",
-        type: "math_gen",
-        prompt: `There are ${r34} shelves with ${c34} storybooks on each shelf. How many books in total?`,
-        options: [String(prod34), String(prod34 + c34), String(prod34 - r34), String(r34 + c34)],
-        answer: String(prod34),
-        hint: `Multiply ${r34} shelves by ${c34} books.`,
-        explanation: `${r34} × ${c34} = ${prod34} books.`
-      });
-
-      const len = randInt(8, 16);
-      const wid = randInt(4, 10);
-      const peri = 2 * (len + wid);
-      list.push({
-        id: `dyn-c56-${len}-${wid}`,
-        class: len <= 12 ? 5 : 6,
-        subject: "Maths",
-        chapter: "Ganita Prakash — Perimeter",
-        type: "math_gen",
-        prompt: `Find the perimeter of a rectangle with length ${len} cm and breadth ${wid} cm.`,
-        options: [`${peri} cm`, `${len * wid} cm`, `${len + wid} cm`, `${peri + 2} cm`],
-        answer: `${peri} cm`,
-        hint: `Perimeter = 2 × (length + breadth).`,
-        explanation: `2 × (${len} + ${wid}) = 2 × ${len + wid} = ${peri} cm.`
-      });
-
-      const x = randInt(3, 8);
-      const m = randInt(2, 5);
-      const k = randInt(3, 10);
-      const val = m * x + k;
-      list.push({
-        id: `dyn-c78-${m}-${x}-${k}`,
-        class: m <= 3 ? 7 : 8,
-        subject: "Maths",
-        chapter: "Algebraic Expressions",
-        type: "math_gen",
-        prompt: `Evaluate ${m}x + ${k} when x = ${x}.`,
-        options: [String(val), String(m * (x + k)), String(val - k), String(val + m)],
-        answer: String(val),
-        hint: `Replace x with ${x}: (${m} × ${x}) + ${k}.`,
-        explanation: `${m}(${x}) + ${k} = ${m * x} + ${k} = ${val}.`
-      });
-
-      return list;
-    }
-    // CBSE Classes 5–8 Question Bank
     const BANK_PART_2 = [
       // CLASS 5
       {
@@ -813,6 +738,78 @@
         explanation: "Both statements are true: carbon dioxide released by yeast gets trapped in dough and makes it rise."
       }
     ];
+
+    function generateDynamicMathQuestions() {
+      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const list = [];
+
+      const n1 = randInt(10, 35);
+      const n2 = randInt(8, 29);
+      const sum12 = n1 + n2;
+      list.push({
+        id: `dyn-c12-${n1}-${n2}`,
+        class: n1 < 22 ? 1 : 2,
+        subject: "Maths",
+        chapter: "Joyful Mathematics — Addition",
+        type: "math_gen",
+        prompt: `Add the numbers: ${n1} + ${n2} = ?`,
+        options: [String(sum12), String(sum12 + 10), String(sum12 - 3), String(sum12 + 4)],
+        answer: String(sum12),
+        hint: `Add ${n1} and ${n2} carefully.`,
+        explanation: `${n1} + ${n2} = ${sum12}.`
+      });
+
+      const r34 = randInt(5, 11);
+      const c34 = randInt(4, 9);
+      const prod34 = r34 * c34;
+      list.push({
+        id: `dyn-c34-${r34}-${c34}`,
+        class: r34 <= 7 ? 3 : 4,
+        subject: "Maths",
+        chapter: "Maths Mela — Multiplication",
+        type: "math_gen",
+        prompt: `There are ${r34} shelves with ${c34} storybooks on each shelf. How many books in total?`,
+        options: [String(prod34), String(prod34 + c34), String(prod34 - r34), String(r34 + c34)],
+        answer: String(prod34),
+        hint: `Multiply ${r34} shelves by ${c34} books.`,
+        explanation: `${r34} × ${c34} = ${prod34} books.`
+      });
+
+      const len = randInt(8, 16);
+      const wid = randInt(4, 10);
+      const peri = 2 * (len + wid);
+      list.push({
+        id: `dyn-c56-${len}-${wid}`,
+        class: len <= 12 ? 5 : 6,
+        subject: "Maths",
+        chapter: "Ganita Prakash — Perimeter",
+        type: "math_gen",
+        prompt: `Find the perimeter of a rectangle with length ${len} cm and breadth ${wid} cm.`,
+        options: [`${peri} cm`, `${len * wid} cm`, `${len + wid} cm`, `${peri + 2} cm`],
+        answer: `${peri} cm`,
+        hint: `Perimeter = 2 × (length + breadth).`,
+        explanation: `2 × (${len} + ${wid}) = 2 × ${len + wid} = ${peri} cm.`
+      });
+
+      const x = randInt(3, 8);
+      const m = randInt(2, 5);
+      const k = randInt(3, 10);
+      const val = m * x + k;
+      list.push({
+        id: `dyn-c78-${m}-${x}-${k}`,
+        class: m <= 3 ? 7 : 8,
+        subject: "Maths",
+        chapter: "Algebraic Expressions",
+        type: "math_gen",
+        prompt: `Evaluate ${m}x + ${k} when x = ${x}.`,
+        options: [String(val), String(m * (x + k)), String(val - k), String(val + m)],
+        answer: String(val),
+        hint: `Replace x with ${x}: (${m} × ${x}) + ${k}.`,
+        explanation: `${m}(${x}) + ${k} = ${m * x} + ${k} = ${val}.`
+      });
+
+      return list;
+    }
 
     const classSelect = document.getElementById("classSelect");
     const subjectSelect = document.getElementById("subjectSelect");
