@@ -141,7 +141,7 @@
             </span>
             <h2 class="text-2xl sm:text-3xl font-bold mb-1">Welcome to Edupop Arena!</h2>
             <p class="text-indigo-100 text-sm sm:text-base max-w-xl">
-              Select your class to unlock its exact CBSE syllabus across Maths, English, EVS/Science, हिन्दी &amp; मराठी—with fresh non-repeating questions, Solving Methods, AI Races &amp; 2-Player Battles!
+              Select your class to unlock its exact CBSE syllabus across Maths, Social Science, English, EVS/Science, हिन्दी &amp; मराठी—with Word Problems, Assertion–Reason, Odd-One-Out, Solving Methods, AI Races &amp; 2-Player Battles!
             </p>
           </div>
           <div class="flex items-center gap-3 self-start md:self-center">
@@ -623,7 +623,7 @@
        1. STATE & PERSISTENCE
        ========================================================================= */
     const STORAGE_KEY = "edupop_cbse_v5";
-    const SESSION_SEEN_KEY = "edupop_seen_v5";
+    const SESSION_SEEN_KEY = "edupop_seen_v6";
 
     const appState = {
       selectedClass: 1,
@@ -899,6 +899,7 @@
           EVS: "Sense organs, My Family, Healthy Food, Clean Habits, Domestic & Wild Animals, Seasons.",
           Hindi: "वर्ण, सरल विलोम, एकवचन-बहुवचन, लिंग, छोटे अपठित गद्यांश, सरल वाक्यक्रम।",
           Marathi: "सोपे शब्द, विरुद्धार्थी-समानार्थी, लिंग-वचन, छोटा उतारा, सोपी वाक्यरचना.",
+          Social_GK: "National Symbols, Indian Festivals, Good Habits, Safety Rules, Seasons & Community Helpers.",
           Puzzles: "2×2 Sum Grids, Fruit/Emoji Math Balance, Odd One Out, Tallest/Shortest & Shape Counting."
         }
       },
@@ -921,6 +922,7 @@
           EVS: "Neighbourhood Helpers, Transport, Plants, Water Sources, Festivals, Shelter.",
           Hindi: "संज्ञा, लिंग, वचन, विलोम, पर्यायवाची, अपठित गद्यांश, विराम चिह्न व वाक्यक्रम।",
           Marathi: "नाम, विशेषण, लिंग-वचन, समानार्थी-विरुद्धार्थी, उतारा आकलन, वाक्यरचना.",
+          Social_GK: "India & States Intro, National Days, Transport, Maps/Directions, Festivals & Our Neighbourhood.",
           Puzzles: "2×2 Number Grids, Emoji Symbol Math, Simple Analogies, Race Order & SVG Shape Counting."
         }
       },
@@ -944,6 +946,7 @@
           EVS: "NCERT Looking Around: Birds & Beaks, Water Conservation, Cooking, Maps & Directions, Living vs Non-Living.",
           Hindi: "संज्ञा, सर्वनाम, विशेषण, पर्यायवाची, विलोम, अपठित गद्यांश, अनौपचारिक पत्र व वाक्यक्रम।",
           Marathi: "नाम, सर्वनाम, विशेषण, समानार्थी, म्हणी, उतारा आकलन, पत्रलेखन व वाक्यरचना.",
+          Social_Science: "Indian States & Capitals, Major Rivers, Continents & Oceans, Early Humans, Local Governance.",
           Puzzles: "3×3 Magic Squares, A=1 Letter Codes & Symbol Math, Odd One Out, Calendar Day-Shift & Directions."
         }
       },
@@ -968,6 +971,7 @@
           EVS: "Roots & Flowers, Pollination & Bees, Water Cycle, Animal Ears, Bridges, Digestion Intro, States of Matter.",
           Hindi: "क्रिया, काल, पर्यायवाची, मुहावरे, अपठित गद्यांश, प्रार्थना-पत्र व वाक्यक्रम।",
           Marathi: "क्रियापद, काळ, म्हणी, समानार्थी-विरुद्धार्थी, उतारा आकलन, औपचारिक पत्र.",
+          Social_Science: "Physical Divisions of India, Climate & Soils, Forests, Transport, Heritage Monuments & Rights.",
           Puzzles: "3×3 Magic Squares, Letter-Shift Coding & Number Machines, Verbal Analogies, Calendar & Row Ranking."
         }
       },
@@ -992,6 +996,7 @@
           EVS: "Super Senses, Seed Dispersal, Simple Machines, Solar System, Deficiency Diseases, Heart, Rocks & Minerals.",
           Hindi: "विशेषण, कारक, मुहावरे, संधि परिचय, अपठित गद्यांश, सूचना व पत्र लेखन।",
           Marathi: "शब्दांच्या जाती, म्हणी, वाक्प्रचार, काळ, उतारा आकलन, पत्र व निबंध लेखन.",
+          Social_Science: "Globes & Latitudes, Freedom Struggle Intro, UN & World Heritage, Natural Disasters & Governance.",
           Puzzles: "Magic Squares & Row-Rule Grids, Caesar Coding & Number Machines, Prime/Square Odd-One-Out, Directions & Ranking."
         }
       },
@@ -1015,6 +1020,7 @@
           Science: "Food Components, Sorting Materials, Separation, Body Joints, Electric Circuits, Magnets, Light & Shadows.",
           Hindi: "संधि-विच्छेद, समास परिचय, उपसर्ग-प्रत्यय, मुहावरे, अपठित गद्यांश, औपचारिक पत्र।",
           Marathi: "संधी, विभक्ती, वाक्प्रचार व म्हणी, काळ, उतारा आकलन, औपचारिक पत्रलेखन.",
+          Social_Science: "Exploring Society: Harappan Civilisation, Mauryan Empire, Latitudes/Longitudes, Landforms, Panchayati Raj.",
           Puzzles: "Scaled 3×3 Magic Squares & Matrices, Word-Sum & Shift Coding, Numeric/Verbal Analogies, Compass Directions & Blood Relations."
         }
       },
@@ -1037,6 +1043,7 @@
           Science: "Nutrition, Heat Transfer (Conduction/Convection/Radiation), Acids/Bases, Physical vs Chemical, Respiration.",
           Hindi: "संधि, समास, वाच्य, मुहावरे-लोकोक्तियाँ, अपठित गद्यांश, संवाद व औपचारिक पत्र।",
           Marathi: "प्रयोग (कर्तरी/कर्मणी), समास, संधी, उतारा आकलन, निबंध व पत्रलेखन.",
+          Social_Science: "Medieval India (Cholas, Delhi Sultanate, Mughals), Atmosphere & Interior of Earth, State Government & Equality.",
           Puzzles: "Square/Multiplicative Matrices, Coding-Decoding & Function Machines, Logic Analogies, Multi-Turn Directions & Row Ranking."
         }
       },
@@ -1058,6 +1065,7 @@
           Science: "Crop Production, Microorganisms, Coal/Petroleum, Combustion, Cell Structure, Force/Pressure, Sound, Light.",
           Hindi: "संधि, समास, अलंकार, पद-परिचय, अपठित गद्यांश, संपादक को पत्र व अनुच्छेद लेखन।",
           Marathi: "प्रयोग, समास, अलंकार, शुद्धलेखन, उतारा आकलन, निबंध व औपचारिक पत्र.",
+          Social_Science: "Modern India (1857 Revolt, Freedom Movement), Resources & Agriculture, Indian Constitution, Parliament & Judiciary.",
           Puzzles: "Advanced Magic Squares & Matrices, Cipher Coding & Algebraic Machines, Olympiad Analogies, Compass Sense, Ranking & Blood Relations."
         }
       }
@@ -1090,7 +1098,18 @@
         {
           id: "evs", label: isMiddle ? "Science" : "EVS", icon: isMiddle ? "🔬" : "🌿",
           topics: [
-            { id: "evs_all", label: isMiddle ? `Class ${cls} Science` : `Class ${cls} EVS`, icon: isMiddle ? "🧪" : "🌱", sub: isMiddle ? "Physics, Chem & Biology" : "NCERT Looking Around" }
+            { id: "evs_all", label: isMiddle ? `Class ${cls} Science` : `Class ${cls} EVS`, icon: isMiddle ? "🧪" : "🌱", sub: isMiddle ? "Concept, A&R & Odd-One-Out" : "NCERT World Around Us + HOTS" }
+          ]
+        },
+        {
+          id: "social", label: cls >= 6 ? "Social Science" : (cls >= 3 ? "Social Studies" : "India & GK"), icon: "🌍",
+          topics: cls >= 6 ? [
+            { id: "sst_history", label: "History", icon: "🏛️", sub: "Indian & World History" },
+            { id: "sst_geo", label: "Geography", icon: "🗺️", sub: "Earth, Climate & Resources" },
+            { id: "sst_civics", label: "Civics & Polity", icon: "⚖️", sub: "Constitution, Govt & Rights" },
+            { id: "sst_all", label: `Class ${cls} SST Mix`, icon: "🌍", sub: "All SST + Assertion–Reason" }
+          ] : [
+            { id: "sst_all", label: cls <= 2 ? `Class ${cls} India & GK` : `Class ${cls} Social Studies`, icon: "🌍", sub: cls <= 2 ? "Symbols, Festivals & World" : "India, Maps, Heritage & Civics" }
           ]
         },
         {
@@ -1164,27 +1183,71 @@
        6. PROCEDURAL MATHS & LOGIC GENERATORS (100% DYNAMIC + DEDUPED)
        ========================================================================= */
     function genAddition(cls) {
-      if (cls === 6 && Math.random() < 0.5) return genIntegers(6);
-      const r = ({ 1: [1, 10], 2: [10, 49], 3: [100, 499], 4: [1000, 4999], 5: [12000, 48000], 6: [25000, 95000] })[cls] || [10, 99];
+      if (cls === 6 && Math.random() < 0.45) return genIntegers(6);
+      const r = ({ 1: [2, 10], 2: [12, 48], 3: [110, 480], 4: [1100, 4800], 5: [12000, 48000], 6: [25000, 95000] })[cls] || [10, 99];
       const a = randInt(r[0], r[1]), b = randInt(r[0], r[1]), ans = a + b;
+      const spread = cls <= 2 ? 4 : cls === 3 ? 25 : 150;
+      const variant = Math.random();
+      if (variant < 0.42) {
+        const stories = [
+          { p: `Aarav scored ${a} runs in Match 1 and ${b} runs in Match 2. How many runs did he score in total?`, u: " runs" },
+          { p: `Riya spent ₹${a} on storybooks and ₹${b} on stationery. What is her total bill?`, u: "" },
+          { p: `A school library has ${a} English books and ${b} Hindi books. How many books are there altogether?`, u: "" },
+          { p: `A farmer harvested ${a} mangoes on Monday and ${b} mangoes on Tuesday. Total mangoes harvested?`, u: "" }
+        ];
+        const st = pick(stories);
+        return {
+          topicLabel: "Addition (Word Problem)",
+          prompt: st.p,
+          options: makeNumericOptions(ans, spread).map(function (v) { return st.p.indexOf("₹") !== -1 ? "₹" + v : v + st.u; }),
+          answer: st.p.indexOf("₹") !== -1 ? "₹" + ans : ans + st.u,
+          method: { title: "Word Problem Addition", steps: [`Identify the two quantities to combine: ${a} and ${b}.`, `Add ${a} + ${b} by place value.`], finalStep: `Total = ${st.p.indexOf("₹") !== -1 ? "₹" + ans : ans + st.u}`, tip: "Words like 'total', 'altogether', and 'in all' signal addition!" }
+        };
+      }
+      if (variant < 0.65) {
+        return {
+          topicLabel: "Addition (Missing Number)",
+          prompt: `Find the missing number: ${a} + ? = ${ans}`,
+          options: makeNumericOptions(b, spread),
+          answer: String(b),
+          method: { title: "Inverse Subtraction", steps: [`To find the missing addend, subtract ${a} from ${ans}.`, `${ans} − ${a} = ${b}.`], finalStep: `Missing number = ${b}`, tip: "Addition and subtraction are inverse operations!" }
+        };
+      }
       return {
         topicLabel: "Addition",
         prompt: `${a} + ${b} = ?`,
-        options: makeNumericOptions(ans, cls <= 2 ? 4 : cls === 3 ? 25 : 150),
+        options: makeNumericOptions(ans, spread),
         answer: String(ans),
         method: { title: "Place-Value Addition", steps: [`Align ${a} and ${b} by ones, tens, hundreds.`, `Add column by column from right to left, carrying over if ≥ 10.`], finalStep: `${a} + ${b} = ${ans}`, tip: "Break numbers into friendly tens/hundreds to add faster!" }
       };
     }
 
     function genSubtraction(cls) {
-      const r = ({ 1: [2, 19], 2: [15, 95], 3: [120, 950], 4: [1200, 9500], 5: [15000, 88000] })[cls] || [15, 95];
+      const r = ({ 1: [4, 19], 2: [18, 95], 3: [140, 950], 4: [1400, 9500], 5: [18000, 88000] })[cls] || [15, 95];
       let a = randInt(r[0], r[1]), b = randInt(r[0], r[1]);
       if (a < b) { const t = a; a = b; b = t; }
+      if (a === b) a += 3;
       const ans = a - b;
+      const spread = cls <= 2 ? 4 : cls === 3 ? 25 : 150;
+      if (Math.random() < 0.45) {
+        const stories = [
+          { p: `Meera had ₹${a} in her piggy bank. She bought a gift for ₹${b}. How much money is left?`, money: true },
+          { p: `A stadium had ${a} spectators. ${b} people left early. How many spectators remained?`, money: false },
+          { p: `A shopkeeper had ${a} notebooks and sold ${b} of them. How many notebooks are still unsold?`, money: false }
+        ];
+        const st = pick(stories);
+        return {
+          topicLabel: "Subtraction (Word Problem)",
+          prompt: st.p,
+          options: makeNumericOptions(ans, spread).map(function (v) { return st.money ? "₹" + v : v; }),
+          answer: st.money ? "₹" + ans : String(ans),
+          method: { title: "Word Problem Subtraction", steps: [`Start with ${a} and take away ${b}.`, `Compute ${a} − ${b} carefully.`], finalStep: `Remaining = ${st.money ? "₹" + ans : ans}`, tip: "Words like 'left', 'remained', and 'how many more' signal subtraction!" }
+        };
+      }
       return {
         topicLabel: "Subtraction",
         prompt: `${a} − ${b} = ?`,
-        options: makeNumericOptions(ans, cls <= 2 ? 4 : cls === 3 ? 25 : 150),
+        options: makeNumericOptions(ans, spread),
         answer: String(ans),
         method: { title: "Column Subtraction", steps: [`Place ${a} above ${b}.`, `Subtract right to left, borrowing from the next column when needed.`], finalStep: `${a} − ${b} = ${ans}`, tip: "Check by adding back: Answer + smaller number = bigger number." }
       };
@@ -1192,18 +1255,35 @@
 
     function genMultiplication(cls) {
       if (cls === 2) {
-        const t = pick([2, 3, 4, 5]), m = randInt(1, 10), ans = t * m;
+        const t = pick([2, 3, 4, 5]), m = randInt(2, 9), ans = t * m;
+        const word = Math.random() < 0.45;
         return {
-          topicLabel: "Multiplication (Intro)",
-          prompt: `${t} × ${m} = ?`,
+          topicLabel: word ? "Multiplication (Word Problem)" : "Multiplication (Intro)",
+          prompt: word ? `There are ${m} boxes with ${t} laddoos in each box. How many laddoos in total?` : `${t} × ${m} = ?`,
           options: makeNumericOptions(ans, t),
           answer: String(ans),
-          method: { title: "Repeated Addition", steps: [`Add ${t} together ${m} times.`], finalStep: `${t} × ${m} = ${ans}`, tip: "Multiplication is fast repeated addition!" }
+          method: { title: "Repeated Addition", steps: [`Multiply ${m} groups of ${t}: ${t} × ${m}.`], finalStep: `${t} × ${m} = ${ans}`, tip: "Multiplication is fast repeated addition!" }
         };
       }
       const maxA = cls === 3 ? 29 : cls === 4 ? 48 : 75;
       const maxB = cls === 3 ? 9 : cls === 4 ? 12 : 19;
       const a = randInt(11, maxA), b = randInt(2, maxB), ans = a * b;
+      if (Math.random() < 0.45) {
+        const stories = [
+          `A school bus has ${a} seats. How many students can sit in ${b} such buses?`,
+          `One notebook costs ₹${a}. How much will ${b} notebooks cost?`,
+          `A gardener plants ${a} saplings in each row. How many saplings are in ${b} rows?`
+        ];
+        const st = pick(stories);
+        const isMoney = st.indexOf("₹") !== -1;
+        return {
+          topicLabel: "Multiplication (Word Problem)",
+          prompt: st,
+          options: makeNumericOptions(ans, Math.max(6, Math.round(ans * 0.1))).map(function (v) { return isMoney ? "₹" + v : v; }),
+          answer: isMoney ? "₹" + ans : String(ans),
+          method: { title: "Word Problem Multiplication", steps: [`Multiply ${a} × ${b}.`, `Split ${a} into ${Math.floor(a / 10) * 10} + ${a % 10}, multiply by ${b}, and add.`], finalStep: `Total = ${isMoney ? "₹" + ans : ans}`, tip: "'Each' + asking for total means multiply!" }
+        };
+      }
       return {
         topicLabel: "Multiplication",
         prompt: `${a} × ${b} = ?`,
@@ -1217,6 +1297,20 @@
       const maxD = cls === 3 ? 9 : cls === 4 ? 12 : 16;
       const maxQ = cls === 3 ? 10 : cls === 4 ? 16 : 25;
       const d = randInt(2, maxD), q = randInt(2, maxQ), n = d * q;
+      if (Math.random() < 0.45) {
+        const stories = [
+          `${n} chocolates are shared equally among ${d} children. How many chocolates does each child get?`,
+          `${n} pencils are packed equally into ${d} boxes. How many pencils are in each box?`,
+          `A train covers ${n} km equally in ${d} hours. How many km does it travel in 1 hour?`
+        ];
+        return {
+          topicLabel: "Division (Word Problem)",
+          prompt: pick(stories),
+          options: makeNumericOptions(q, Math.max(2, Math.round(q * 0.25))),
+          answer: String(q),
+          method: { title: "Equal Sharing (Division)", steps: [`Divide total (${n}) by number of groups (${d}).`, `Since ${d} × ${q} = ${n}, each group gets ${q}.`], finalStep: `${n} ÷ ${d} = ${q}`, tip: "'Shared equally' or 'in each' signals division!" }
+        };
+      }
       return {
         topicLabel: "Division",
         prompt: `${n} ÷ ${d} = ?`,
@@ -1876,16 +1970,236 @@
       ];
     }
 
+    const AR_OPTIONS = [
+      "Both A and R are true, and R explains A",
+      "Both A and R are true, but R does not explain A",
+      "A is true, but R is false",
+      "A is false, but R is true"
+    ];
+
+    function buildExtraEVSSciencePool(cls) {
+      if (cls === 1) return [
+        { q: "ODD ONE OUT — Which of these is NOT a vegetable?", opts: ["Mango","Potato","Carrot","Spinach"], ans: "Mango", steps: ["Potato, carrot, and spinach are vegetables; mango is a fruit."], tip: "Fruits have seeds inside and taste sweet." },
+        { q: "Which sense organ covers our entire body and helps us feel hot or cold?", opts: ["Skin","Eyes","Ears","Nose"], ans: "Skin", steps: ["Skin is the largest sense organ."], tip: "Skin = Touch & Feel." },
+        { q: "Where do we go when we want to post a letter?", opts: ["Post Office","Fire Station","Airport","Zoo"], ans: "Post Office", steps: ["Post offices collect and deliver letters."], tip: "Red letterbox → Post Office." },
+        { q: "Which animal gives us both milk and helps on farms?", opts: ["Cow","Tiger","Zebra","Shark"], ans: "Cow", steps: ["Cows are domestic farm animals."], tip: "Farm animals help humans." },
+        { q: "ODD ONE OUT — Which item is NOT worn in winter?", opts: ["Cotton shorts","Woollen cap","Sweater","Gloves"], ans: "Cotton shorts", steps: ["Cotton shorts keep us cool in summer."], tip: "Woollen = Winter; Cotton = Summer." },
+        { q: "Which meal do we eat in the morning before school?", opts: ["Breakfast","Dinner","Supper","Midnight snack"], ans: "Breakfast", steps: ["Morning meal = Breakfast."], tip: "Breakfast → Lunch → Dinner." }
+      ];
+      if (cls === 2) return [
+        { q: "ODD ONE OUT — Which of these does NOT travel on water?", opts: ["Helicopter","Ship","Boat","Submarine"], ans: "Helicopter", steps: ["Helicopters fly in the air; the rest are water transport."], tip: "Group by land, water, or air." },
+        { q: "Which part of a plant holds it upright and carries water to leaves?", opts: ["Stem","Flower","Fruit","Seed"], ans: "Stem", steps: ["The stem connects roots to leaves."], tip: "Stem = Water pipe of the plant." },
+        { q: "Which festival celebrates the harvest in Tamil Nadu?", opts: ["Pongal","Christmas","Eid","Diwali"], ans: "Pongal", steps: ["Pongal is a famous harvest festival in South India."], tip: "Harvest festivals: Pongal, Baisakhi, Onam, Bihu." },
+        { q: "A house on wheels that can move from place to place is called a:", opts: ["Caravan","Igloo","Bungalow","Flat"], ans: "Caravan", steps: ["Caravans are mobile homes on wheels."], tip: "Houseboat = water; Caravan = wheels." },
+        { q: "Who stitches our school uniforms and clothes?", opts: ["Tailor","Plumber","Mason","Barber"], ans: "Tailor", steps: ["Tailors sew fabric into clothes."], tip: "Match helper to tool: Tailor → Sewing machine." },
+        { q: "Which of these is a safe road habit?", opts: ["Cross at a zebra crossing","Run behind parked buses","Play on busy roads","Jump red signals"], ans: "Cross at a zebra crossing", steps: ["Zebra crossings are marked for pedestrians."], tip: "Look right, left, then right again!" }
+      ];
+      if (cls === 3) return [
+        { q: "ODD ONE OUT — Which animal does NOT lay eggs?", opts: ["Dog","Hen","Duck","Turtle"], ans: "Dog", steps: ["Dogs are mammals that give birth to puppies."], tip: "Birds, reptiles, and fish lay eggs." },
+        { q: "Which bird has webbed feet to swim easily in water?", opts: ["Duck","Eagle","Woodpecker","Crow"], ans: "Duck", steps: ["Webbed feet act like paddles."], tip: "Water birds → Webbed feet." },
+        { q: "Why should we boil or filter dirty water before drinking?", opts: ["To kill harmful germs","To make it salty","To turn it into ice","To change its colour"], ans: "To kill harmful germs", steps: ["Boiling destroys disease-causing microbes."], tip: "Clean water prevents illness." },
+        { q: "Which food group gives us instant energy to play?", opts: ["Carbohydrates (Rice, Roti)","Only water","Salt","Spices"], ans: "Carbohydrates (Rice, Roti)", steps: ["Carbohydrates are energy-giving foods."], tip: "Rice, wheat, potato = Energy." },
+        { q: "Which sense is sharpest in an eagle flying high in the sky?", opts: ["Sight","Taste","Touch","Smell"], ans: "Sight", steps: ["Eagles can spot tiny prey from far away."], tip: "Eagle eye = Super vision!" },
+        { q: "What do plants need from the air to make food?", opts: ["Carbon dioxide","Nitrogen only","Smoke","Dust"], ans: "Carbon dioxide", steps: ["Plants use CO₂ + water + sunlight."], tip: "Photosynthesis uses CO₂ and releases O₂." }
+      ];
+      if (cls === 4) return [
+        { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> Roots hold a plant firmly in the soil.<br><strong>Reason (R):</strong> Roots absorb water and minerals from the soil.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[1], steps: ["Both A and R are true facts about roots.", "However, absorbing water is a separate function—it does not explain why roots anchor the plant."], tip: "Check both truth AND whether R explains A!" },
+        { q: "ODD ONE OUT — Which of these has a fibrous root system instead of a taproot?", opts: ["Grass","Carrot","Radish","Beetroot"], ans: "Grass", steps: ["Grass has a bunch of thin roots (fibrous)."], tip: "Carrot, radish, beetroot = Taproots." },
+        { q: "Which Indian state is famous for living root bridges made from rubber tree roots?", opts: ["Meghalaya","Rajasthan","Punjab","Gujarat"], ans: "Meghalaya", steps: ["Khasi and Jaintia tribes weave living roots across streams."], tip: "Meghalaya = Abode of Clouds." },
+        { q: "Why do desert plants like cacti have spines instead of broad leaves?", opts: ["To reduce water loss","To attract rain","To absorb more dust","To grow faster in snow"], ans: "To reduce water loss", steps: ["Broad leaves lose water via transpiration; spines conserve it."], tip: "Desert adaptation = Save water!" },
+        { q: "Which process turns wet clothes dry on a sunny, windy day?", opts: ["Evaporation","Condensation","Freezing","Melting"], ans: "Evaporation", steps: ["Liquid water turns into vapour."], tip: "Heat + wind speed up evaporation." },
+        { q: "Which teeth are sharp and pointed for tearing food?", opts: ["Canines","Molars","Incisors","Milk teeth only"], ans: "Canines", steps: ["Incisors cut, Canines tear, Molars grind."], tip: "Canines = Tearing." }
+      ];
+      if (cls === 5) return [
+        { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> A steel bowl floats on water, while a steel pin sinks.<br><strong>Reason (R):</strong> The hollow bowl displaces more water, creating greater upward buoyant force.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[0], steps: ["Both A and R are true.", "Shape affects displaced water volume and buoyancy."], tip: "NCERT Class 5 'Experiments with Water'." },
+        { q: "ODD ONE OUT — Which seed is NOT dispersed by wind?", opts: ["Coconut","Dandelion","Maple","Drumstick"], ans: "Coconut", steps: ["Coconut has a fibrous husk that floats on water."], tip: "Coconut = Water dispersal!" },
+        { q: "Which gas makes up the largest share (~78%) of Earth's atmosphere?", opts: ["Nitrogen","Oxygen","Carbon dioxide","Argon"], ans: "Nitrogen", steps: ["Air is ~78% Nitrogen and ~21% Oxygen."], tip: "78% N₂, 21% O₂." },
+        { q: "Deficiency of Vitamin A leads to which condition?", opts: ["Night blindness","Scurvy","Rickets","Goitre"], ans: "Night blindness", steps: ["Vitamin A keeps eyes healthy (carrots, papaya)."], tip: "A = Eyes; C = Gums; D = Bones." },
+        { q: "Which part of a seed stores food for the baby plant?", opts: ["Cotyledons","Seed coat","Stem","Petal"], ans: "Cotyledons", steps: ["Cotyledons nourish the embryo until leaves grow."], tip: "Seed leaves = Cotyledons." },
+        { q: "Why do astronauts float inside a spacecraft in orbit?", opts: ["Microgravity (weightlessness)","No oxygen inside","Magnets push them up","Air is frozen"], ans: "Microgravity (weightlessness)", steps: ["Both spacecraft and astronauts are in continuous free fall."], tip: "NCERT Class 5 'Sunita in Space'." }
+      ];
+      if (cls === 6) return [
+        { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> A shadow is formed when an opaque object blocks light.<br><strong>Reason (R):</strong> Opaque objects allow light to pass through them completely.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[2], steps: ["A is true: opaque objects block light.", "R is false: transparent objects let light pass, not opaque ones."], tip: "Opaque = Blocks light." },
+        { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> Electricians wear rubber gloves while repairing live wires.<br><strong>Reason (R):</strong> Rubber is an electrical insulator that prevents current from passing through.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[0], steps: ["Both A and R are true, and R directly explains A."], tip: "Insulators protect against electric shock." },
+        { q: "ODD ONE OUT — Which material is NOT magnetic?", opts: ["Aluminium","Iron","Nickel","Cobalt"], ans: "Aluminium", steps: ["Iron, nickel, and cobalt are magnetic; aluminium is non-magnetic."], tip: "Only Fe, Ni, Co are strongly magnetic." },
+        { q: "Which test confirms the presence of STARCH in a potato slice?", opts: ["Iodine solution turns blue-black","Litmus turns red","Limewater turns milky","Soap forms foam"], ans: "Iodine solution turns blue-black", steps: ["Iodine reacts with starch to give a blue-black colour."], tip: "Starch + Iodine = Blue-Black!" },
+        { q: "Which part of a flower develops into a fruit after fertilisation?", opts: ["Ovary","Sepal","Petal","Anther"], ans: "Ovary", steps: ["Ovary → Fruit; Ovules → Seeds."], tip: "Ovary = Fruit, Ovule = Seed." },
+        { q: "Which joint in our elbow or knee works like a door?", opts: ["Hinge joint","Ball and socket joint","Pivot joint","Fixed joint"], ans: "Hinge joint", steps: ["Allows back-and-forth movement in one plane."], tip: "Door hinge = Elbow & Knee." }
+      ];
+      if (cls === 7) return [
+        { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> Coastal areas experience sea breeze during the daytime.<br><strong>Reason (R):</strong> Land heats up faster than sea water, so warm air rises over land and cool sea air moves in.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[0], steps: ["Both A and R are true, and convection explains sea breeze."], tip: "Day = Sea breeze; Night = Land breeze." },
+        { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> Painting an iron gate helps prevent rusting.<br><strong>Reason (R):</strong> Paint stops oxygen and moisture from coming in contact with iron.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[0], steps: ["Rusting needs both oxygen and water.", "Paint acts as a protective barrier."], tip: "No air/water contact = No rust!" },
+        { q: "ODD ONE OUT — Which organism is NOT an autotroph?", opts: ["Mushroom","Mango tree","Spinach","Algae"], ans: "Mushroom", steps: ["Mushrooms are saprotrophic fungi without chlorophyll."], tip: "Fungi cannot photosynthesize." },
+        { q: "What is the reaction between an acid and a base to form salt and water called?", opts: ["Neutralisation","Evaporation","Sublimation","Combustion"], ans: "Neutralisation", steps: ["Acid + Base → Salt + Water + Heat."], tip: "Antacid neutralises excess stomach acid!" },
+        { q: "Which blood cells help fight infections and germs in our body?", opts: ["White Blood Cells (WBC)","Red Blood Cells (RBC)","Platelets","Plasma only"], ans: "White Blood Cells (WBC)", steps: ["RBC carry oxygen; WBC fight germs; Platelets clot blood."], tip: "WBC = Body's soldiers!" },
+        { q: "Which gas turns freshly prepared limewater milky?", opts: ["Carbon dioxide (CO₂)","Oxygen (O₂)","Nitrogen (N₂)","Hydrogen (H₂)"], ans: "Carbon dioxide (CO₂)", steps: ["CO₂ reacts with calcium hydroxide to form white CaCO₃."], tip: "Standard CBSE test for CO₂!" }
+      ];
+      return [
+        { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> School bags have broad shoulder straps.<br><strong>Reason (R):</strong> Increasing the contact area decreases pressure for the same force.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[0], steps: ["Pressure = Force ÷ Area.", "Wider straps spread weight over larger area, reducing pressure."], tip: "Larger area → Lower pressure." },
+        { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> Yeast is used in baking bread.<br><strong>Reason (R):</strong> Yeast respires and releases carbon dioxide gas, making dough soft and fluffy.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[0], steps: ["CO₂ bubbles get trapped in dough and make it rise."], tip: "Yeast → Fermentation → CO₂." },
+        { q: "ODD ONE OUT — Which of these is a Rabi (winter) crop rather than a Kharif crop?", opts: ["Wheat","Paddy (Rice)","Maize","Cotton"], ans: "Wheat", steps: ["Wheat, gram, and mustard are Rabi crops; paddy, maize, cotton are Kharif."], tip: "Rabi = Winter; Kharif = Monsoon." },
+        { q: "Which cell organelle controls all activities of the cell and contains chromosomes?", opts: ["Nucleus","Vacuole","Ribosome","Cell membrane"], ans: "Nucleus", steps: ["The nucleus is the control centre of the cell."], tip: "Nucleus = Brain of the cell." },
+        { q: "Which law of reflection is ALWAYS true for any reflecting surface?", opts: ["Angle of incidence = Angle of reflection","Angle of incidence > Angle of reflection","Reflected ray bends 90°","Light stops at mirrors"], ans: "Angle of incidence = Angle of reflection", steps: ["∠i = ∠r always holds."], tip: "First Law of Reflection: ∠i = ∠r." },
+        { q: "Which zone of a candle flame is the HOTTEST (complete combustion)?", opts: ["Outermost non-luminous (blue) zone","Middle luminous (yellow) zone","Innermost dark zone","Wick base"], ans: "Outermost non-luminous (blue) zone", steps: ["Abundant oxygen gives complete combustion in the outer blue zone."], tip: "Goldsmiths blow air to use the outermost zone!" }
+      ];
+    }
+
+    function getFullEVSPool(cls) {
+      return buildEVSSciencePool(cls).concat(buildExtraEVSSciencePool(cls));
+    }
+
     function genEVS(cls) {
-      const pool = buildEVSSciencePool(cls);
+      const pool = getFullEVSPool(cls);
       const it = NoRepeatEngine.drawFromPool(`c${cls}_evs`, pool);
       return {
-        topicLabel: cls >= 6 ? `Class ${cls} Science` : `Class ${cls} EVS`,
+        topicLabel: it.passageTitle ? `${cls >= 6 ? "Science" : "EVS"} • Competency` : (cls >= 6 ? `Class ${cls} Science` : `Class ${cls} EVS`),
         svg: it.svg || "",
+        passage: it.passage || "",
+        passageTitle: it.passageTitle || "",
         prompt: it.q,
         options: shuffle(it.opts),
         answer: it.ans,
         method: { title: cls >= 6 ? "Science Concept" : "EVS Concept", steps: it.steps, finalStep: `Correct answer: ${it.ans}`, tip: it.tip }
+      };
+    }
+
+    /* =========================================================================
+       8B. SOCIAL SCIENCE (CLASSES 3–8) & INDIA / WORLD GK (CLASSES 1–2)
+       ========================================================================= */
+    function buildSSTPool(cls, subTopic) {
+      if (cls === 1) return [
+        { q: "What is the national bird of India?", opts: ["Peacock","Crow","Sparrow","Pigeon"], ans: "Peacock", steps: ["The Indian Peacock is our national bird."], tip: "Peacock dances in the rain!" },
+        { q: "What is the national animal of India?", opts: ["Bengal Tiger","Lion","Elephant","Deer"], ans: "Bengal Tiger", steps: ["The Royal Bengal Tiger is India's national animal."], tip: "Tiger = National Animal." },
+        { q: "How many colours are in the Indian National Flag (Tiranga) bands?", opts: ["Three (Saffron, White, Green)","Two","Four","Five"], ans: "Three (Saffron, White, Green)", steps: ["Saffron top, White middle with Ashoka Chakra, Green bottom."], tip: "Tiranga means Tri-colour!" },
+        { q: "Which is the national flower of India?", opts: ["Lotus","Rose","Sunflower","Lily"], ans: "Lotus", steps: ["Lotus grows in water and is our national flower."], tip: "Lotus = National Flower." },
+        { q: "Which festival is celebrated with colours in spring?", opts: ["Holi","Diwali","Christmas","Eid"], ans: "Holi", steps: ["Holi is the Festival of Colours."], tip: "Holi = Colours; Diwali = Lights." },
+        { q: "On which date does India celebrate Independence Day?", opts: ["15 August","26 January","2 October","14 November"], ans: "15 August", steps: ["India became independent on 15 August 1947."], tip: "15 Aug = Independence Day." },
+        { q: "Who is fondly called 'Bapu' and the Father of the Nation?", opts: ["Mahatma Gandhi","Jawaharlal Nehru","Subhas Chandra Bose","Bhagat Singh"], ans: "Mahatma Gandhi", steps: ["Gandhi Jayanti is celebrated on 2 October."], tip: "Mahatma Gandhi = Bapu." },
+        { q: "What is the capital city of India?", opts: ["New Delhi","Mumbai","Kolkata","Chennai"], ans: "New Delhi", steps: ["New Delhi is the capital of India."], tip: "Parliament is in New Delhi." },
+        { q: "Which is the national fruit of India?", opts: ["Mango","Apple","Grapes","Papaya"], ans: "Mango", steps: ["Mango is the King of Fruits and our national fruit."], tip: "Mango = National Fruit." },
+        { q: "Which colour is at the TOP of the Indian National Flag?", opts: ["Saffron","Green","White","Blue"], ans: "Saffron", steps: ["Saffron stands for courage and sacrifice."], tip: "Top = Saffron, Bottom = Green." }
+      ];
+      if (cls === 2) return [
+        { q: "On which date is Republic Day celebrated in India?", opts: ["26 January","15 August","5 September","2 October"], ans: "26 January", steps: ["India's Constitution came into force on 26 January 1950."], tip: "26 Jan = Republic Day." },
+        { q: "How many spokes are there in the Ashoka Chakra on our flag?", opts: ["24","12","20","30"], ans: "24", steps: ["The navy-blue wheel has 24 spokes."], tip: "24 spokes = 24 hours of progress!" },
+        { q: "Which river is considered the longest river flowing wholly in India?", opts: ["Ganga","Yamuna","Kaveri","Tapi"], ans: "Ganga", steps: ["The Ganga flows from the Himalayas to the Bay of Bengal."], tip: "Ganga = National River of India." },
+        { q: "Whose birthday is celebrated as Teachers' Day on 5 September?", opts: ["Dr. S. Radhakrishnan","Mahatma Gandhi","Dr. A. P. J. Abdul Kalam","Rabindranath Tagore"], ans: "Dr. S. Radhakrishnan", steps: ["He was a great teacher and India's 2nd President."], tip: "5 Sept = Teachers' Day." },
+        { q: "Which monument in Agra was built of white marble?", opts: ["Taj Mahal","Qutub Minar","Red Fort","Gateway of India"], ans: "Taj Mahal", steps: ["The Taj Mahal stands on the banks of the Yamuna in Agra."], tip: "Agra → Taj Mahal." },
+        { q: "Which is the largest ocean on Earth?", opts: ["Pacific Ocean","Indian Ocean","Atlantic Ocean","Arctic Ocean"], ans: "Pacific Ocean", steps: ["The Pacific Ocean covers about one-third of Earth."], tip: "Pacific = Largest Ocean." },
+        { q: "In which direction does the Sun rise every morning?", opts: ["East","West","North","South"], ans: "East", steps: ["Sun rises in the East and sets in the West."], tip: "East = Sunrise." },
+        { q: "What is the currency of India?", opts: ["Indian Rupee (₹)","Dollar ($)","Euro (€)","Yen (¥)"], ans: "Indian Rupee (₹)", steps: ["Symbol ₹ represents Indian Rupee."], tip: "India → Rupee (₹)." },
+        { q: "Which city is known as the 'Pink City' of India?", opts: ["Jaipur","Mumbai","Bengaluru","Shimla"], ans: "Jaipur", steps: ["Jaipur is the capital of Rajasthan."], tip: "Jaipur = Pink City." },
+        { q: "Who wrote India's National Anthem 'Jana Gana Mana'?", opts: ["Rabindranath Tagore","Bankim Chandra Chatterjee","Sarojini Naidu","Munshi Premchand"], ans: "Rabindranath Tagore", steps: ["Tagore won the Nobel Prize in Literature."], tip: "Jana Gana Mana → Tagore." }
+      ];
+      if (cls === 3) return [
+        { q: "How many continents are there on Earth?", opts: ["7","5","6","8"], ans: "7", steps: ["Asia, Africa, North America, South America, Antarctica, Europe, Australia."], tip: "7 continents, 5 oceans." },
+        { q: "Which is the largest continent in the world?", opts: ["Asia","Africa","Europe","Australia"], ans: "Asia", steps: ["India is located in Asia."], tip: "Asia = Largest continent." },
+        { q: "What is the capital of Maharashtra?", opts: ["Mumbai","Pune","Nagpur","Nashik"], ans: "Mumbai", steps: ["Mumbai is the capital of Maharashtra."], tip: "Also India's financial capital!" },
+        { q: "Which mountain range stands along the northern border of India?", opts: ["The Himalayas","The Andes","The Alps","The Rockies"], ans: "The Himalayas", steps: ["Himalaya means 'Abode of Snow'."], tip: "Mount Everest is in the Himalayas." },
+        { q: "What is a small, round model of the Earth called?", opts: ["Globe","Atlas","Compass","Scale"], ans: "Globe", steps: ["A globe shows the true spherical shape of Earth."], tip: "Book of maps = Atlas; Model of Earth = Globe." },
+        { q: "Which desert lies in western India (Rajasthan)?", opts: ["Thar Desert","Sahara Desert","Gobi Desert","Kalahari Desert"], ans: "Thar Desert", steps: ["Also called the Great Indian Desert."], tip: "Rajasthan → Thar Desert." },
+        { q: "Which body provides civic services like street lights and clean roads in a big city?", opts: ["Municipal Corporation","Gram Panchayat","Supreme Court","Post Office"], ans: "Municipal Corporation", steps: ["Cities have Municipalities; villages have Gram Panchayats."], tip: "City = Municipal Corporation." },
+        { q: "Which instrument helps travellers find directions using a magnetic needle?", opts: ["Compass","Thermometer","Barometer","Telescope"], ans: "Compass", steps: ["A compass needle always points North."], tip: "Compass = Directions." },
+        { q: "Which sea lies to the WEST of India?", opts: ["Arabian Sea","Bay of Bengal","Red Sea","Mediterranean Sea"], ans: "Arabian Sea", steps: ["West = Arabian Sea, East = Bay of Bengal, South = Indian Ocean."], tip: "Mumbai sits on the Arabian Sea!" },
+        { q: "Early humans first learned to make fire by:", opts: ["Rubbing flint stones together","Using matchboxes","Using solar panels","Using electricity"], ans: "Rubbing flint stones together", steps: ["Sparks from striking stones lit dry leaves."], tip: "Flint stones → Spark → Fire." }
+      ];
+      if (cls === 4) return [
+        { q: "Which plateau covers most of southern India?", opts: ["Deccan Plateau","Tibetan Plateau","Colorado Plateau","Pamir Plateau"], ans: "Deccan Plateau", steps: ["The Deccan Plateau is rich in black soil and minerals."], tip: "Southern India = Deccan Plateau." },
+        { q: "Which soil is best suited for growing cotton in India?", opts: ["Black soil (Regur)","Desert sand","Rocky gravel","Snowy soil"], ans: "Black soil (Regur)", steps: ["Black lava soil holds moisture well for cotton."], tip: "Black soil = Cotton soil!" },
+        { q: "Which Indian city is famous for the Gateway of India?", opts: ["Mumbai","Chennai","Jaipur","Hyderabad"], ans: "Mumbai", steps: ["Built in Mumbai overlooking the Arabian Sea."], tip: "India Gate = New Delhi; Gateway of India = Mumbai." },
+        { q: "What is the capital of Uttar Pradesh?", opts: ["Lucknow","Kanpur","Agra","Varanasi"], ans: "Lucknow", steps: ["Lucknow is known as the City of Nawabs."], tip: "UP → Lucknow." },
+        { q: "Which river is known as the 'Dakshina Ganga' (Ganga of the South)?", opts: ["Godavari","Narmada","Mahanadi","Satluj"], ans: "Godavari", steps: ["Godavari is the longest river of Peninsular India."], tip: "Godavari = Dakshina Ganga." },
+        { q: "Which type of resource can be renewed naturally, like sunlight and wind?", opts: ["Renewable resource","Non-renewable resource","Fossil fuel","Mineral ore"], ans: "Renewable resource", steps: ["Sunlight and wind do not run out with use."], tip: "Coal/Oil = Non-renewable; Sun/Wind = Renewable." },
+        { q: "Which Indian leader gave the slogan 'Give me blood, and I shall give you freedom'?", opts: ["Netaji Subhas Chandra Bose","Mahatma Gandhi","Sardar Patel","Bal Gangadhar Tilak"], ans: "Netaji Subhas Chandra Bose", steps: ["Netaji led the Indian National Army (INA / Azad Hind Fauj)."], tip: "Azad Hind Fauj → Netaji." },
+        { q: "Which Indian state is the largest by land area?", opts: ["Rajasthan","Goa","Kerala","Sikkim"], ans: "Rajasthan", steps: ["Rajasthan is the largest; Goa is the smallest by area."], tip: "Largest = Rajasthan, Smallest = Goa." },
+        { q: "ODD ONE OUT — Which of these is NOT a Himalayan river?", opts: ["Kaveri","Ganga","Yamuna","Brahmaputra"], ans: "Kaveri", steps: ["Kaveri is a Peninsular river in South India."], tip: "Himalayan = Snow-fed; Peninsular = Rain-fed." },
+        { q: "What is the main occupation of a majority of people in rural India?", opts: ["Agriculture (Farming)","Deep-sea mining","Space tourism","Shipbuilding"], ans: "Agriculture (Farming)", steps: ["Farming and allied activities support rural India."], tip: "India is an agrarian economy." }
+      ];
+      if (cls === 5) return [
+        { q: "Which imaginary line at 0° longitude passes through Greenwich, London?", opts: ["Prime Meridian","Equator","Tropic of Cancer","Tropic of Capricorn"], ans: "Prime Meridian", steps: ["0° Longitude = Prime Meridian; 0° Latitude = Equator."], tip: "Latitude = Equator; Longitude = Prime Meridian." },
+        { q: "Which important latitude passes almost through the middle of India?", opts: ["Tropic of Cancer (23.5° N)","Equator (0°)","Tropic of Capricorn (23.5° S)","Arctic Circle"], ans: "Tropic of Cancer (23.5° N)", steps: ["Passes through 8 Indian states."], tip: "India lies in the Northern Hemisphere." },
+        { q: "In which year did the Quit India Movement begin?", opts: ["1942","1857","1919","1950"], ans: "1942", steps: ["Launched by Mahatma Gandhi in August 1942 ('Do or Die')."], tip: "1942 = Quit India Movement." },
+        { q: "Where are the headquarters of the United Nations (UN) located?", opts: ["New York","London","Paris","Tokyo"], ans: "New York", steps: ["Founded in 1945 to promote world peace."], tip: "UN HQ = New York." },
+        { q: "Which instrument measures the magnitude of an earthquake?", opts: ["Seismograph (Richter scale)","Thermometer","Barometer","Hygrometer"], ans: "Seismograph (Richter scale)", steps: ["Records seismic waves."], tip: "Seismo = Earthquake." },
+        { q: "Who is known as the 'Iron Man of India' for uniting the princely states?", opts: ["Sardar Vallabhbhai Patel","Lala Lajpat Rai","Gopal Krishna Gokhale","Dr. Rajendra Prasad"], ans: "Sardar Vallabhbhai Patel", steps: ["Statue of Unity in Gujarat honours him."], tip: "Iron Man = Sardar Patel." },
+        { q: "Who was the first President of independent India?", opts: ["Dr. Rajendra Prasad","Jawaharlal Nehru","Dr. B. R. Ambedkar","C. Rajagopalachari"], ans: "Dr. Rajendra Prasad", steps: ["Jawaharlal Nehru was first PM; Dr. Rajendra Prasad was first President."], tip: "First President = Dr. Rajendra Prasad." },
+        { q: "Which layer of gases protects Earth from harmful ultraviolet (UV) rays?", opts: ["Ozone layer","Crust","Core","Mantle"], ans: "Ozone layer", steps: ["Located in the stratosphere."], tip: "Ozone shields us from UV rays." },
+        { q: "ODD ONE OUT — Which of these is a man-made disaster rather than a natural disaster?", opts: ["Industrial chemical leak","Earthquake","Tsunami","Cyclone"], ans: "Industrial chemical leak", steps: ["Earthquakes, tsunamis, and cyclones are natural hazards."], tip: "Check human vs nature cause." },
+        { q: "Which famous ancient university in Bihar attracted scholars from across Asia?", opts: ["Nalanda","Oxford","Harvard","Cambridge"], ans: "Nalanda", steps: ["Nalanda Mahavihara was a great centre of learning."], tip: "Bihar → Nalanda." }
+      ];
+      // CLASSES 6-8: History, Geography, Civics (NCERT Exploring Society & CBSE)
+      const hist = cls === 6 ? [
+        { q: "The Great Bath was discovered at which Harappan (Indus Valley) city?", opts: ["Mohenjo-daro","Lothal","Kalibangan","Dholavira"], ans: "Mohenjo-daro", steps: ["The Great Bath was a lined watertight tank at Mohenjo-daro."], tip: "Mohenjo-daro → Great Bath; Lothal → Dockyard." },
+        { q: "Which ancient Harappan site in Gujarat was famous for its tidal dockyard?", opts: ["Lothal","Harappa","Rakhigarhi","Banawali"], ans: "Lothal", steps: ["Lothal was a major maritime trading port."], tip: "Lothal = Dockyard." },
+        { q: "Which Mauryan emperor embraced Dhamma (non-violence) after the Kalinga War?", opts: ["Ashoka","Chandragupta Maurya","Bindusara","Samudragupta"], ans: "Ashoka", steps: ["Ashoka's edicts spread messages of peace and compassion."], tip: "Kalinga War → Emperor Ashoka." },
+        { q: "Who wrote the famous treatise on statecraft called 'Arthashastra'?", opts: ["Kautilya (Chanakya)","Kalidasa","Aryabhata","Banabhatta"], ans: "Kautilya (Chanakya)", steps: ["Chanakya was mentor to Chandragupta Maurya."], tip: "Arthashastra → Kautilya." },
+        { q: "What are the oldest sacred texts of India composed in Vedic Sanskrit?", opts: ["The Vedas (Rigveda)","The Jataka Tales","The Puranas only","Sangam poems"], ans: "The Vedas (Rigveda)", steps: ["Rigveda is the oldest of the four Vedas."], tip: "Rigveda = Oldest Veda." }
+      ] : cls === 7 ? [
+        { q: "Which South Indian dynasty built the magnificent Brihadisvara Temple at Thanjavur?", opts: ["The Cholas (Rajaraja I)","The Guptas","The Mauryas","The Kushanas"], ans: "The Cholas (Rajaraja I)", steps: ["Chola architecture and bronze sculptures were renowned."], tip: "Thanjavur → Cholas." },
+        { q: "Who was the first and only woman ruler of the Delhi Sultanate?", opts: ["Razia Sultan","Rani Lakshmibai","Nur Jahan","Ahilyabai Holkar"], ans: "Razia Sultan", steps: ["Daughter of Iltutmish, she ruled from 1236 to 1240."], tip: "Delhi Sultanate → Razia Sultan." },
+        { q: "Which Mughal emperor introduced the policy of 'Sulh-i-Kul' (universal peace)?", opts: ["Akbar","Babur","Aurangzeb","Humayun"], ans: "Akbar", steps: ["Akbar promoted religious tolerance and dialogue."], tip: "Sulh-i-Kul = Universal Peace → Akbar." },
+        { q: "Who founded the Maratha Empire and was crowned Chhatrapati at Raigad in 1674?", opts: ["Chhatrapati Shivaji Maharaj","Bajirao I","Rana Pratap","Tipu Sultan"], ans: "Chhatrapati Shivaji Maharaj", steps: ["Known for Swarajya, guerrilla tactics, and forts."], tip: "Raigad 1674 → Shivaji Maharaj." },
+        { q: "Who was the famous revenue minister in Akbar's court who created the 'Zabt' system?", opts: ["Raja Todar Mal","Birbal","Tansen","Abul Fazl"], ans: "Raja Todar Mal", steps: ["Todar Mal surveyed land and fixed fair crop taxes."], tip: "Revenue → Todar Mal; Music → Tansen." }
+      ] : [
+        { q: "In which year did the First War of Indian Independence (Revolt of 1857) break out?", opts: ["1857","1757","1905","1942"], ans: "1857", steps: ["Began at Meerut in May 1857."], tip: "1757 = Plassey; 1857 = Great Revolt." },
+        { q: "Which battle in 1757 gave the British East India Company political control over Bengal?", opts: ["Battle of Plassey","Battle of Panipat","Battle of Haldighati","Battle of Kalinga"], ans: "Battle of Plassey", steps: ["Robert Clive defeated Siraj-ud-Daulah."], tip: "1757 → Plassey." },
+        { q: "Who led the famous Dandi March (Salt Satyagraha) in 1930?", opts: ["Mahatma Gandhi","Lala Lajpat Rai","Bhagat Singh","Bipin Chandra Pal"], ans: "Mahatma Gandhi", steps: ["Marched from Sabarmati Ashram to Dandi to break the salt law."], tip: "1930 → Dandi March." },
+        { q: "Who founded the Brahmo Samaj and campaigned to abolish Sati?", opts: ["Raja Ram Mohan Roy","Swami Vivekananda","Jyotirao Phule","Dayananda Saraswati"], ans: "Raja Ram Mohan Roy", steps: ["Father of the Indian Renaissance; Sati banned in 1829."], tip: "Brahmo Samaj → Raja Ram Mohan Roy." },
+        { q: "Who led the 1857 Revolt in Jhansi and became a symbol of bravery?", opts: ["Rani Lakshmibai","Begum Hazrat Mahal","Sarojini Naidu","Annie Besant"], ans: "Rani Lakshmibai", steps: ["Fought against the Doctrine of Lapse."], tip: "Jhansi → Rani Lakshmibai." }
+      ];
+
+      const geo = cls === 6 ? [
+        { q: "Indian Standard Time (IST) is calculated from which meridian?", opts: ["82°30' E","0° Greenwich","90° E","75° E"], ans: "82°30' E", steps: ["Passes near Mirzapur (UP); IST is GMT +5:30."], tip: "82.5° E → IST (+5:30)." },
+        { q: "Which is the highest mountain peak in the world?", opts: ["Mount Everest","K2","Kangchenjunga","Nanda Devi"], ans: "Mount Everest", steps: ["Located in the Himalayas (8,848.86 m)."], tip: "Everest = Highest peak." },
+        { q: "What causes day and night on Earth?", opts: ["Rotation of Earth on its axis","Revolution around the Sun","Moon's orbit","Ocean tides"], ans: "Rotation of Earth on its axis", steps: ["Rotation (24 hrs) = Day/Night; Revolution (365 days) = Seasons."], tip: "Rotation = Day/Night." },
+        { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> Seasons change on Earth over the year.<br><strong>Reason (R):</strong> Earth revolves around the Sun on a tilted axis (23.5°).", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[0], steps: ["Both A and R are true, and axial tilt + revolution cause seasons."], tip: "Tilt + Revolution = Seasons!" }
+      ] : cls === 7 ? [
+        { q: "Which is the outermost solid layer of the Earth?", opts: ["Crust","Mantle","Outer Core","Inner Core"], ans: "Crust", steps: ["Earth's layers from outside in: Crust → Mantle → Core."], tip: "Crust is the thinnest outer shell." },
+        { q: "In which layer of the atmosphere do almost all weather phenomena (rain, clouds) occur?", opts: ["Troposphere","Stratosphere","Mesosphere","Exosphere"], ans: "Troposphere", steps: ["Troposphere is the lowest atmospheric layer."], tip: "Troposphere = Weather; Stratosphere = Ozone." },
+        { q: "What is the rhythmic rise and fall of ocean water twice a day called?", opts: ["Tides","Waves","Tsunami","Ocean currents"], ans: "Tides", steps: ["Caused by gravitational pull of the Moon and Sun."], tip: "Moon's gravity → Tides." },
+        { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> Planting trees on hill slopes prevents soil erosion.<br><strong>Reason (R):</strong> Plant roots bind soil tightly and slow down rainwater runoff.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[0], steps: ["Both A and R are true, and R directly explains A."], tip: "Roots anchor soil!" }
+      ] : [
+        { q: "Which of these is a NON-RENEWABLE resource?", opts: ["Coal","Solar energy","Wind energy","Tidal energy"], ans: "Coal", steps: ["Fossil fuels take millions of years to form."], tip: "Coal, petroleum, natural gas = Non-renewable." },
+        { q: "Which crop is known as 'Golden Fibre' in India?", opts: ["Jute","Cotton","Wheat","Sugarcane"], ans: "Jute", steps: ["Grown widely in West Bengal and Assam."], tip: "Jute = Golden Fibre." },
+        { q: "Which Indian city is called the 'Silicon Valley of India' for its IT industry?", opts: ["Bengaluru","Ahmedabad","Jamshedpur","Surat"], ans: "Bengaluru", steps: ["Hub of software and technology startups."], tip: "IT hub → Bengaluru; Steel → Jamshedpur." },
+        { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> Sustainable development is essential for future generations.<br><strong>Reason (R):</strong> It balances present resource needs while conserving resources for the future.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[0], steps: ["Both A and R are true, and R defines sustainable development."], tip: "Use wisely today, save for tomorrow!" }
+      ];
+
+      const civ = cls === 6 ? [
+        { q: "In India's Panchayati Raj system, who are the members of the Gram Sabha?", opts: ["All adult voters of the village","Only school students","Only the Sarpanch","Only police officers"], ans: "All adult voters of the village", steps: ["Every citizen aged 18+ registered as a voter in the village."], tip: "Gram Sabha = All adult voters." },
+        { q: "Who is the elected head of a Gram Panchayat?", opts: ["Sarpanch","Governor","Chief Justice","Mayor"], ans: "Sarpanch", steps: ["Mayor heads a Municipal Corporation; Sarpanch heads a Gram Panchayat."], tip: "Village → Sarpanch; City → Mayor." },
+        { q: "What is the minimum voting age in India?", opts: ["18 years","21 years","16 years","25 years"], ans: "18 years", steps: ["Universal Adult Franchise gives every citizen 18+ the right to vote."], tip: "18+ = Right to Vote." },
+        { q: "Which tier of local self-government operates at the District level?", opts: ["Zila Parishad","Gram Panchayat","Block Samiti","Lok Sabha"], ans: "Zila Parishad", steps: ["3-tier system: Gram Panchayat → Panchayat Samiti → Zila Parishad."], tip: "Village → Block → District (Zila)." }
+      ] : cls === 7 ? [
+        { q: "What does MLA stand for in Indian State Government?", opts: ["Member of Legislative Assembly","Member of Local Authority","Minister of Law Affairs","Mayor of Local Area"], ans: "Member of Legislative Assembly", steps: ["MLAs are elected by people of a state constituency."], tip: "State → MLA; Parliament → MP." },
+        { q: "Who appoints the Chief Minister of a State in India?", opts: ["The Governor","The Chief Justice","The Mayor","The Sarpanch"], ans: "The Governor", steps: ["The Governor appoints the leader of the majority party in the Vidhan Sabha."], tip: "State head = Governor; Govt head = Chief Minister." },
+        { q: "Which article of the Indian Constitution abolishes 'Untouchability'?", opts: ["Article 17","Article 5","Article 51","Article 370"], ans: "Article 17", steps: ["Part of the Right to Equality."], tip: "Article 17 = Abolition of Untouchability." },
+        { q: "Mid-Day Meal scheme in government schools primarily promotes:", opts: ["Nutrition, attendance and social equality","Only sports","Only night classes","Private tuition"], ans: "Nutrition, attendance and social equality", steps: ["Children from all backgrounds eat a nutritious meal together."], tip: "Started first in Tamil Nadu!" }
+      ] : [
+        { q: "Who is regarded as the Father of the Indian Constitution (Chairman of the Drafting Committee)?", opts: ["Dr. B. R. Ambedkar","Mahatma Gandhi","Jawaharlal Nehru","Sardar Patel"], ans: "Dr. B. R. Ambedkar", steps: ["Dr. Ambedkar chaired the Drafting Committee."], tip: "Drafting Committee → Dr. B. R. Ambedkar." },
+        { q: "Which Fundamental Right guarantees equality before law (Articles 14–18)?", opts: ["Right to Equality","Right against Exploitation","Right to Freedom of Religion","Cultural Rights"], ans: "Right to Equality", steps: ["Ensures equal legal protection without discrimination."], tip: "Articles 14–18 = Right to Equality." },
+        { q: "Which is the highest court of justice in India?", opts: ["Supreme Court of India","High Court","District Court","Lok Adalat"], ans: "Supreme Court of India", steps: ["Located in New Delhi; guardian of the Constitution."], tip: "Supreme Court → High Court → District Court." },
+        { q: "Which House of the Indian Parliament is directly elected by the people?", opts: ["Lok Sabha","Rajya Sabha","Vidhan Parishad","NITI Aayog"], ans: "Lok Sabha", steps: ["Lok Sabha = House of the People; Rajya Sabha = Council of States."], tip: "Lok = People!" }
+      ];
+
+      if (subTopic === "sst_history") return hist;
+      if (subTopic === "sst_geo") return geo;
+      if (subTopic === "sst_civics") return civ;
+      return hist.concat(geo, civ);
+    }
+
+    function genSST(cls, subTopic) {
+      const pool = buildSSTPool(cls, subTopic);
+      const it = NoRepeatEngine.drawFromPool(`c${cls}_${subTopic}`, pool);
+      const labelMap = { sst_history: "History (CBSE)", sst_geo: "Geography (CBSE)", sst_civics: "Civics (CBSE)", sst_all: cls >= 6 ? `Class ${cls} Social Science` : (cls <= 2 ? "India & GK" : "Social Studies") };
+      return {
+        topicLabel: it.passageTitle ? `${labelMap[subTopic] || "SST"} • A&R` : (labelMap[subTopic] || "Social Science"),
+        passage: it.passage || "",
+        passageTitle: it.passageTitle || "",
+        prompt: it.q,
+        options: shuffle(it.opts),
+        answer: it.ans,
+        method: { title: "Social Science Concept", steps: it.steps, finalStep: `Correct answer: ${it.ans}`, tip: it.tip }
       };
     }
 
@@ -2323,8 +2637,25 @@
           method: { title: "Divide by 7 (Remainder Trick)", steps: [`Every 7 days repeats the same day.`, `Divide ${addDays} by 7 → remainder is ${addDays % 7}.`, `Count ${addDays % 7} day(s) forward from ${days[startIdx]}.`], finalStep: `Day = ${ans}`, tip: "Only the remainder after dividing by 7 matters!" }
         };
       }
-      // Class 6-8: Row Ranking or Compass Direction Sense
-      if (Math.random() < 0.5) {
+      // Class 6-8: Blood Relations, Row Ranking, or Compass Direction Sense
+      const rRoll = Math.random();
+      if (rRoll < 0.34) {
+        const rels = [
+          { q: "Pointing to a photograph, Riya says, 'He is the only son of my grandfather.' How is the man related to Riya?", opts: ["Father","Brother","Uncle","Cousin"], ans: "Father", steps: ["Grandfather's only son = Riya's father."], tip: "Trace step-by-step from 'my'!" },
+          { q: "A is the brother of B. B is the mother of C. How is A related to C?", opts: ["Maternal Uncle","Father","Grandfather","Cousin"], ans: "Maternal Uncle", steps: ["Mother's brother = Maternal Uncle (Mama)."], tip: "Draw a quick family tree!" },
+          { q: "P is the father of Q. R is the sister of P. How is R related to Q?", opts: ["Paternal Aunt","Mother","Sister","Grandmother"], ans: "Paternal Aunt", steps: ["Father's sister = Paternal Aunt (Bua)."], tip: "Father's side = Paternal; Mother's side = Maternal." },
+          { q: "If Meera's mother is the only daughter of Suresh, how is Suresh related to Meera?", opts: ["Maternal Grandfather","Father","Uncle","Brother"], ans: "Maternal Grandfather", steps: ["Mother's father = Maternal Grandfather (Nana)."], tip: "Work backward from Suresh's daughter." }
+        ];
+        const it = NoRepeatEngine.drawFromPool(`c${cls}_puz_blood`, rels);
+        return {
+          topicLabel: "Blood Relations Puzzle",
+          prompt: it.q,
+          options: shuffle(it.opts),
+          answer: it.ans,
+          method: { title: "Family Tree Logic", steps: it.steps, finalStep: `Relation = ${it.ans}`, tip: it.tip }
+        };
+      }
+      if (rRoll < 0.67) {
         const left = randInt(6, 18), right = randInt(6, 18), total = left + right - 1;
         return {
           topicLabel: "Row Ranking Puzzle",
@@ -2365,7 +2696,8 @@
       else if (topicId === "eng_writing") pool = buildEnglishWritingPool(cls);
       else if (topicId === "eng_passage") pool = buildEnglishPassagePool(cls);
       else if (topicId === "eng_sequence") pool = buildEnglishSequencePool(cls);
-      else if (topicId === "evs_all") pool = buildEVSSciencePool(cls);
+      else if (topicId === "evs_all") pool = getFullEVSPool(cls);
+      else if (topicId.indexOf("sst_") === 0) pool = buildSSTPool(cls, topicId);
       else if (topicId.indexOf("hin_") === 0) pool = buildHindiPool(cls, topicId);
       else if (topicId.indexOf("mar_") === 0) pool = buildMarathiPool(cls, topicId);
       const deckKey = topicId === "evs_all" ? `c${cls}_evs` : `c${cls}_${topicId}`;
@@ -2390,11 +2722,13 @@
       if (topic.indexOf("puz_") === 0) return genPuzzle(cls, topic);
       if (topic.indexOf("eng_") === 0) return genEnglish(cls, topic);
       if (topic === "evs_all") return genEVS(cls);
+      if (topic.indexOf("sst_") === 0) return genSST(cls, topic);
       if (topic.indexOf("hin_") === 0) return genHindi(cls, topic);
       if (topic.indexOf("mar_") === 0) return genMarathi(cls, topic);
 
       const validMaths = CBSE_SYLLABUS[cls].mathsTopics.map(function (t) { return t.id; });
-      const validAll = validMaths.concat(["puz_grid","puz_code","puz_odd","puz_logic","eng_grammar","eng_writing","eng_passage","eng_sequence","evs_all","hin_vyakaran","hin_gadyansh","hin_lekhan","mar_vyakaran","mar_utara","mar_lekhan"]);
+      const validSST = cls >= 6 ? ["sst_history","sst_geo","sst_civics"] : ["sst_all"];
+      const validAll = validMaths.concat(validSST, ["puz_grid","puz_code","puz_odd","puz_logic","eng_grammar","eng_writing","eng_passage","eng_sequence","evs_all","hin_vyakaran","hin_gadyansh","hin_lekhan","mar_vyakaran","mar_utara","mar_lekhan"]);
       return generateQuestionForTopic(cls, pick(validAll));
     }
 
@@ -2476,7 +2810,7 @@
       document.getElementById("syl-modal-stage").textContent = syl.stage;
       document.getElementById("syl-modal-title").textContent = `Class ${cls} CBSE / NCERT Syllabus`;
       document.getElementById("syl-modal-body").innerHTML = Object.keys(syl.details).map(function (subj) {
-        return `<div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5"><div class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">${subj}</div><div class="text-sm text-slate-700 leading-relaxed">${syl.details[subj]}</div></div>`;
+        return `<div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5"><div class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">${subj.replace(/_/g, " ")}</div><div class="text-sm text-slate-700 leading-relaxed">${syl.details[subj]}</div></div>`;
       }).join("");
       document.getElementById("syllabus-modal").classList.remove("hidden");
     }
@@ -2635,7 +2969,8 @@
       }
       if (pasEl) {
         if (q.passage) {
-          pasEl.innerHTML = `<div class="text-[11px] font-bold uppercase tracking-wider text-indigo-500 mb-1">📖 Read Passage</div><div>${q.passage}</div>`;
+          const pHead = q.passageTitle || "📖 Read Passage";
+          pasEl.innerHTML = `<div class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 mb-1">${pHead}</div><div>${q.passage}</div>`;
           pasEl.classList.remove("hidden");
         } else {
           pasEl.innerHTML = "";
