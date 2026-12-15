@@ -1245,7 +1245,8 @@
           };
         }
         if (roll < 0.50) {
-          const h = randInt(1, 9), t = randInt(1, 9), o = randInt(1, 9);
+          const pvDigs = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3);
+          const h = pvDigs[0], t = pvDigs[1], o = pvDigs[2];
           const num = h * 100 + t * 10 + o;
           const pos = pick(["H", "T", "O"]);
           const digit = pos === "H" ? h : pos === "T" ? t : o;
