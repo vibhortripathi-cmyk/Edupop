@@ -890,7 +890,7 @@
           { id: "addition", label: "Addition", icon: "➕", sub: "1-digit & up to 20" },
           { id: "subtraction", label: "Subtraction", icon: "➖", sub: "Within 20" },
           { id: "shapes", label: "Shapes", icon: "📐", sub: "2D basic shapes (SVG)" },
-          { id: "measurements", label: "Measurements", icon: "📏", sub: "Clock hours & length" },
+          { id: "measurements", label: "Measurements", icon: "📏", sub: "Clock, length, weight & ₹" },
           { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "ABAB/AABB & skip count" }
         ],
         details: {
@@ -913,7 +913,7 @@
           { id: "multiplication", label: "Multiplication", icon: "✖️", sub: "Intro (2–5)" },
           { id: "tables", label: "Tables", icon: "🔢", sub: "Tables 2 to 5" },
           { id: "shapes", label: "Shapes", icon: "📐", sub: "2D & 3D solids" },
-          { id: "measurements", label: "Measurements", icon: "📏", sub: "cm/m & half-hour clock" },
+          { id: "measurements", label: "Measurements", icon: "📏", sub: "cm/m, kg/g, L/mL, clock & ₹" },
           { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "Shape & skip patterns" }
         ],
         details: {
@@ -937,7 +937,7 @@
           { id: "division", label: "Division", icon: "➗", sub: "Basic equal sharing" },
           { id: "tables", label: "Tables", icon: "🔢", sub: "Tables 2 to 10" },
           { id: "shapes", label: "Shapes", icon: "📐", sub: "Lines, corners & 3D" },
-          { id: "measurements", label: "Measurements", icon: "📏", sub: "m/cm, kg/g, L/mL, clock" },
+          { id: "measurements", label: "Measurements", icon: "📏", sub: "m/cm, kg/g, L/mL, clock & ₹" },
           { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "Growing & repeating" }
         ],
         details: {
@@ -962,7 +962,7 @@
           { id: "tables", label: "Tables", icon: "🔢", sub: "Tables 2 to 12" },
           { id: "fractions", label: "Fractions", icon: "🍕", sub: "Intro & equivalent" },
           { id: "shapes", label: "Shapes", icon: "📐", sub: "Perimeter, circles & angles" },
-          { id: "measurements", label: "Measurements", icon: "📏", sub: "Conversions & perimeter" },
+          { id: "measurements", label: "Measurements", icon: "📏", sub: "Conversions, perimeter, time & ₹" },
           { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "Number & shape logic" }
         ],
         details: {
@@ -1490,21 +1490,265 @@
     }
 
     function genMeasurements(cls) {
-      if (cls <= 2) {
-        const hr = randInt(1, 12), min = cls === 1 ? 0 : pick([0, 30]);
-        const label = min === 0 ? `${hr}:00` : `${hr}:30`;
-        const wrongs = new Set([label]);
-        while (wrongs.size < 4) wrongs.add(`${randInt(1, 12)}:${cls === 1 ? "00" : pick(["00", "30"])}`);
+      if (cls === 1) {
+        const roll = Math.random();
+        if (roll < 0.25) {
+          const hr = randInt(1, 12);
+          const label = `${hr}:00`;
+          const wrongs = new Set([label]);
+          while (wrongs.size < 4) wrongs.add(`${randInt(1, 12)}:00`);
+          return {
+            topicLabel: "Measurements (Clock)",
+            svg: svgClock(hr, 0),
+            prompt: "What time is shown on the clock?",
+            options: shuffle(Array.from(wrongs)),
+            answer: label,
+            method: { title: "Reading O'Clock Time", steps: [`Short (hour) hand points to ${hr}.`, `Long (minute) hand points to 12 (:00).`], finalStep: `Time = ${label}`, tip: "When the long hand is on 12, it is an exact hour (o'clock)!" }
+          };
+        }
+        if (roll < 0.50) {
+          if (Math.random() < 0.5) {
+            const cmp = pick([
+              { q: "Which object is LONGER?", opts: ["School bus", "Pencil", "Eraser", "Safety pin"], ans: "School bus", tip: "Compare real-life sizes!" },
+              { q: "Which animal is TALLER?", opts: ["Giraffe", "Cat", "Rabbit", "Ant"], ans: "Giraffe", tip: "Giraffes have very long necks!" },
+              { q: "Which item is SHORTER?", opts: ["Paper clip", "Cricket bat", "Broomstick", "Dining table"], ans: "Paper clip", tip: "A paper clip fits on your finger." },
+              { q: "Which is the BEST body part to measure a small book in Class 1?", opts: ["Handspan", "Kilometre", "Kilogram", "Litre"], ans: "Handspan", tip: "Handspan and footspan are non-standard length units." }
+            ]);
+            return {
+              topicLabel: "Measurements (Length)",
+              prompt: cmp.q,
+              options: shuffle(cmp.opts),
+              answer: cmp.ans,
+              method: { title: "Comparing Length", steps: ["Picture all four objects in real life.", `Identify which one matches: ${cmp.ans}.`], finalStep: `Answer: ${cmp.ans}`, tip: cmp.tip }
+            };
+          }
+          const a = randInt(8, 18), b = randInt(2, 7), diff = a - b;
+          return {
+            topicLabel: "Measurements (Length)",
+            prompt: `A red ribbon is ${a} cm long and a blue ribbon is ${b} cm long. How much longer is the red ribbon?`,
+            options: makeNumericOptions(diff, 3).map(function (v) { return v + " cm"; }),
+            answer: diff + " cm",
+            method: { title: "Comparing Lengths", steps: [`Subtract the shorter length from the longer length: ${a} − ${b}.`], finalStep: `${a} cm − ${b} cm = ${diff} cm`, tip: "'How much longer' means subtract!" }
+          };
+        }
+        if (roll < 0.75) {
+          const wt = pick([
+            { q: "Which object is HEAVIER?", opts: ["Watermelon", "Lemon", "Feather", "Leaf"], ans: "Watermelon", tip: "A watermelon is big and full of juice!" },
+            { q: "Which object is LIGHTER?", opts: ["Feather", "Brick", "School bag", "Chair"], ans: "Feather", tip: "Feathers float gently in air." },
+            { q: "Which animal is the HEAVIEST?", opts: ["Elephant", "Dog", "Sparrow", "Frog"], ans: "Elephant", tip: "Elephants are the largest land animals." },
+            { q: "Which container holds MORE water?", opts: ["Bucket", "Teaspoon", "Cup", "Bottle cap"], ans: "Bucket", tip: "Bigger containers have greater capacity." }
+          ]);
+          return {
+            topicLabel: "Measurements (Weight & Capacity)",
+            prompt: wt.q,
+            options: shuffle(wt.opts),
+            answer: wt.ans,
+            method: { title: "Heavier, Lighter & Capacity", steps: ["Imagine holding each item in your hands.", `Choose the best match: ${wt.ans}.`], finalStep: `Answer: ${wt.ans}`, tip: wt.tip }
+          };
+        }
+        const c1 = pick([5, 10]), c2 = pick([1, 2, 5]), tot = c1 + c2;
         return {
-          topicLabel: "Measurements (Clock)",
-          svg: svgClock(hr, min),
-          prompt: "What time is shown on the clock?",
-          options: shuffle(Array.from(wrongs)),
-          answer: label,
-          method: { title: "Reading a Clock", steps: [`Short hand → ${hr}.`, `Long hand → ${min === 0 ? "12 (:00)" : "6 (:30)"}.`], finalStep: `Time = ${label}`, tip: "Short hand = Hour, Long hand = Minutes." }
+          topicLabel: "Measurements (Indian Money ₹)",
+          prompt: `Aarav has a ₹${c1} coin and a ₹${c2} coin. How much money does he have in total?`,
+          options: makeNumericOptions(tot, 3).map(function (v) { return "₹" + v; }),
+          answer: "₹" + tot,
+          method: { title: "Counting Rupees", steps: [`Add the values of both coins: ₹${c1} + ₹${c2}.`], finalStep: `Total = ₹${tot}`, tip: "Always add rupee values together to find the total." }
         };
       }
+
+      if (cls === 2) {
+        const roll = Math.random();
+        if (roll < 0.22) {
+          const hr = randInt(1, 12), min = pick([0, 30]);
+          const label = min === 0 ? `${hr}:00` : `${hr}:30`;
+          const wrongs = new Set([label]);
+          while (wrongs.size < 4) wrongs.add(`${randInt(1, 12)}:${pick(["00", "30"])}`);
+          return {
+            topicLabel: "Measurements (Clock)",
+            svg: svgClock(hr, min),
+            prompt: "What time is shown on the clock?",
+            options: shuffle(Array.from(wrongs)),
+            answer: label,
+            method: { title: "Reading a Clock", steps: [`Short hand → ${hr}.`, `Long hand → ${min === 0 ? "12 (:00)" : "6 (:30, half past)"}.`], finalStep: `Time = ${label}`, tip: "Long hand on 12 = :00, on 6 = :30." }
+          };
+        }
+        if (roll < 0.45) {
+          const sub = Math.random();
+          if (sub < 0.4) {
+            const u = pick([
+              { q: "Which unit is best to measure the length of a pencil?", opts: ["Centimetre (cm)", "Kilometre (km)", "Kilogram (kg)", "Litre (L)"], ans: "Centimetre (cm)", tip: "Small lengths use cm; longer lengths use m." },
+              { q: "Which unit is best to measure the length of a classroom?", opts: ["Metre (m)", "Gram (g)", "Millilitre (mL)", "Centimetre (cm)"], ans: "Metre (m)", tip: "Rooms, doors, and cloth are measured in metres (m)." },
+              { q: "How many centimetres (cm) make 1 metre (m)?", opts: ["100 cm", "10 cm", "50 cm", "1000 cm"], ans: "100 cm", tip: "1 m = 100 cm (Centi means 100!)." }
+            ]);
+            return {
+              topicLabel: "Measurements (Length: cm & m)",
+              prompt: u.q,
+              options: shuffle(u.opts),
+              answer: u.ans,
+              method: { title: "Length Units (cm & m)", steps: ["Centimetres (cm) measure short objects; Metres (m) measure longer ones.", "Remember: 1 m = 100 cm."], finalStep: `Answer: ${u.ans}`, tip: u.tip }
+            };
+          }
+          const a = randInt(15, 55), b = randInt(10, 35), ans = a + b;
+          return {
+            topicLabel: "Measurements (Length: cm & m)",
+            prompt: `A green rope is ${a} cm long and a yellow rope is ${b} cm long. What is their total length?`,
+            options: makeNumericOptions(ans, 5).map(function (v) { return v + " cm"; }),
+            answer: ans + " cm",
+            method: { title: "Adding Lengths", steps: [`Both lengths are in cm, so add them directly: ${a} + ${b}.`], finalStep: `Total length = ${ans} cm`, tip: "Always keep the same unit (cm) in your answer!" }
+          };
+        }
+        if (roll < 0.65) {
+          if (Math.random() < 0.45) {
+            const wq = pick([
+              { q: "Which unit is best to measure a heavy sack of rice?", opts: ["Kilogram (kg)", "Gram (g)", "Centimetre (cm)", "Litre (L)"], ans: "Kilogram (kg)", tip: "Heavy objects use kg; light objects use g." },
+              { q: "Which unit is best to measure the weight of a single biscuit?", opts: ["Gram (g)", "Kilogram (kg)", "Metre (m)", "Litre (L)"], ans: "Gram (g)", tip: "Light items like biscuits or spices use grams (g)." }
+            ]);
+            return {
+              topicLabel: "Measurements (Weight: kg & g)",
+              prompt: wq.q,
+              options: shuffle(wq.opts),
+              answer: wq.ans,
+              method: { title: "Weight Units (kg & g)", steps: ["Grams (g) are for light objects; Kilograms (kg) are for heavy objects."], finalStep: `Answer: ${wq.ans}`, tip: wq.tip }
+            };
+          }
+          const w1 = randInt(2, 12), w2 = randInt(2, 9), tot = w1 + w2;
+          return {
+            topicLabel: "Measurements (Weight: kg & g)",
+            prompt: `Mom bought ${w1} kg of potatoes and ${w2} kg of onions. What is the total weight of vegetables?`,
+            options: makeNumericOptions(tot, 3).map(function (v) { return v + " kg"; }),
+            answer: tot + " kg",
+            method: { title: "Adding Weights", steps: [`Add the weights in kg: ${w1} kg + ${w2} kg.`], finalStep: `Total weight = ${tot} kg`, tip: "Weight of vegetables is measured in kg and g." }
+          };
+        }
+        if (roll < 0.82) {
+          if (Math.random() < 0.5) {
+            const cq = pick([
+              { q: "Which unit is best to measure milk in a large bucket?", opts: ["Litre (L)", "Millilitre (mL)", "Kilogram (kg)", "Metre (m)"], ans: "Litre (L)", tip: "Large amounts of liquid use Litres (L)." },
+              { q: "Which unit is best to measure medicine in a small spoon?", opts: ["Millilitre (mL)", "Litre (L)", "Kilogram (kg)", "Metre (m)"], ans: "Millilitre (mL)", tip: "Small amounts of liquid use millilitres (mL)." }
+            ]);
+            return {
+              topicLabel: "Measurements (Capacity: L & mL)",
+              prompt: cq.q,
+              options: shuffle(cq.opts),
+              answer: cq.ans,
+              method: { title: "Capacity Units (L & mL)", steps: ["Liquids are measured in Litres (L) and Millilitres (mL)."], finalStep: `Answer: ${cq.ans}`, tip: cq.tip }
+            };
+          }
+          const l1 = randInt(3, 12), l2 = randInt(2, 8), tot = l1 + l2;
+          return {
+            topicLabel: "Measurements (Capacity: L & mL)",
+            prompt: `A tank has ${l1} L of water. Kabir pours ${l2} L more into it. How much water is in the tank now?`,
+            options: makeNumericOptions(tot, 3).map(function (v) { return v + " L"; }),
+            answer: tot + " L",
+            method: { title: "Adding Capacity", steps: [`Add the litres of water: ${l1} L + ${l2} L.`], finalStep: `Total = ${tot} L`, tip: "L stands for Litre." }
+          };
+        }
+        if (Math.random() < 0.35) {
+          return {
+            topicLabel: "Measurements (Money: ₹ & paise)",
+            prompt: "How many paise make ₹1 (1 Rupee)?",
+            options: shuffle(["100 paise", "10 paise", "50 paise", "1000 paise"]),
+            answer: "100 paise",
+            method: { title: "Rupees and Paise", steps: ["In Indian currency, 1 Rupee equals 100 paise."], finalStep: "₹1 = 100 paise", tip: "₹1 = 100 p, ₹2 = 200 p!" }
+          };
+        }
+        const paid = pick([50, 100]), cost = randInt(12, paid - 5), change = paid - cost;
+        return {
+          topicLabel: "Measurements (Money: ₹ & Change)",
+          prompt: `Riya buys a toy for ₹${cost} and pays with a ₹${paid} note. How much change will she get back?`,
+          options: makeNumericOptions(change, 5).map(function (v) { return "₹" + v; }),
+          answer: "₹" + change,
+          method: { title: "Finding Change", steps: [`Subtract the cost from the money paid: ₹${paid} − ₹${cost}.`], finalStep: `Change = ₹${change}`, tip: "Change = Amount Paid − Cost." }
+        };
+      }
+
       if (cls <= 4) {
+        const roll = Math.random();
+        if (roll < 0.22) {
+          // Length conversion: m & cm -> cm, or km -> m (Class 4)
+          if (cls === 4 && Math.random() < 0.4) {
+            const km = randInt(2, 9), extraM = pick([0, 250, 500, 750]), ans = km * 1000 + extraM;
+            const pText = extraM === 0 ? `Convert ${km} km into metres (m):` : `Convert ${km} km ${extraM} m into metres (m):`;
+            return {
+              topicLabel: "Measurements (Length: km & m)",
+              prompt: pText,
+              options: makeNumericOptions(ans, 250).map(function (v) { return v + " m"; }),
+              answer: ans + " m",
+              method: { title: "Kilometres to Metres", steps: ["1 km = 1000 m.", `${km} km = ${km * 1000} m${extraM ? `, plus ${extraM} m` : ""}.`], finalStep: `Total = ${ans} m`, tip: "Kilo always means 1000!" }
+            };
+          }
+          const m = randInt(2, 9), cm = randInt(5, 95), ans = m * 100 + cm;
+          return {
+            topicLabel: "Measurements (Length: m & cm)",
+            prompt: `Convert ${m} m ${cm} cm into centimetres (cm):`,
+            options: makeNumericOptions(ans, 25).map(function (v) { return v + " cm"; }),
+            answer: ans + " cm",
+            method: { title: "Metres to Centimetres", steps: ["1 m = 100 cm.", `${m} m = ${m * 100} cm. Add ${cm} cm.`], finalStep: `${m * 100} + ${cm} = ${ans} cm`, tip: "Multiply metres by 100, then add the cm!" }
+          };
+        }
+        if (roll < 0.42) {
+          // Weight conversion: kg & g -> g
+          const kg = randInt(1, 8), g = pick([0, 150, 250, 500, 750]), ans = kg * 1000 + g;
+          const pText = g === 0 ? `How many grams (g) are in ${kg} kg?` : `Convert ${kg} kg ${g} g into grams (g):`;
+          return {
+            topicLabel: "Measurements (Weight: kg & g)",
+            prompt: pText,
+            options: makeNumericOptions(ans, 200).map(function (v) { return v + " g"; }),
+            answer: ans + " g",
+            method: { title: "Kilograms to Grams", steps: ["1 kg = 1000 g.", `${kg} kg = ${kg * 1000} g${g ? `, then add ${g} g` : ""}.`], finalStep: `Total = ${ans} g`, tip: "1 kg = 1000 g; ½ kg = 500 g!" }
+          };
+        }
+        if (roll < 0.62) {
+          // Capacity conversion: L & mL -> mL
+          const ltr = randInt(1, 7), ml = pick([0, 200, 250, 500, 750]), ans = ltr * 1000 + ml;
+          const pText = ml === 0 ? `Convert ${ltr} L into millilitres (mL):` : `Convert ${ltr} L ${ml} mL into millilitres (mL):`;
+          return {
+            topicLabel: "Measurements (Capacity: L & mL)",
+            prompt: pText,
+            options: makeNumericOptions(ans, 250).map(function (v) { return v + " mL"; }),
+            answer: ans + " mL",
+            method: { title: "Litres to Millilitres", steps: ["1 L = 1000 mL.", `${ltr} L = ${ltr * 1000} mL${ml ? `, then add ${ml} mL` : ""}.`], finalStep: `Total = ${ans} mL`, tip: "1 L = 1000 mL (Four 250 mL cups = 1 L!)." }
+          };
+        }
+        if (roll < 0.78) {
+          // Clock: Quarter past, Quarter to, 5-min intervals
+          const hr = randInt(1, 12), min = pick([15, 30, 45, 5, 10, 20, 40, 50]);
+          const label = `${hr}:${String(min).padStart(2, "0")}`;
+          const wrongs = new Set([label]);
+          while (wrongs.size < 4) {
+            const wh = randInt(1, 12), wm = pick([5, 10, 15, 20, 30, 40, 45, 50]);
+            wrongs.add(`${wh}:${String(wm).padStart(2, "0")}`);
+          }
+          return {
+            topicLabel: "Measurements (Time & Clock)",
+            svg: svgClock(hr, min),
+            prompt: "Read the exact time shown on this clock:",
+            options: shuffle(Array.from(wrongs)),
+            answer: label,
+            method: { title: "Reading Minutes (×5 Rule)", steps: [`Hour hand is at/past ${hr}.`, `Minute hand points to ${min / 5}, and ${min / 5} × 5 = ${min} minutes.`], finalStep: `Time = ${label}`, tip: "Multiply the number the minute hand points to by 5!" }
+          };
+        }
+        if (roll < 0.88) {
+          // Indian Money: ₹ & paise conversion or bill
+          if (Math.random() < 0.5) {
+            const rs = randInt(2, 15), p = pick([25, 50, 75]), ans = rs * 100 + p;
+            return {
+              topicLabel: "Measurements (Money: ₹ & paise)",
+              prompt: `Convert ₹${rs}.${p} into paise:`,
+              options: makeNumericOptions(ans, 50).map(function (v) { return v + " paise"; }),
+              answer: ans + " paise",
+              method: { title: "Rupees to Paise", steps: ["1 Rupee = 100 paise.", `₹${rs} = ${rs * 100} paise, plus ${p} paise.`], finalStep: `Total = ${ans} paise`, tip: "Remove the decimal point after multiplying rupees by 100!" }
+            };
+          }
+          const item1 = randInt(45, 180), item2 = randInt(35, 160), paid = 500, change = paid - (item1 + item2);
+          return {
+            topicLabel: "Measurements (Money: Bill & Change)",
+            prompt: `Meera buys a book for ₹${item1} and a geometry box for ₹${item2}. She gives a ₹500 note. How much change should she receive?`,
+            options: makeNumericOptions(change, 15).map(function (v) { return "₹" + v; }),
+            answer: "₹" + change,
+            method: { title: "Shopping Bill & Change", steps: [`Total bill = ₹${item1} + ₹${item2} = ₹${item1 + item2}.`, `Change = ₹500 − ₹${item1 + item2}.`], finalStep: `Change = ₹${change}`, tip: "Add the items first, then subtract from ₹500!" }
+          };
+        }
         const l = randInt(4, 18), w = randInt(3, 12), peri = 2 * (l + w);
         return {
           topicLabel: "Measurements (Perimeter)",
