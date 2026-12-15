@@ -623,7 +623,7 @@
        1. STATE & PERSISTENCE
        ========================================================================= */
     const STORAGE_KEY = "edupop_cbse_v5";
-    const SESSION_SEEN_KEY = "edupop_seen_v8";
+    const SESSION_SEEN_KEY = "edupop_seen_v9";
 
     const appState = {
       selectedClass: 1,
@@ -932,24 +932,27 @@
       3: {
         stage: "🚀 Preparatory Stage (NEP 2020)",
         stageColor: "text-sky-700 bg-sky-50 border-sky-200",
-        summary: "3-digit Add/Sub, Multiplication, basic Division, Tables 2–10, m/cm/kg/L, Birds, Water & Tenses.",
+        summary: "Maths Mela (3-digit Numbers, Fractions Intro, 3-digit Add/Sub, Mult/Div, Symmetry, m/kg/L, Clock & Data), Santoor English, Our Wondrous World EVS & Veena Hindi.",
         mathsTopics: [
-          { id: "addition", label: "Addition", icon: "➕", sub: "3-digit numbers" },
-          { id: "subtraction", label: "Subtraction", icon: "➖", sub: "3-digit numbers" },
-          { id: "multiplication", label: "Multiplication", icon: "✖️", sub: "2-digit × 1-digit" },
-          { id: "division", label: "Division", icon: "➗", sub: "Basic equal sharing" },
-          { id: "tables", label: "Tables", icon: "🔢", sub: "Tables 2 to 10" },
-          { id: "shapes", label: "Shapes", icon: "📐", sub: "Lines, corners & 3D" },
+          { id: "place_value", label: "3-Digit Numbers", icon: "💯", sub: "Place value, expanded & order" },
+          { id: "addition", label: "Addition", icon: "➕", sub: "3-digit regrouping & word Qs" },
+          { id: "subtraction", label: "Subtraction", icon: "➖", sub: "3-digit borrowing & word Qs" },
+          { id: "multiplication", label: "Multiplication", icon: "✖️", sub: "2d×1d, ×10/×100 & properties" },
+          { id: "division", label: "Division", icon: "➗", sub: "Equal sharing & remainder" },
+          { id: "tables", label: "Tables", icon: "🔢", sub: "Tables 2 to 12 & multiples" },
+          { id: "fractions", label: "Fractions Intro", icon: "🍕", sub: "Half (½), quarter (¼) & ¾" },
+          { id: "shapes", label: "Shapes & Symmetry", icon: "📐", sub: "Symmetry, 3D solids & tangram" },
           { id: "measurements", label: "Measurements", icon: "📏", sub: "m/cm, kg/g, L/mL, clock & ₹" },
-          { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "Growing & repeating" }
+          { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "Number, letter & tiling rules" },
+          { id: "data_handling", label: "Data Handling", icon: "📊", sub: "Pictographs, bars & tally" }
         ],
         details: {
-          Maths: "3-digit Add/Sub, Multiplication, Basic Division, Tables 2–10, Lines/Corners/3D, m/cm, kg/g, L/mL, Patterns.",
-          English: "Irregular Past Tense, Adjectives, Adverbs, Prepositions, Conjunctions, Paragraph & Note Writing, Passages.",
-          EVS: "NCERT Looking Around: Birds & Beaks, Water Conservation, Cooking, Maps & Directions, Living vs Non-Living.",
-          Hindi: "संज्ञा, सर्वनाम, विशेषण, पर्यायवाची, विलोम, अपठित गद्यांश, अनौपचारिक पत्र व वाक्यक्रम।",
-          Marathi: "नाम, सर्वनाम, विशेषण, समानार्थी, म्हणी, उतारा आकलन, पत्रलेखन व वाक्यरचना.",
-          Social_Science: "Indian States & Capitals, Major Rivers, Continents & Oceans, Early Humans, Local Governance.",
+          Maths: "NCERT Maths Mela (Class 3): 3-Digit Numbers & Place Value (100–999), 3-Digit Add/Sub with Regrouping, Multiplication (2d×1d, ×10/100), Division & Sharing, Tables 2–12, Fractions Intro (½, ¼, ¾), Shapes, Symmetry & 3D Views, Measurements (m/cm, kg/g, L/mL, 5-min Clock, Calendar & ₹), Patterns & Data Handling (Tally/Charts).",
+          English: "NCERT Santoor (Class 3): Units 1–4 (Colours, Badal & Moti, Best Friends, Talking Toys, Paper Boats, The Big Laddoo, Madhu's Wish, Chandrayaan); Irregular Past Tense, Adjectives, Adverbs, Prepositions, Conjunctions, Homophones, Contractions, Passages & Sequencing.",
+          EVS: "NCERT Our Wondrous World (Class 3): Family & Community, Plants (Herbs/Shrubs/Trees/Climbers), Birds & Beaks, Water & Rainwater Harvesting, Healthy Food & Cooking, Shelter, Living vs Non-Living, Natural vs Human-made & Assertion–Reason.",
+          Hindi: "NCERT वीणा (कक्षा 3): संज्ञा के भेद, सर्वनाम, विशेषण, क्रिया, वचन, लिंग, पर्यायवाची, विलोम, अपठित गद्यांश, विराम चिह्न, अनौपचारिक पत्र व वाक्यक्रम।",
+          Marathi: "नाम, सर्वनाम, विशेषण, क्रियापद, लिंग-वचन, समानार्थी-विरुद्धार्थी, म्हणी, उतारा आकलन, पत्रलेखन व वाक्यरचना.",
+          Social_Science: "Indian States & Capitals, Neighbouring Countries, Major Rivers, Continents & Oceans, Solar System & Earth, Early Humans (Fire, Wheel & Farming), Transport/Communication & Local Governance.",
           Puzzles: "3×3 Magic Squares, A=1 Letter Codes & Symbol Math, Odd One Out, Calendar Day-Shift & Directions."
         }
       },
@@ -1092,12 +1095,14 @@
         {
           id: "english", label: "English", icon: "📖",
           topics: [
-            { id: "eng_grammar", label: "Grammar", icon: "✍️", sub: cls === 2 ? "a/an, Phonics (ch/sh/ck/bl/pl) & and" : cls <= 2 ? "Articles, Nouns & Verbs" : cls <= 5 ? "Tenses, Adverbs & Modals" : "Voice, Speech & Clauses" },
-            { id: "eng_writing", label: "Writing Skills", icon: "📝", sub: cls === 2 ? "Jumbled words, and-joining & Eye Care" : cls <= 2 ? "Punctuation & Framing" : cls <= 5 ? "Letters, Diary & Notice" : "Reports, Emails & Debates" },
-            { id: "eng_passage", label: cls === 2 ? "Mridang & Unseen Passages" : "Unseen Passages", icon: "📚", sub: cls === 2 ? "My Bicycle, OUT! OUT!, My Name & more" : cls <= 2 ? "Short picture stories" : cls <= 5 ? "Informative passages" : "Analytical comprehension" },
-            { id: "eng_sequence", label: "Sentence Seq", icon: "🔀", sub: cls === 2 ? "Story order & word jumbles" : cls <= 3 ? "Word jumble ordering" : "P/Q/R/S logical order" }
+            { id: "eng_grammar", label: "Grammar", icon: "✍️", sub: cls === 2 ? "a/an, Phonics (ch/sh/ck/bl/pl) & and" : cls === 3 ? "Past Tense, Adjectives, Homophones & Conjunctions" : cls <= 2 ? "Articles, Nouns & Verbs" : cls <= 5 ? "Tenses, Adverbs & Modals" : "Voice, Speech & Clauses" },
+            { id: "eng_writing", label: "Writing Skills", icon: "📝", sub: cls === 2 ? "Jumbled words, and-joining & Eye Care" : cls === 3 ? "Contractions, Notes, Letters & Paragraphs" : cls <= 2 ? "Punctuation & Framing" : cls <= 5 ? "Letters, Diary & Notice" : "Reports, Emails & Debates" },
+            { id: "eng_passage", label: cls === 2 ? "Mridang & Unseen Passages" : cls === 3 ? "Santoor & Unseen Passages" : "Unseen Passages", icon: "📚", sub: cls === 2 ? "My Bicycle, OUT! OUT!, My Name & more" : cls === 3 ? "Badal & Moti, Chandrayaan, Paper Boats & more" : cls <= 2 ? "Short picture stories" : cls <= 5 ? "Informative passages" : "Analytical comprehension" },
+            { id: "eng_sequence", label: "Sentence Seq", icon: "🔀", sub: cls === 2 ? "Story order & word jumbles" : cls === 3 ? "Story order & sentence jumbles" : cls <= 3 ? "Word jumble ordering" : "P/Q/R/S logical order" }
           ].concat(cls === 2 ? [
             { id: "eng_mridang", label: "Mridang Book Quiz", icon: "📕", sub: "Units 1–4 Stories, Poems & Phonics" }
+          ] : cls === 3 ? [
+            { id: "eng_santoor", label: "Santoor Book Quiz", icon: "📘", sub: "NCERT Santoor Stories, Poems & Vocab" }
           ] : [])
         },
         {
@@ -1216,6 +1221,81 @@
        6. PROCEDURAL MATHS & LOGIC GENERATORS (100% DYNAMIC + DEDUPED)
        ========================================================================= */
     function genPlaceValue(cls) {
+      if (cls === 3) {
+        const roll = Math.random();
+        if (roll < 0.25) {
+          const h = randInt(1, 9), t = randInt(0, 9), o = randInt(1, 9);
+          const num = h * 100 + t * 10 + o;
+          if (Math.random() < 0.5) {
+            return {
+              topicLabel: "3-Digit Expanded Form",
+              prompt: `Which 3-digit number equals ${h * 100} + ${t * 10} + ${o}?`,
+              options: makeNumericOptions(num, 15),
+              answer: String(num),
+              method: { title: "Hundreds, Tens & Ones", steps: [`${h} hundreds = ${h * 100}, ${t} tens = ${t * 10}, ${o} ones = ${o}.`, `Combine H-T-O digits: ${h}${t}${o}.`], finalStep: `Number = ${num}`, tip: "Always put 0 in the tens place if there are 0 tens!" }
+            };
+          }
+          const ansStr = `${h * 100} + ${t * 10} + ${o}`;
+          return {
+            topicLabel: "3-Digit Expanded Form",
+            prompt: `Write ${num} in expanded form:`,
+            options: shuffle([ansStr, `${h * 10} + ${t * 100} + ${o}`, `${h} + ${t} + ${o}`, `${h * 100} + ${o * 10} + ${t}`]),
+            answer: ansStr,
+            method: { title: "Expanding a 3-Digit Number", steps: [`Hundreds digit ${h} → ${h * 100}.`, `Tens digit ${t} → ${t * 10}, Ones digit ${o} → ${o}.`], finalStep: `${num} = ${ansStr}`, tip: "Multiply Hundreds by 100 and Tens by 10!" }
+          };
+        }
+        if (roll < 0.50) {
+          const h = randInt(1, 9), t = randInt(1, 9), o = randInt(1, 9);
+          const num = h * 100 + t * 10 + o;
+          const pos = pick(["H", "T", "O"]);
+          const digit = pos === "H" ? h : pos === "T" ? t : o;
+          const pv = pos === "H" ? h * 100 : pos === "T" ? t * 10 : o;
+          const askFace = Math.random() < 0.3;
+          return {
+            topicLabel: askFace ? "Face Value (Class 3)" : "Place Value (Class 3)",
+            prompt: askFace
+              ? `What is the FACE VALUE of the digit ${digit} in ${num}?`
+              : `What is the PLACE VALUE of the digit ${digit} in ${num}?`,
+            options: shuffle(Array.from(new Set([String(askFace ? digit : pv), String(digit), String(digit * 10), String(digit * 100), String(pv + 10)])).slice(0, 4)),
+            answer: String(askFace ? digit : pv),
+            method: { title: askFace ? "Face Value Rule" : "Place Value Rule", steps: [askFace ? "Face value of any digit is ALWAYS the digit itself." : `Digit ${digit} is in the ${pos === "H" ? "Hundreds" : pos === "T" ? "Tens" : "Ones"} place.`], finalStep: `Answer = ${askFace ? digit : pv}`, tip: "Face value never changes; Place value depends on H, T, or O!" }
+          };
+        }
+        if (roll < 0.72) {
+          const digs = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3);
+          const asc = digs.slice().sort(function (a, b) { return a - b; });
+          const desc = asc.slice().reverse();
+          const big = Number(desc.join("")), small = Number(asc.join(""));
+          const askBig = Math.random() < 0.5;
+          return {
+            topicLabel: "Forming 3-Digit Numbers",
+            prompt: `Using the digits [${digs.join(", ")}] once each, form the ${askBig ? "LARGEST" : "SMALLEST"} 3-digit number:`,
+            options: shuffle(Array.from(new Set([String(big), String(small), `${digs[0]}${digs[2]}${digs[1]}`, `${digs[2]}${digs[0]}${digs[1]}`, String(big - 9)])).slice(0, 4)),
+            answer: String(askBig ? big : small),
+            method: { title: askBig ? "Descending Order" : "Ascending Order", steps: [`Arrange the digits ${askBig ? "from biggest to smallest" : "from smallest to biggest"}: ${askBig ? desc.join(", ") : asc.join(", ")}.`], finalStep: `Number = ${askBig ? big : small}`, tip: "Biggest digit in Hundreds gives the largest 3-digit number!" }
+          };
+        }
+        if (Math.random() < 0.5) {
+          const base = pick([200, 300, 400, 500, 600, 700, 800, 900, 499, 699]);
+          const askBefore = Math.random() < 0.5;
+          const ans = askBefore ? base - 1 : base + 1;
+          return {
+            topicLabel: "Before & After (3-Digit)",
+            prompt: askBefore ? `Which number comes JUST BEFORE (predecessor of) ${base}?` : `Which number comes JUST AFTER (successor of) ${base}?`,
+            options: makeNumericOptions(ans, 5),
+            answer: String(ans),
+            method: { title: askBefore ? "Predecessor (−1)" : "Successor (+1)", steps: [askBefore ? `Subtract 1 from ${base}.` : `Add 1 to ${base}.`], finalStep: `Answer = ${ans}`, tip: "Predecessor = −1, Successor = +1!" }
+          };
+        }
+        const n = randInt(112, 888), rounded = Math.round(n / 10) * 10;
+        return {
+          topicLabel: "Rounding to Nearest 10",
+          prompt: `Round ${n} to the nearest 10:`,
+          options: shuffle(Array.from(new Set([String(rounded), String(rounded + 10), String(Math.max(100, rounded - 10)), String(Math.round(n / 100) * 100)])).slice(0, 4)),
+          answer: String(rounded),
+          method: { title: "Rounding Rule (Look at Ones)", steps: [`Ones digit of ${n} is ${n % 10}.`, `${n % 10 >= 5 ? "5 or more → round UP" : "Less than 5 → round DOWN"}.`], finalStep: `${n} rounds to ${rounded}`, tip: "1–4 stay down; 5–9 climb up!" }
+        };
+      }
       const roll = Math.random();
       if (roll < 0.22) {
         // Ch. 1: Tasty Chikoos / Trays of 10 (Tens and Ones)
@@ -1309,7 +1389,23 @@
     }
 
     function genDataHandling(cls) {
-      const themes = [
+      if (cls === 3 && Math.random() < 0.35) {
+        const groups = randInt(1, 4), extra = randInt(0, 4), total = groups * 5 + extra;
+        const tallyText = `${groups} bundle(s) of 5 (|||| crossed) and ${extra} single line(s)`;
+        return {
+          topicLabel: "Data Handling (Tally Marks)",
+          prompt: `A class records votes using tally marks: ${tallyText}. How many votes is that in total?`,
+          options: makeNumericOptions(total, 3),
+          answer: String(total),
+          method: { title: "Counting Tally Bundles of 5", steps: [`Each crossed tally bundle = 5.`, `${groups} × 5 = ${groups * 5}, plus ${extra} = ${total}.`], finalStep: `Total = ${total} votes`, tip: "4 vertical lines + 1 diagonal line = 5!" }
+        };
+      }
+      const themes = cls === 3 ? [
+        { title: "Library Books Issued", items: ["Stories", "Science", "Comics", "Puzzles"], unit: "books" },
+        { title: "Trees Planted in School", items: ["Neem", "Mango", "Banyan", "Ashoka"], unit: "saplings" },
+        { title: "Favourite Sports", items: ["Cricket", "Badminton", "Football", "Kho-Kho"], unit: "students" },
+        { title: "Monthly Weather Days", items: ["Sunny", "Cloudy", "Rainy", "Windy"], unit: "days" }
+      ] : [
         { title: "Favourite Colours", items: ["Red", "Green", "Blue", "Yellow"], unit: "children" },
         { title: "Picnic Day Fruits", items: ["Apple", "Banana", "Guava", "Orange"], unit: "children" },
         { title: "Coming to School", items: ["On-foot", "Auto", "Bus", "Bicycle"], unit: "students" },
@@ -1534,37 +1630,6 @@
 
     function genMultiplication(cls) {
       if (cls === 2) {
-        if (Math.random() < 0.45) {
-          const chQ = pick([
-            // Ch. 7: Rani's Gift (Measurement, Balance, Seesaw, Capacity)
-            { lbl: "Measurement (Rani's Gift)", q: "In 'Rani's Gift', Raja's bed measured 8 of the carpenter's handspans but 14 of his son's handspans! Why did the numbers differ?", opts: ["Different people have different handspan sizes", "The bed shrank at night", "The wood was too heavy", "The clock stopped"], ans: "Different people have different handspan sizes", steps: ["A child's handspan is smaller than an adult's handspan."], tip: "That is why we use a standard unit like a stick, cm, or metre!" },
-            { lbl: "Measurement (Balance Scale)", q: "On a beam balance scale, if you put a pumpkin on one pan and a potato on the other, which side goes DOWN?", opts: ["The heavier side (Pumpkin)", "The lighter side (Potato)", "Both stay equal", "Both fly up"], ans: "The heavier side (Pumpkin)", steps: ["Gravity pulls the heavier pan downward."], tip: "Heavier goes DOWN, Lighter goes UP!" },
-            { lbl: "Measurement (Weight)", q: "Two same-sized bags are filled—one with sand and one with dry leaves. Which bag is HEAVIER?", opts: ["The bag of sand", "The bag of dry leaves", "Both weigh the exact same", "Cannot be compared"], ans: "The bag of sand", steps: ["Sand is much denser and heavier than dry leaves of the same size."], tip: "Same size does NOT always mean same weight!" },
-            { lbl: "Measurement (Seesaw Logic)", q: "On a seesaw, 1 watermelon balances 6 mangoes. If 1 coconut equals 2 mangoes, how many coconuts balance 1 watermelon?", opts: ["3 coconuts", "2 coconuts", "6 coconuts", "4 coconuts"], ans: "3 coconuts", steps: ["1 watermelon = 6 mangoes.", "Since 2 mangoes = 1 coconut, 6 ÷ 2 = 3 coconuts!"], tip: "Group the 6 mangoes into pairs of 2!" },
-            { lbl: "Measurement (Nimbu Pani)", q: "Raghu uses 2 spoons of lemon juice for 1 glass of nimbu pani. How many spoons of lemon juice does he need for 3 glasses?", opts: ["6 spoons", "3 spoons", "5 spoons", "4 spoons"], ans: "6 spoons", steps: ["For 3 glasses, multiply by 3: 2 + 2 + 2 = 6 spoons."], tip: "Scale every ingredient by the number of glasses!" },
-            // Ch. 9: Which Season is it? (Seasons, Calendar, Duration, Directions)
-            { lbl: "Time & Seasons (Ch. 9)", q: "In which season do peacocks dance, frogs hop, and rain drops fall from dark clouds?", opts: ["Monsoon (Rainy)", "Winter", "Summer", "Autumn"], ans: "Monsoon (Rainy)", steps: ["Rainy season (Monsoon) brings rain, peacocks dancing, and frogs."], tip: "5 seasons: Spring, Summer, Monsoon, Autumn, Winter!" },
-            { lbl: "Time & Calendar (Ch. 9)", q: "How many days are there in April, June, September, and November?", opts: ["30 days", "31 days", "28 days", "29 days"], ans: "30 days", steps: ["April, June, September, November each have 30 days."], tip: "30 days hath September, April, June, and November!" },
-            { lbl: "Time & Calendar (Ch. 9)", q: "How many days are there in January, March, May, July, August, October, and December?", opts: ["31 days", "30 days", "28 days", "32 days"], ans: "31 days", steps: ["These 7 months each have 31 days."], tip: "Use your knuckles to remember 31-day months!" },
-            { lbl: "Time & Duration (Ch. 9)", q: "Which unit of time best describes how long a SEED takes to grow into a big plant or a SUMMER VACATION lasts?", opts: ["Months", "Seconds", "Minutes", "Hours"], ans: "Months", steps: ["Cooking/Yoga take hours; knitting a sweater takes days; seasons/seed growth take months."], tip: "Match activity to Hours, Days, or Months!" },
-            { lbl: "Time & Travel (Ch. 9)", q: "A family starts a Kondapalli Fort trip at 9:00 morning and returns after 8 hours. What time do they return?", opts: ["5:00 evening", "3:00 afternoon", "7:00 evening", "12:00 noon"], ans: "5:00 evening", steps: ["Count 8 hours ahead of 9:00: 10, 11, 12, 1, 2, 3, 4, 5."], tip: "9 + 3 = 12 noon, plus 5 more hours = 5:00 evening!" },
-            { lbl: "Directions (Ch. 9)", q: "When you stand facing the rising Sun (East), which direction is to your LEFT thumb?", opts: ["North", "South", "West", "East"], ans: "North", steps: ["Facing East: Front = East, Back = West, Left = North, Right = South."], tip: "East in front, West behind, North on left, South on right!" },
-            { lbl: "Directions (Ch. 9)", q: "Which tool uses a magnetic needle to help travellers find North, South, East, and West?", opts: ["Compass", "Ruler", "Clock", "Balance scale"], ans: "Compass", steps: ["A compass is a direction-finding tool."], tip: "Compass = Directions!" },
-            // Ch. 10: Fun at the Fair (Indian Currency, Paise Coins, Balloon Dart)
-            { lbl: "Money (Fun at the Fair)", q: "Which famous Indian monument is printed on the back of a ₹500 currency note?", opts: ["Red Fort (Lal Qila)", "Taj Mahal", "Gateway of India", "Qutub Minar"], ans: "Red Fort (Lal Qila)", steps: ["The ₹500 note features the Red Fort in Delhi."], tip: "Look closely at a ₹500 note to spot Lal Qila!" },
-            { lbl: "Money (Old Paise Coins)", q: "How many 25 paise coins make ₹1 (100 paise)?", opts: ["4 coins", "2 coins", "5 coins", "10 coins"], ans: "4 coins", steps: ["25 + 25 + 25 + 25 = 100 paise = ₹1."], tip: "Two 50p = ₹1, Four 25p = ₹1, Five 20p = ₹1!" },
-            { lbl: "Money (Old Paise Coins)", q: "How many 20 paise coins make ₹1 (100 paise)?", opts: ["5 coins", "4 coins", "2 coins", "10 coins"], ans: "5 coins", steps: ["20 × 5 = 100 paise = ₹1."], tip: "Count by 20s: 20, 40, 60, 80, 100 → 5 coins!" },
-            { lbl: "Money (Balloon Dart)", q: "In Matru's Balloon Dart game: Pink = ₹1, Red = ₹2, Blue = ₹5, Yellow = ₹10, Green = ₹20. What is the HIGHEST prize by popping 3 DIFFERENT colours?", opts: ["₹35", "₹30", "₹25", "₹37"], ans: "₹35", steps: ["Pick the 3 highest colours: Green (₹20) + Yellow (₹10) + Blue (₹5) = ₹35."], tip: "Always pick the 3 largest prize values!" },
-            { lbl: "Money (Fun at the Fair)", q: "Your father gave you ₹40 for the fair. At the end, you have ₹3 left. How much money did you spend?", opts: ["₹37", "₹43", "₹33", "₹38"], ans: "₹37", steps: ["Money spent = Total given − Money left = ₹40 − ₹3 = ₹37."], tip: "Check: ₹37 + ₹3 = ₹40!" }
-          ]);
-          return {
-            topicLabel: chQ.lbl,
-            prompt: chQ.q,
-            options: shuffle(chQ.opts),
-            answer: chQ.ans,
-            method: { title: chQ.lbl, steps: chQ.steps, finalStep: `Answer: ${chQ.ans}`, tip: chQ.tip }
-          };
-        }
         const roll = Math.random();
         if (roll < 0.45) {
           // Ch. 8: Wheels (bicycles×2, autos×3, cars×4), Butterfly wings×2, Octopus legs×8, Bindis×5, Shirt buttons×4, Soldiers×10
@@ -1608,6 +1673,27 @@
           options: shuffle([`${m} × ${t} = ${ans}`, `${m} + ${t} = ${m + t}`, `${m + 1} × ${t} = ${(m + 1) * t}`, `${m} × ${t + 1} = ${m * (t + 1)}`]),
           answer: `${m} × ${t} = ${ans}`,
           method: { title: "Repeated Addition", steps: [`Count how many times ${t} is added: ${m} times.`, `${m} times ${t} is written as ${m} × ${t} = ${ans}.`], finalStep: `${m} × ${t} = ${ans}`, tip: "Multiplication is a shortcut for adding the same number again and again!" }
+        };
+      }
+      if (cls === 3 && Math.random() < 0.35) {
+        const mSub = Math.random();
+        if (mSub < 0.5) {
+          const base = randInt(4, 48), mult = pick([10, 100]), ans = base * mult;
+          return {
+            topicLabel: `Multiply by ${mult} (Class 3)`,
+            prompt: `Quick Mental Math: ${base} × ${mult} = ?`,
+            options: makeNumericOptions(ans, mult === 10 ? 10 : 100),
+            answer: String(ans),
+            method: { title: `Multiplying by ${mult}`, steps: [`Just place ${mult === 10 ? "one zero (0)" : "two zeros (00)"} at the end of ${base}.`], finalStep: `${base} × ${mult} = ${ans}`, tip: "×10 adds one 0; ×100 adds two 0s!" }
+          };
+        }
+        const x = randInt(12, 85), isZero = Math.random() < 0.5, ans = isZero ? 0 : x;
+        return {
+          topicLabel: "Multiplication Property",
+          prompt: isZero ? `What is ${x} × 0?` : `What is ${x} × 1?`,
+          options: makeNumericOptions(ans, 4),
+          answer: String(ans),
+          method: { title: isZero ? "Zero Property" : "Identity Property (×1)", steps: [isZero ? "Any number multiplied by 0 is ALWAYS 0." : "Any number multiplied by 1 stays the SAME."], finalStep: `Answer = ${ans}`, tip: "n × 0 = 0, and n × 1 = n!" }
         };
       }
       const maxA = cls === 3 ? 29 : cls === 4 ? 48 : 75;
@@ -1669,6 +1755,16 @@
           method: { title: "Equal Sharing", steps: [`Share ${n} laddoos equally across ${d} plates.`, `${d} × ${q} = ${n}, so ${q} laddoos per plate.`], finalStep: `${n} ÷ ${d} = ${q}`, tip: "Equal sharing means every plate gets the exact same number!" }
         };
       }
+      if (cls === 3 && Math.random() < 0.30) {
+        const d = pick([3, 4, 5, 6]), q = randInt(3, 8), rem = randInt(1, d - 1), n = d * q + rem;
+        return {
+          topicLabel: "Division with Remainder",
+          prompt: `${n} sweets are packed into bags of ${d}. How many sweets are LEFT OVER (remainder)?`,
+          options: shuffle([String(rem), "0", String((rem % d) + 1 === rem ? rem + 2 : (rem % d) + 1), String(q)].filter(function (v, i, a) { return a.indexOf(v) === i; }).concat(["5"]).slice(0, 4)),
+          answer: String(rem),
+          method: { title: "Finding the Remainder", steps: [`${d} × ${q} = ${d * q} sweets fit into ${q} full bags.`, `Left over = ${n} − ${d * q} = ${rem}.`], finalStep: `Remainder = ${rem}`, tip: "Remainder is always smaller than the divisor!" }
+        };
+      }
       const maxD = cls === 3 ? 9 : cls === 4 ? 12 : 16;
       const maxQ = cls === 3 ? 10 : cls === 4 ? 16 : 25;
       const d = randInt(2, maxD), q = randInt(2, maxQ), n = d * q;
@@ -1719,6 +1815,38 @@
     }
 
     function genFractions(cls) {
+      if (cls === 3) {
+        const roll = Math.random();
+        if (roll < 0.45) {
+          const fq = pick([
+            { q: "A roti is cut into 2 equal parts and you eat 1 part. What fraction did you eat?", opts: ["1/2 (Half)", "1/4 (Quarter)", "3/4 (Three-fourths)", "1/3 (One-third)"], ans: "1/2 (Half)", steps: ["1 part out of 2 equal parts = 1/2."], tip: "1/2 means one half!" },
+            { q: "A pizza is cut into 4 equal slices and Riya eats 1 slice. What fraction did she eat?", opts: ["1/4 (One-quarter)", "1/2 (Half)", "3/4 (Three-quarters)", "2/3"], ans: "1/4 (One-quarter)", steps: ["1 slice out of 4 equal slices = 1/4."], tip: "1/4 is called a quarter!" },
+            { q: "A chocolate bar has 4 equal squares. Aarav eats 3 squares. What fraction did he eat?", opts: ["3/4 (Three-quarters)", "1/4 (Quarter)", "1/2 (Half)", "4/3"], ans: "3/4 (Three-quarters)", steps: ["3 parts out of 4 equal parts = 3/4."], tip: "3/4 = three-fourths!" },
+            { q: "In the fraction 3/5, which number is the NUMERATOR (top number)?", opts: ["3", "5", "8", "2"], ans: "3", steps: ["Numerator is on TOP (parts taken); Denominator is on BOTTOM (total equal parts)."], tip: "N for North (top) = Numerator; D for Down = Denominator!" },
+            { q: "In the fraction 2/7, which number is the DENOMINATOR (total equal parts)?", opts: ["7", "2", "5", "9"], ans: "7", steps: ["Denominator is the bottom number showing total equal parts."], tip: "Denominator = Down!" },
+            { q: "How many QUARTERS (1/4) make 1 WHOLE?", opts: ["4 quarters", "2 quarters", "3 quarters", "8 quarters"], ans: "4 quarters", steps: ["1/4 + 1/4 + 1/4 + 1/4 = 4/4 = 1 whole."], tip: "2 halves = 1 whole; 4 quarters = 1 whole!" }
+          ]);
+          return {
+            topicLabel: "Fractions Intro (Class 3)",
+            prompt: fq.q,
+            options: shuffle(fq.opts),
+            answer: fq.ans,
+            method: { title: "Understanding Fractions", steps: fq.steps, finalStep: `Answer: ${fq.ans}`, tip: fq.tip }
+          };
+        }
+        const total = pick([8, 12, 16, 20, 24]);
+        const isHalf = Math.random() < 0.5;
+        const ans = isHalf ? total / 2 : total / 4;
+        return {
+          topicLabel: isHalf ? "Half of a Collection (½)" : "Quarter of a Collection (¼)",
+          prompt: isHalf
+            ? `There are ${total} laddoos in a box. What is HALF (1/2) of ${total} laddoos?`
+            : `There are ${total} marbles in a jar. What is ONE-QUARTER (1/4) of ${total} marbles?`,
+          options: makeNumericOptions(ans, 2),
+          answer: String(ans),
+          method: { title: isHalf ? "Divide by 2 for Half" : "Divide by 4 for Quarter", steps: [isHalf ? `Half = ${total} ÷ 2 = ${ans}.` : `Quarter = ${total} ÷ 4 = ${ans}.`], finalStep: `Answer = ${ans}`, tip: "Half → ÷2, Quarter → ÷4!" }
+        };
+      }
       if (cls === 4) {
         const den = pick([2, 3, 4, 5, 6, 8]), num = randInt(1, den - 1), mult = randInt(2, 5);
         const ans = `${num * mult}/${den * mult}`;
@@ -1843,6 +1971,24 @@
           method: { title: "3D Solid Properties", steps: solidQ.steps, finalStep: `Answer: ${solidQ.ans}`, tip: solidQ.tip }
         };
       }
+      if (cls === 3 && Math.random() < 0.60) {
+        const sh3 = pick([
+          { q: "Which capital letter has a vertical LINE OF SYMMETRY (both halves match when folded)?", opts: ["A (and H, M, T)", "F", "J", "R"], ans: "A (and H, M, T)", steps: ["Folding A down the middle matches both halves exactly."], tip: "Symmetrical letters: A, H, I, M, O, T, U, V, W, X!" },
+          { q: "How many lines of symmetry does a SQUARE have?", opts: ["4", "1", "2", "0"], ans: "4", steps: ["1 vertical, 1 horizontal, and 2 diagonal lines of symmetry."], tip: "A square has 4 equal sides and 4 lines of symmetry!" },
+          { q: "How many pieces are in a traditional Chinese TANGRAM puzzle (NCERT Maths Mela)?", opts: ["7 pieces", "4 pieces", "5 pieces", "10 pieces"], ans: "7 pieces", steps: ["A tangram has 5 triangles, 1 square, and 1 parallelogram = 7 pieces."], tip: "7 tans make hundreds of shapes!" },
+          { q: "Which of these shapes has ONLY a curved edge and NO straight edges or corners?", opts: ["Circle", "Triangle", "Square", "Rectangle"], ans: "Circle", steps: ["A circle is bounded by one smooth curved line."], tip: "Circle = 0 corners, 0 straight edges!" },
+          { q: "A brick is a cuboid. How many flat FACES and CORNERS does a brick have?", opts: ["6 faces and 8 corners", "4 faces and 4 corners", "8 faces and 6 corners", "6 faces and 12 corners"], ans: "6 faces and 8 corners", steps: ["Every cuboid/cube has 6 faces, 12 edges, and 8 corners."], tip: "F=6, E=12, C=8!" },
+          { q: "When you look at a coffee mug or bowl straight from the TOP, what 2D shape do you see?", opts: ["Circle", "Triangle", "Pentagon", "Hexagon"], ans: "Circle", steps: ["The circular rim appears as a circle from the top view."], tip: "Top view of a cylinder/cup is always a circle!" },
+          { q: "How many flat circular faces does a CYLINDER (like a chalk box tube or drum) have?", opts: ["2 flat faces", "1 flat face", "6 flat faces", "0 flat faces"], ans: "2 flat faces", steps: ["A cylinder has 1 circular top, 1 circular bottom, and 1 curved face."], tip: "Cylinder = 2 flat + 1 curved face!" }
+        ]);
+        return {
+          topicLabel: "Shapes & Symmetry (Class 3)",
+          prompt: sh3.q,
+          options: shuffle(sh3.opts),
+          answer: sh3.ans,
+          method: { title: "Class 3 Geometry Concept", steps: sh3.steps, finalStep: `Answer: ${sh3.ans}`, tip: sh3.tip }
+        };
+      }
       if (cls <= 3) {
         const s = pick(shapes.slice(0, cls === 1 ? 4 : 6));
         return {
@@ -1953,6 +2099,37 @@
       }
 
       if (cls === 2) {
+        if (Math.random() < 0.45) {
+          const chQ = pick([
+            // Ch. 7: Rani's Gift (Measurement, Balance, Seesaw, Capacity)
+            { lbl: "Measurement (Rani's Gift)", q: "In 'Rani's Gift', Raja's bed measured 8 of the carpenter's handspans but 14 of his son's handspans! Why did the numbers differ?", opts: ["Different people have different handspan sizes", "The bed shrank at night", "The wood was too heavy", "The clock stopped"], ans: "Different people have different handspan sizes", steps: ["A child's handspan is smaller than an adult's handspan."], tip: "That is why we use a standard unit like a stick, cm, or metre!" },
+            { lbl: "Measurement (Balance Scale)", q: "On a beam balance scale, if you put a pumpkin on one pan and a potato on the other, which side goes DOWN?", opts: ["The heavier side (Pumpkin)", "The lighter side (Potato)", "Both stay equal", "Both fly up"], ans: "The heavier side (Pumpkin)", steps: ["Gravity pulls the heavier pan downward."], tip: "Heavier goes DOWN, Lighter goes UP!" },
+            { lbl: "Measurement (Weight)", q: "Two same-sized bags are filled—one with sand and one with dry leaves. Which bag is HEAVIER?", opts: ["The bag of sand", "The bag of dry leaves", "Both weigh the exact same", "Cannot be compared"], ans: "The bag of sand", steps: ["Sand is much denser and heavier than dry leaves of the same size."], tip: "Same size does NOT always mean same weight!" },
+            { lbl: "Measurement (Seesaw Logic)", q: "On a seesaw, 1 watermelon balances 6 mangoes. If 1 coconut equals 2 mangoes, how many coconuts balance 1 watermelon?", opts: ["3 coconuts", "2 coconuts", "6 coconuts", "4 coconuts"], ans: "3 coconuts", steps: ["1 watermelon = 6 mangoes.", "Since 2 mangoes = 1 coconut, 6 ÷ 2 = 3 coconuts!"], tip: "Group the 6 mangoes into pairs of 2!" },
+            { lbl: "Measurement (Nimbu Pani)", q: "Raghu uses 2 spoons of lemon juice for 1 glass of nimbu pani. How many spoons of lemon juice does he need for 3 glasses?", opts: ["6 spoons", "3 spoons", "5 spoons", "4 spoons"], ans: "6 spoons", steps: ["For 3 glasses, multiply by 3: 2 + 2 + 2 = 6 spoons."], tip: "Scale every ingredient by the number of glasses!" },
+            // Ch. 9: Which Season is it? (Seasons, Calendar, Duration, Directions)
+            { lbl: "Time & Seasons (Ch. 9)", q: "In which season do peacocks dance, frogs hop, and rain drops fall from dark clouds?", opts: ["Monsoon (Rainy)", "Winter", "Summer", "Autumn"], ans: "Monsoon (Rainy)", steps: ["Rainy season (Monsoon) brings rain, peacocks dancing, and frogs."], tip: "5 seasons: Spring, Summer, Monsoon, Autumn, Winter!" },
+            { lbl: "Time & Calendar (Ch. 9)", q: "How many days are there in April, June, September, and November?", opts: ["30 days", "31 days", "28 days", "29 days"], ans: "30 days", steps: ["April, June, September, November each have 30 days."], tip: "30 days hath September, April, June, and November!" },
+            { lbl: "Time & Calendar (Ch. 9)", q: "How many days are there in January, March, May, July, August, October, and December?", opts: ["31 days", "30 days", "28 days", "32 days"], ans: "31 days", steps: ["These 7 months each have 31 days."], tip: "Use your knuckles to remember 31-day months!" },
+            { lbl: "Time & Duration (Ch. 9)", q: "Which unit of time best describes how long a SEED takes to grow into a big plant or a SUMMER VACATION lasts?", opts: ["Months", "Seconds", "Minutes", "Hours"], ans: "Months", steps: ["Cooking/Yoga take hours; knitting a sweater takes days; seasons/seed growth take months."], tip: "Match activity to Hours, Days, or Months!" },
+            { lbl: "Time & Travel (Ch. 9)", q: "A family starts a Kondapalli Fort trip at 9:00 morning and returns after 8 hours. What time do they return?", opts: ["5:00 evening", "3:00 afternoon", "7:00 evening", "12:00 noon"], ans: "5:00 evening", steps: ["Count 8 hours ahead of 9:00: 10, 11, 12, 1, 2, 3, 4, 5."], tip: "9 + 3 = 12 noon, plus 5 more hours = 5:00 evening!" },
+            { lbl: "Directions (Ch. 9)", q: "When you stand facing the rising Sun (East), which direction is to your LEFT thumb?", opts: ["North", "South", "West", "East"], ans: "North", steps: ["Facing East: Front = East, Back = West, Left = North, Right = South."], tip: "East in front, West behind, North on left, South on right!" },
+            { lbl: "Directions (Ch. 9)", q: "Which tool uses a magnetic needle to help travellers find North, South, East, and West?", opts: ["Compass", "Ruler", "Clock", "Balance scale"], ans: "Compass", steps: ["A compass is a direction-finding tool."], tip: "Compass = Directions!" },
+            // Ch. 10: Fun at the Fair (Indian Currency, Paise Coins, Balloon Dart)
+            { lbl: "Money (Fun at the Fair)", q: "Which famous Indian monument is printed on the back of a ₹500 currency note?", opts: ["Red Fort (Lal Qila)", "Taj Mahal", "Gateway of India", "Qutub Minar"], ans: "Red Fort (Lal Qila)", steps: ["The ₹500 note features the Red Fort in Delhi."], tip: "Look closely at a ₹500 note to spot Lal Qila!" },
+            { lbl: "Money (Old Paise Coins)", q: "How many 25 paise coins make ₹1 (100 paise)?", opts: ["4 coins", "2 coins", "5 coins", "10 coins"], ans: "4 coins", steps: ["25 + 25 + 25 + 25 = 100 paise = ₹1."], tip: "Two 50p = ₹1, Four 25p = ₹1, Five 20p = ₹1!" },
+            { lbl: "Money (Old Paise Coins)", q: "How many 20 paise coins make ₹1 (100 paise)?", opts: ["5 coins", "4 coins", "2 coins", "10 coins"], ans: "5 coins", steps: ["20 × 5 = 100 paise = ₹1."], tip: "Count by 20s: 20, 40, 60, 80, 100 → 5 coins!" },
+            { lbl: "Money (Balloon Dart)", q: "In Matru's Balloon Dart game: Pink = ₹1, Red = ₹2, Blue = ₹5, Yellow = ₹10, Green = ₹20. What is the HIGHEST prize by popping 3 DIFFERENT colours?", opts: ["₹35", "₹30", "₹25", "₹37"], ans: "₹35", steps: ["Pick the 3 highest colours: Green (₹20) + Yellow (₹10) + Blue (₹5) = ₹35."], tip: "Always pick the 3 largest prize values!" },
+            { lbl: "Money (Fun at the Fair)", q: "Your father gave you ₹40 for the fair. At the end, you have ₹3 left. How much money did you spend?", opts: ["₹37", "₹43", "₹33", "₹38"], ans: "₹37", steps: ["Money spent = Total given − Money left = ₹40 − ₹3 = ₹37."], tip: "Check: ₹37 + ₹3 = ₹40!" }
+          ]);
+          return {
+            topicLabel: chQ.lbl,
+            prompt: chQ.q,
+            options: shuffle(chQ.opts),
+            answer: chQ.ans,
+            method: { title: chQ.lbl, steps: chQ.steps, finalStep: `Answer: ${chQ.ans}`, tip: chQ.tip }
+          };
+        }
         const roll = Math.random();
         if (roll < 0.22) {
           const hr = randInt(1, 12), min = pick([0, 30]);
@@ -2330,6 +2507,18 @@
           { q: "Choose the Preposition: 'He is fond ___ music.'", opts: ["of","in","at","with"], ans: "of", steps: ["'Fond' always pairs with 'of'."], tip: "Fond of, proud of." },
           { q: "Choose the Superlative of 'Good':", opts: ["Best","Better","Gooder","Most good"], ans: "Best", steps: ["Good → Better → Best."], tip: "Superlative compares 3 or more." }
         );
+        if (cls === 3) {
+          pool.push(
+            { q: "Choose the correct Conjunction: 'I wanted to play outside, ___ it started raining.'", opts: ["but","and","or","so"], ans: "but", steps: ["Use 'but' to join two opposite/contrasting ideas."], tip: "And = adds; But = contrast; Because = reason!" },
+            { q: "Choose the correct Conjunction: 'Riya took an umbrella ___ it was raining.'", opts: ["because","but","or","yet"], ans: "because", steps: ["'Because' gives the reason for an action."], tip: "Reason → because!" },
+            { q: "Choose the correct Homophone: 'The bright ___ rises in the east.'", opts: ["sun","son","soon","sin"], ans: "sun", steps: ["Sun = star in the sky; Son = male child."], tip: "Homophones sound alike but have different spellings & meanings!" },
+            { q: "Choose the correct Homophone: 'We can ___ ships sailing on the blue ___.'", opts: ["see ... sea","sea ... see","see ... see","sea ... sea"], ans: "see ... sea", steps: ["See = look with eyes; Sea = large body of saltwater."], tip: "See with eyes, sail on the Sea!" },
+            { q: "Choose the correct Pronoun: 'Moti is a loyal dog. ___ loves Badal very much.'", opts: ["He / It","She","They","We"], ans: "He / It", steps: ["Singular animal pronoun = He / It."], tip: "Pronouns replace nouns to avoid repetition." },
+            { q: "Identify the Adjective: 'Madhu ate a sweet, round laddoo.'", opts: ["sweet, round","Madhu","ate","laddoo"], ans: "sweet, round", steps: ["Adjectives describe a noun (laddoo)."], tip: "Describing words = Adjectives!" },
+            { q: "Choose the correct Preposition: 'The ball rolled ___ the table.'", opts: ["under","between","among","from"], ans: "under", steps: ["'Under' tells the position below the table."], tip: "Prepositions show position: in, on, under, behind!" },
+            { q: "Add a Prefix to make the opposite of 'happy':", opts: ["unhappy","dishappy","inhappy","rehappy"], ans: "unhappy", steps: ["Prefix 'un-' means 'not'."], tip: "unhappy, unkind, unfair!" }
+          );
+        }
       } else if (cls <= 6) {
         ENG_OPPOSITES.slice(10).forEach(function (p) {
           const wrongs = ENG_OPPOSITES.filter(function (x) { return x[1] !== p[1]; }).slice(0, 3).map(function (x) { return x[1]; });
@@ -2486,7 +2675,28 @@
             { q: "Where was the cow sleeping?", opts: ["In the shade of the tree","Inside a barn","Near a pond","On a roof"], ans: "In the shade of the tree", steps: ["The tree said: 'ask the cow sleeping in my shade.'"], tip: "Trees give cool shade!" }
           ]
         }
-      ] : []) : cls <= 5 ? [
+      ] : []) : cls <= 5 ? (cls === 3 ? [
+        { passage: "Badal and Moti (Santoor Class 3): Badal lived in a village with his mother. One rainy evening, he found a shivering puppy near a bush and brought it home. He named the puppy Moti. One day, Badal slipped into a deep pit while returning from school. Moti barked loudly and pulled Badal's mother to the pit, saving his best friend!",
+          qs: [
+            { q: "Where did Badal find the shivering puppy?", opts: ["Near a bush on a rainy evening","Inside his classroom","At a railway station","On a mountain"], ans: "Near a bush on a rainy evening", steps: ["Line 2: 'found a shivering puppy near a bush'."], tip: "Scan for 'shivering puppy'." },
+            { q: "How did Moti save Badal from the deep pit?", opts: ["By barking loudly and leading Badal's mother to the pit","By flying for help","By digging a tunnel","By ringing a bell"], ans: "By barking loudly and leading Badal's mother to the pit", steps: ["Read the last sentence of the passage."], tip: "Moti showed true friendship and loyalty!" },
+            { q: "What did Badal name the puppy?", opts: ["Moti","Bruno","Sheru","Tommy"], ans: "Moti", steps: ["'He named the puppy Moti.'"], tip: "Check the character's name." }
+          ]
+        },
+        { passage: "Chandrayaan (Santoor Class 3): Rani loved looking at the Moon and asking questions. Her neighbour, Nandini Aunty, was a scientist at ISRO. She told Rani that 'Chandra' means Moon and 'Yaan' means vehicle. On 23 August 2023, Chandrayaan-3 landed safely near the Moon's south pole, making all of India proud!",
+          qs: [
+            { q: "What does the word 'Chandrayaan' mean?", opts: ["Moon vehicle (Chandra = Moon, Yaan = Vehicle)","Sun boat","Star train","Sky bird"], ans: "Moon vehicle (Chandra = Moon, Yaan = Vehicle)", steps: ["'Chandra' means Moon and 'Yaan' means vehicle."], tip: "Break the Sanskrit/Hindi compound word!" },
+            { q: "Who was Nandini Aunty in the story?", opts: ["A scientist at ISRO","A school bus driver","A shopkeeper","A chef"], ans: "A scientist at ISRO", steps: ["'Nandini Aunty, was a scientist at ISRO.'"], tip: "ISRO = Indian Space Research Organisation!" },
+            { q: "On which date did Chandrayaan-3 land on the Moon?", opts: ["23 August 2023","15 August 1947","26 January 1950","5 September 2023"], ans: "23 August 2023", steps: ["National Space Day is celebrated on 23 August!"], tip: "Check the exact date in the passage." }
+          ]
+        },
+        { passage: "Paper Boats (Santoor Class 3): Meena folded colourful sheets of paper into little boats and floated them down a flowing stream after the rain. A naughty boy threw stones at her boats, so Meena kindly taught him how to fold his own paper boat. Soon, both of them laughed and raced their boats together!",
+          qs: [
+            { q: "What did Meena float down the stream after the rain?", opts: ["Colourful paper boats","Plastic bottles","Wooden logs","Dry leaves"], ans: "Colourful paper boats", steps: ["Line 1: 'folded colourful sheets of paper into little boats'."], tip: "Read line 1." },
+            { q: "How did Meena turn the naughty boy into a friend?", opts: ["By kindly teaching him how to fold a paper boat","By shouting at him","By throwing stones back","By running away"], ans: "By kindly teaching him how to fold a paper boat", steps: ["Kindness solved the problem and made a new friend."], tip: "Kindness wins hearts!" }
+          ]
+        }
+      ] : []).concat([
         { passage: "Honeybees live in large colonies inside hives. Worker bees collect sweet nectar from flowers to make golden honey. By carrying pollen between flowers, bees help fruits and vegetables grow.",
           qs: [
             { q: "What do worker bees collect from flowers?", opts: ["Sweet nectar","Rainwater","Dry leaves","Tree bark"], ans: "Sweet nectar", steps: ["Line 2: 'collect sweet nectar'."], tip: "Scan for 'collect'." },
@@ -2515,7 +2725,7 @@
             { q: "Who benefits from the Banyan's wide shade?", opts: ["Many travellers","Only ships","Polar bears","Penguins"], ans: "Many travellers", steps: ["End of sentence 2."], tip: "Read to the end." }
           ]
         }
-      ] : [
+      ]) : [
         { passage: "Solar energy is one of the cleanest renewable resources on Earth. Unlike coal or petroleum, solar panels generate electricity without releasing harmful greenhouse gases. Improving technology is making solar power more affordable.",
           qs: [
             { q: "Why is solar energy cleaner than coal?", opts: ["It generates electricity without greenhouse gases","It is mined underground","It only works in winter","It needs heavy fuel"], ans: "It generates electricity without greenhouse gases", steps: ["Line 2 contrasts solar with coal."], tip: "Look for 'Unlike'." },
@@ -2606,9 +2816,25 @@
       ];
     }
 
+    function buildSantoorBookPool() {
+      return [
+        { q: "In Santoor 'Colours', what happens when friends share their crayons?", opts: ["Everyone gets a full box of colours to draw together","The crayons break","No one can draw","Only red is left"], ans: "Everyone gets a full box of colours to draw together", steps: ["Sharing brings joy and lets everyone create colourful art."], tip: "Unit 1 theme: Fun with Friends!" },
+        { q: "In Santoor 'Best Friends', four shapes (Circle, Square, Triangle, Rectangle) argued about who was best. What did the Star teach them?", opts: ["Together they can make wonderful pictures—every shape is special","Only Circle is best","Shapes should stay apart","Squares are useless"], ans: "Together they can make wonderful pictures—every shape is special", steps: ["Each shape has unique strengths, and teamwork creates beauty."], tip: "Unity and respect for all!" },
+        { q: "In Santoor 'Talking Toys', which traditional Indian toy is famous from Channapatna (Karnataka)?", opts: ["Colourful wooden lacquered toys","Glass robots","Metal cars","Ice dolls"], ans: "Colourful wooden lacquered toys", steps: ["Channapatna is famous as India's 'Toy Town' for safe wooden toys."], tip: "Traditional Indian crafts: Channapatna, Kondapalli, Thanjavur dolls!" },
+        { q: "In Santoor 'The Big Laddoo', what humorous wish does the poet make?", opts: ["If all the laddoos were one big laddoo and fell into one big sea, what a splash it would make!","To hide all sweets","To stop eating food","To make a sour laddoo"], ans: "If all the laddoos were one big laddoo and fell into one big sea, what a splash it would make!", steps: ["A playful imagination poem about one giant laddoo splashing into one giant sea."], tip: "Unit 3 theme: Good Food!" },
+        { q: "In Santoor 'Madhu's Wish', why did Madhu give up his wish for endless tasty food and ask for WATER instead?", opts: ["He got terrible hiccups and realised water is the most precious gift","He forgot the food","He wanted toys","He was not hungry"], ans: "He got terrible hiccups and realised water is the most precious gift", steps: ["No tasty dish could cure his thirst and hiccups—only plain water could!"], tip: "Water is essential for life—never waste it!" },
+        { q: "In Santoor 'Chanda Mama Counts the Stars', why couldn't Chanda Mama finish counting all the stars?", opts: ["There are countless stars in the sky, and he fell asleep!","The stars hid inside a box","There were only 5 stars","He forgot how to count past 10"], ans: "There are countless stars in the sky, and he fell asleep!", steps: ["The night sky has millions of twinkling stars—too many to count!"], tip: "Unit 4 theme: The Sky!" },
+        { q: "Choose the correct Contraction for 'do not' (Class 3 Writing):", opts: ["don't","dont'","do'nt","dn't"], ans: "don't", steps: ["The apostrophe (') replaces the missing letter 'o' in 'not'."], tip: "do not → don't, cannot → can't, is not → isn't!" },
+        { q: "Which word is a SYNONYM (similar meaning) of 'joyful'?", opts: ["Happy","Angry","Tired","Sad"], ans: "Happy", steps: ["Joyful and happy both mean full of joy."], tip: "Synonym = Same meaning!" },
+        { q: "Which word is an ANTONYM (opposite) of 'ancient'?", opts: ["Modern","Old","Tiny","Slow"], ans: "Modern", steps: ["Ancient = very old; Modern = new/present-day."], tip: "Antonym = Opposite meaning!" },
+        { q: "In Santoor 'Thank God', why did the farmer feel grateful even when the king threw grapes instead of watermelons?", opts: ["Because a soft grape didn't hurt him—a heavy watermelon would have!","Because he disliked watermelons","Because he won gold","Because it rained"], ans: "Because a soft grape didn't hurt him—a heavy watermelon would have!", steps: ["He thanked God for his wise wife's advice to carry grapes instead of watermelons!"], tip: "A funny folktale about wisdom and gratitude!" }
+      ];
+    }
+
     function genEnglish(cls, subTopic) {
       let pool = [], label = "English", mTitle = "English Strategy";
       if (subTopic === "eng_mridang") { pool = buildMridangBookPool(); label = "Mridang Book Quiz"; mTitle = "NCERT Mridang Concept"; }
+      else if (subTopic === "eng_santoor") { pool = buildSantoorBookPool(); label = "Santoor Book Quiz"; mTitle = "NCERT Santoor Concept"; }
       else if (subTopic === "eng_grammar") { pool = buildEnglishGrammarPool(cls); label = "English Grammar"; mTitle = "Grammar Rule"; }
       else if (subTopic === "eng_writing") { pool = buildEnglishWritingPool(cls); label = "Writing Skills"; mTitle = "CBSE Writing Format"; }
       else if (subTopic === "eng_passage") { pool = buildEnglishPassagePool(cls); label = "Unseen Passage"; mTitle = "Comprehension Strategy"; }
@@ -2756,7 +2982,15 @@
         { q: "Why should we boil or filter dirty water before drinking?", opts: ["To kill harmful germs","To make it salty","To turn it into ice","To change its colour"], ans: "To kill harmful germs", steps: ["Boiling destroys disease-causing microbes."], tip: "Clean water prevents illness." },
         { q: "Which food group gives us instant energy to play?", opts: ["Carbohydrates (Rice, Roti)","Only water","Salt","Spices"], ans: "Carbohydrates (Rice, Roti)", steps: ["Carbohydrates are energy-giving foods."], tip: "Rice, wheat, potato = Energy." },
         { q: "Which sense is sharpest in an eagle flying high in the sky?", opts: ["Sight","Taste","Touch","Smell"], ans: "Sight", steps: ["Eagles can spot tiny prey from far away."], tip: "Eagle eye = Super vision!" },
-        { q: "What do plants need from the air to make food?", opts: ["Carbon dioxide","Nitrogen only","Smoke","Dust"], ans: "Carbon dioxide", steps: ["Plants use CO₂ + water + sunlight."], tip: "Photosynthesis uses CO₂ and releases O₂." }
+        { q: "What do plants need from the air to make food?", opts: ["Carbon dioxide","Nitrogen only","Smoke","Dust"], ans: "Carbon dioxide", steps: ["Plants use CO₂ + water + sunlight."], tip: "Photosynthesis uses CO₂ and releases O₂." },
+        { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> Green plants are called the food factories of nature.<br><strong>Reason (R):</strong> Green leaves use sunlight, water, and carbon dioxide to prepare food.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[0], steps: ["Both A and R are true, and R explains why leaves are food factories."], tip: "Photosynthesis happens in green leaves!" },
+        { q: "Which type of plant has a weak stem and needs support to climb up (like a money plant or pea)?", opts: ["Climber","Tree","Shrub","Herb"], ans: "Climber", steps: ["Climbers use tendrils or support to grow upward."], tip: "Trees = thick trunk; Shrubs = bushy; Climbers = climb with support!" },
+        { q: "Which type of plant spreads along the ground because its fruits (like pumpkin & watermelon) are heavy?", opts: ["Creeper","Tree","Climber","Shrub"], ans: "Creeper", steps: ["Creepers grow along the ground."], tip: "Pumpkin and watermelon = Creepers!" },
+        { q: "Which food group helps us GROW tall and build strong muscles (body-building food)?", opts: ["Proteins (Dal, Milk, Paneer)","Only sugar","Only salt","Soda"], ans: "Proteins (Dal, Milk, Paneer)", steps: ["Carbs = Energy; Proteins = Body-building; Vitamins = Protective!"], tip: "Dal, pulses, milk, paneer = Proteins!" },
+        { q: "Which bird has a long, pointed chisel-like beak to make holes in tree trunks?", opts: ["Woodpecker","Duck","Sparrow","Pigeon"], ans: "Woodpecker", steps: ["Woodpeckers tap bark to find insects."], tip: "Woodpecker = Chisel beak; Duck = Flat broad beak!" },
+        { q: "Collecting rainwater from rooftops into underground tanks for later use is called:", opts: ["Rainwater harvesting","Water pollution","Evaporation","Boiling"], ans: "Rainwater harvesting", steps: ["Saves precious rainwater for dry months."], tip: "Save rain where it falls!" },
+        { q: "ODD ONE OUT — Which of these is a HUMAN-MADE thing rather than a natural thing?", opts: ["Bicycle","River","Mountain","Sunlight"], ans: "Bicycle", steps: ["Rivers, mountains, and sunlight come from nature; bicycles are made by humans."], tip: "Natural = from nature; Human-made = built by people." },
+        { q: "In 'Our Wondrous World', why are earthworms called 'farmers' friends'?", opts: ["They loosen the soil and make it fertile","They eat all crops","They block rainwater","They frighten birds"], ans: "They loosen the soil and make it fertile", steps: ["Earthworms aerate soil and add nutrients."], tip: "Healthy soil = Healthy crops!" }
       ];
       if (cls === 4) return [
         { passageTitle: "🧠 Assertion & Reason", passage: "<strong>Assertion (A):</strong> Roots hold a plant firmly in the soil.<br><strong>Reason (R):</strong> Roots absorb water and minerals from the soil.", q: "Choose the correct option:", opts: AR_OPTIONS, ans: AR_OPTIONS[1], steps: ["Both A and R are true facts about roots.", "However, absorbing water is a separate function—it does not explain why roots anchor the plant."], tip: "Check both truth AND whether R explains A!" },
@@ -2857,7 +3091,13 @@
         { q: "Which body provides civic services like street lights and clean roads in a big city?", opts: ["Municipal Corporation","Gram Panchayat","Supreme Court","Post Office"], ans: "Municipal Corporation", steps: ["Cities have Municipalities; villages have Gram Panchayats."], tip: "City = Municipal Corporation." },
         { q: "Which instrument helps travellers find directions using a magnetic needle?", opts: ["Compass","Thermometer","Barometer","Telescope"], ans: "Compass", steps: ["A compass needle always points North."], tip: "Compass = Directions." },
         { q: "Which sea lies to the WEST of India?", opts: ["Arabian Sea","Bay of Bengal","Red Sea","Mediterranean Sea"], ans: "Arabian Sea", steps: ["West = Arabian Sea, East = Bay of Bengal, South = Indian Ocean."], tip: "Mumbai sits on the Arabian Sea!" },
-        { q: "Early humans first learned to make fire by:", opts: ["Rubbing flint stones together","Using matchboxes","Using solar panels","Using electricity"], ans: "Rubbing flint stones together", steps: ["Sparks from striking stones lit dry leaves."], tip: "Flint stones → Spark → Fire." }
+        { q: "Early humans first learned to make fire by:", opts: ["Rubbing flint stones together","Using matchboxes","Using solar panels","Using electricity"], ans: "Rubbing flint stones together", steps: ["Sparks from striking stones lit dry leaves."], tip: "Flint stones → Spark → Fire." },
+        { q: "Which major invention made travel and carrying heavy loads much easier for early humans?", opts: ["The Wheel","The Smartphone","The Aeroplane","The Television"], ans: "The Wheel", steps: ["Rolling round logs led early humans to invent the wheel."], tip: "Fire, Farming & Wheel changed human history!" },
+        { q: "Which ocean lies to the SOUTH of India?", opts: ["Indian Ocean","Arctic Ocean","Atlantic Ocean","Pacific Ocean"], ans: "Indian Ocean", steps: ["West = Arabian Sea, East = Bay of Bengal, South = Indian Ocean."], tip: "The only ocean named after a country!" },
+        { q: "What is the capital of Karnataka, famous for its gardens and IT parks?", opts: ["Bengaluru","Chennai","Hyderabad","Jaipur"], ans: "Bengaluru", steps: ["Bengaluru is the capital of Karnataka."], tip: "Karnataka → Bengaluru; Tamil Nadu → Chennai!" },
+        { q: "ODD ONE OUT — Which of these is a means of MASS COMMUNICATION (reaches millions at once)?", opts: ["Television / Newspaper","Personal postcard","Whispering","Knocking on a door"], ans: "Television / Newspaper", steps: ["TV, radio, and newspapers share news with millions simultaneously."], tip: "Mass = Large crowd!" },
+        { q: "Which planet is the ONLY known planet in our Solar System with liquid water and life?", opts: ["Earth","Mercury","Mars","Saturn"], ans: "Earth", steps: ["Earth is the 3rd planet from the Sun, called the Blue Planet."], tip: "Earth = Blue Planet!" },
+        { q: "What is a book containing many different maps called?", opts: ["Atlas","Dictionary","Diary","Calendar"], ans: "Atlas", steps: ["A book of maps is an Atlas; a book of word meanings is a Dictionary."], tip: "Maps book = Atlas!" }
       ];
       if (cls === 4) return [
         { q: "Which plateau covers most of southern India?", opts: ["Deccan Plateau","Tibetan Plateau","Colorado Plateau","Pamir Plateau"], ans: "Deccan Plateau", steps: ["The Deccan Plateau is rich in black soil and minerals."], tip: "Southern India = Deccan Plateau." },
@@ -3000,6 +3240,10 @@
             { q: "सुबह की धूप से कौन-सा विटामिन मिलता है?", opts: ["विटामिन डी","विटामिन सी","विटामिन के","विटामिन बी"], ans: "विटामिन डी", steps: ["दूसरा वाक्य पढ़ें।"], tip: "विटामिन का नाम देखें।" },
             { q: "सूर्य के बिना पृथ्वी पर क्या संभव नहीं है?", opts: ["जीवन","पत्थर","रेत","अँधेरा"], ans: "जीवन", steps: ["अंतिम वाक्य पढ़ें।"], tip: "अंतिम पंक्ति पढ़ें।" }
           ]},
+          { passage: "चींटी बहुत मेहनती और छोटी-सी होती है। वह वर्षा ऋतु से पहले ही अपने बिल में अनाज इकट्ठा कर लेती है। चींटियाँ हमेशा एक कतार में मिलकर चलती हैं।", qs: [
+            { q: "चींटी वर्षा ऋतु से पहले अपने बिल में क्या इकट्ठा करती है?", opts: ["अनाज","पत्थर","कागज़","मिट्टी"], ans: "अनाज", steps: ["दूसरे वाक्य में 'अनाज इकट्ठा कर लेती है' लिखा है।"], tip: "मेहनत और बचत की सीख!" },
+            { q: "चींटियाँ हमेशा कैसे चलती हैं?", opts: ["एक कतार में मिलकर","उड़कर","अलग-अलग भागकर","कूदकर"], ans: "एक कतार में मिलकर", steps: ["अंतिम वाक्य पढ़ें।"], tip: "अनुशासन और एकता!" }
+          ]},
           { passage: "पुस्तकें ज्ञान का भंडार होती हैं। अच्छी पुस्तकें हमें सही मार्ग दिखाती हैं और हमारी सोच को बढ़ाती हैं।", qs: [
             { q: "ज्ञान का भंडार क्या होती हैं?", opts: ["पुस्तकें","खिलौने","पत्थर","बादल"], ans: "पुस्तकें", steps: ["पहली पंक्ति पढ़ें।"], tip: "मुख्य शब्द पहचानें।" },
             { q: "अच्छी पुस्तकें हमें क्या दिखाती हैं?", opts: ["सही मार्ग","गलत रास्ता","डर","अँधेरा"], ans: "सही मार्ग", steps: ["दूसरा वाक्य पढ़ें।"], tip: "अर्थ समझें।" },
@@ -3042,6 +3286,14 @@
         const w = HIN_VACHAN.filter(function (x) { return x[1] !== p[1]; }).slice(0, 3).map(function (x) { return x[1]; });
         pool.push({ q: `'${p[0]}' का बहुवचन क्या होगा?`, opts: [p[1]].concat(w), ans: p[1], steps: [`एकवचन: ${p[0]} → बहुवचन: ${p[1]}।`], tip: "एक से अधिक = बहुवचन।" });
       });
+      if (cls === 3) {
+        pool.push(
+          { q: "हिन्दी व्याकरण (कक्षा 3): 'गंगा, हिमालय, राम' किस प्रकार की संज्ञा हैं?", opts: ["व्यक्तिवाचक संज्ञा","जातिवाचक संज्ञा","भाववाचक संज्ञा","सर्वनाम"], ans: "व्यक्तिवाचक संज्ञा", steps: ["किसी विशेष व्यक्ति, नदी या पर्वत का नाम व्यक्तिवाचक संज्ञा होता है।"], tip: "खास नाम = व्यक्तिवाचक संज्ञा!" },
+          { q: "'वह रोज़ स्कूल जाता है।' इस वाक्य में 'वह' क्या है?", opts: ["सर्वनाम","संज्ञा","विशेषण","क्रिया"], ans: "सर्वनाम", steps: ["संज्ञा के स्थान पर प्रयुक्त होने वाले शब्द सर्वनाम कहलाते हैं।"], tip: "मैं, तुम, वह, हम = सर्वनाम!" },
+          { q: "'मीठा आम' में 'मीठा' शब्द क्या है?", opts: ["विशेषण","क्रिया","सर्वनाम","संज्ञा"], ans: "विशेषण", steps: ["'मीठा' शब्द आम (संज्ञा) की विशेषता बता रहा है।"], tip: "गुण या विशेषता बताने वाला शब्द = विशेषण!" },
+          { q: "'मोर नाच रहा है।' इस वाक्य में क्रिया (काम) क्या है?", opts: ["नाच रहा है","मोर","है","रहा"], ans: "नाच रहा है", steps: ["जिस शब्द से किसी काम का करना या होना पता चले, उसे क्रिया कहते हैं।"], tip: "काम = क्रिया!" }
+        );
+      }
       if (cls >= 4) {
         HIN_MUHAVARE.forEach(function (p) {
           const w = HIN_MUHAVARE.filter(function (x) { return x[1] !== p[1]; }).slice(0, 3).map(function (x) { return x[1]; });
@@ -3465,6 +3717,7 @@
       if (dynamicIds.indexOf(topicId) !== -1) return "∞ Dynamic";
       let pool = [];
       if (topicId === "eng_mridang") pool = buildMridangBookPool();
+      else if (topicId === "eng_santoor") pool = buildSantoorBookPool();
       else if (topicId === "eng_grammar") pool = buildEnglishGrammarPool(cls);
       else if (topicId === "eng_writing") pool = buildEnglishWritingPool(cls);
       else if (topicId === "eng_passage") pool = buildEnglishPassagePool(cls);
@@ -3503,7 +3756,7 @@
 
       const validMaths = CBSE_SYLLABUS[cls].mathsTopics.map(function (t) { return t.id; });
       const validSST = cls >= 6 ? ["sst_history","sst_geo","sst_civics"] : ["sst_all"];
-      const validAll = validMaths.concat(validSST, cls === 2 ? ["eng_mridang"] : [], ["puz_grid","puz_code","puz_odd","puz_logic","eng_grammar","eng_writing","eng_passage","eng_sequence","evs_all","hin_vyakaran","hin_gadyansh","hin_lekhan","mar_vyakaran","mar_utara","mar_lekhan"]);
+      const validAll = validMaths.concat(validSST, cls === 2 ? ["eng_mridang"] : cls === 3 ? ["eng_santoor"] : [], ["puz_grid","puz_code","puz_odd","puz_logic","eng_grammar","eng_writing","eng_passage","eng_sequence","evs_all","hin_vyakaran","hin_gadyansh","hin_lekhan","mar_vyakaran","mar_utara","mar_lekhan"]);
       return generateQuestionForTopic(cls, pick(validAll));
     }
 
