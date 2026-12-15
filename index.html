@@ -623,7 +623,7 @@
        1. STATE & PERSISTENCE
        ========================================================================= */
     const STORAGE_KEY = "edupop_cbse_v5";
-    const SESSION_SEEN_KEY = "edupop_seen_v6";
+    const SESSION_SEEN_KEY = "edupop_seen_v8";
 
     const appState = {
       selectedClass: 1,
@@ -906,19 +906,22 @@
       2: {
         stage: "🌱 Foundational Stage (NEP 2020)",
         stageColor: "text-emerald-700 bg-emerald-50 border-emerald-200",
-        summary: "2-digit Add/Sub (up to 99), Multiplication intro (2–5), Tables (2–5), cm/m & time, Helpers & Plants.",
+        summary: "Joyful Maths: Tens-Ones & 100-Chart, 3D Faces/Edges/Corners, 2-digit Add/Sub, Grouping & Equal Sharing, Measurement, Seasons/Time, Money & Data Handling.",
         mathsTopics: [
-          { id: "addition", label: "Addition", icon: "➕", sub: "2-digit up to 99" },
-          { id: "subtraction", label: "Subtraction", icon: "➖", sub: "2-digit up to 99" },
-          { id: "multiplication", label: "Multiplication", icon: "✖️", sub: "Intro (2–5)" },
-          { id: "tables", label: "Tables", icon: "🔢", sub: "Tables 2 to 5" },
-          { id: "shapes", label: "Shapes", icon: "📐", sub: "2D & 3D solids" },
-          { id: "measurements", label: "Measurements", icon: "📏", sub: "cm/m, kg/g, L/mL, clock & ₹" },
-          { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "Shape & skip patterns" }
+          { id: "place_value", label: "Numbers & Tens-Ones", icon: "🔟", sub: "Groups of 10, Make 100 & Chart" },
+          { id: "addition", label: "Addition", icon: "➕", sub: "Garlands, blocks & word Qs" },
+          { id: "subtraction", label: "Subtraction", icon: "➖", sub: "Regrouping, Diyas & Ginladi" },
+          { id: "multiplication", label: "Grouping & Mult", icon: "✖️", sub: "Repeated add & arrays (2–10)" },
+          { id: "division", label: "Equal Sharing", icon: "➗", sub: "Sharing & making groups" },
+          { id: "tables", label: "Tables", icon: "🔢", sub: "Tables 2, 3, 4, 5 & 10" },
+          { id: "shapes", label: "3D & 2D Shapes", icon: "📐", sub: "Faces, edges, corners & solids" },
+          { id: "measurements", label: "Measure, Time & ₹", icon: "📏", sub: "Balance, seasons, clock & fair ₹" },
+          { id: "patterns", label: "Patterns & Seq", icon: "🧩", sub: "Skip jumps, +11 & block growth" },
+          { id: "data_handling", label: "Data Handling", icon: "📊", sub: "Pictographs, tables & charts" }
         ],
         details: {
-          Maths: "Addition & Subtraction up to 99, Intro Multiplication (2–5), Tables 2–5, 2D/3D Shapes, cm/m & Time, Patterns.",
-          English: "a/an, is/am/are, has/have, Nouns/Verbs/Adjectives, Prepositions, Short Unseen Passages, Word Sequencing.",
+          Maths: "NCERT Joyful Mathematics (Ch 1–11): Counting in Groups & Tens-Ones, 3D Shapes (Faces/Edges/Corners), 100-Chart & Skip Counting, 2-digit Add/Sub with Regrouping, Measurement & Balance, Grouping & Equal Sharing, Seasons/Calendar/Clock/Directions, Fun at the Fair (Money), Data Handling & Puzzles.",
+          English: "NCERT Mridang (Units 1–4): My Bicycle, OUT! OUT!, It is Fun, Seeing without Seeing, Come Back Soon, Between Home and School, This is My Town, A Show of Clouds, My Name; a/an vowel sounds, ch/sh/ck/bl/pl phonics, joining with and, animal actions & sounds, opposites & passages.",
           EVS: "Neighbourhood Helpers, Transport, Plants, Water Sources, Festivals, Shelter.",
           Hindi: "संज्ञा, लिंग, वचन, विलोम, पर्यायवाची, अपठित गद्यांश, विराम चिह्न व वाक्यक्रम।",
           Marathi: "नाम, विशेषण, लिंग-वचन, समानार्थी-विरुद्धार्थी, उतारा आकलन, वाक्यरचना.",
@@ -1089,11 +1092,13 @@
         {
           id: "english", label: "English", icon: "📖",
           topics: [
-            { id: "eng_grammar", label: "Grammar", icon: "✍️", sub: cls <= 2 ? "Articles, Nouns & Verbs" : cls <= 5 ? "Tenses, Adverbs & Modals" : "Voice, Speech & Clauses" },
-            { id: "eng_writing", label: "Writing Skills", icon: "📝", sub: cls <= 2 ? "Punctuation & Framing" : cls <= 5 ? "Letters, Diary & Notice" : "Reports, Emails & Debates" },
-            { id: "eng_passage", label: "Unseen Passages", icon: "📚", sub: cls <= 2 ? "Short picture stories" : cls <= 5 ? "Informative passages" : "Analytical comprehension" },
-            { id: "eng_sequence", label: "Sentence Seq", icon: "🔀", sub: cls <= 3 ? "Word jumble ordering" : "P/Q/R/S logical order" }
-          ]
+            { id: "eng_grammar", label: "Grammar", icon: "✍️", sub: cls === 2 ? "a/an, Phonics (ch/sh/ck/bl/pl) & and" : cls <= 2 ? "Articles, Nouns & Verbs" : cls <= 5 ? "Tenses, Adverbs & Modals" : "Voice, Speech & Clauses" },
+            { id: "eng_writing", label: "Writing Skills", icon: "📝", sub: cls === 2 ? "Jumbled words, and-joining & Eye Care" : cls <= 2 ? "Punctuation & Framing" : cls <= 5 ? "Letters, Diary & Notice" : "Reports, Emails & Debates" },
+            { id: "eng_passage", label: cls === 2 ? "Mridang & Unseen Passages" : "Unseen Passages", icon: "📚", sub: cls === 2 ? "My Bicycle, OUT! OUT!, My Name & more" : cls <= 2 ? "Short picture stories" : cls <= 5 ? "Informative passages" : "Analytical comprehension" },
+            { id: "eng_sequence", label: "Sentence Seq", icon: "🔀", sub: cls === 2 ? "Story order & word jumbles" : cls <= 3 ? "Word jumble ordering" : "P/Q/R/S logical order" }
+          ].concat(cls === 2 ? [
+            { id: "eng_mridang", label: "Mridang Book Quiz", icon: "📕", sub: "Units 1–4 Stories, Poems & Phonics" }
+          ] : [])
         },
         {
           id: "evs", label: isMiddle ? "Science" : "EVS", icon: isMiddle ? "🔬" : "🌿",
@@ -1179,10 +1184,231 @@
       return `<svg width="${20 + items.length * 46}" height="52" viewBox="0 0 ${20 + items.length * 46} 52" class="max-w-full h-auto">${boxes}</svg>`;
     }
 
+    function svgNumberWindow(center, hideDir) {
+      const top = hideDir === "top" ? "?" : String(center - 10);
+      const bot = hideDir === "bot" ? "?" : String(center + 10);
+      const lft = hideDir === "left" ? "?" : String(center - 1);
+      const rgt = hideDir === "right" ? "?" : String(center + 1);
+      function cell(x, y, val, isCenter) {
+        const isQ = val === "?";
+        const fill = isCenter ? "#dcfce7" : (isQ ? "#fef3c7" : "#eef2ff");
+        const stroke = isCenter ? "#16a34a" : (isQ ? "#f59e0b" : "#6366f1");
+        const col = isQ ? "#b45309" : "#1e1b4b";
+        return `<rect x="${x}" y="${y}" width="44" height="40" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/><text x="${x + 22}" y="${y + 25}" text-anchor="middle" font-size="15" font-weight="bold" fill="${col}">${val}</text>`;
+      }
+      return `<svg width="160" height="142" viewBox="0 0 160 142">${cell(58, 6, top, false)}${cell(10, 51, lft, false)}${cell(58, 51, String(center), true)}${cell(106, 51, rgt, false)}${cell(58, 96, bot, false)}</svg>`;
+    }
+
+    function svgDataBarChart(rows) {
+      const h = 18 + rows.length * 28;
+      const colors = ["#6366f1", "#10b981", "#f59e0b", "#ec4899", "#0ea5e9"];
+      const maxVal = Math.max.apply(null, rows.map(function (r) { return r.count; }));
+      const bars = rows.map(function (r, idx) {
+        const y = 10 + idx * 28;
+        const barW = Math.max(18, Math.round((r.count / Math.max(1, maxVal)) * 135));
+        const col = colors[idx % colors.length];
+        return `<text x="6" y="${y + 16}" font-size="12" font-weight="bold" fill="#334155">${r.label}</text><rect x="92" y="${y + 3}" width="${barW}" height="18" rx="5" fill="${col}"/><text x="${92 + barW + 6}" y="${y + 16}" font-size="12" font-weight="bold" fill="#1e293b">${r.count}</text>`;
+      }).join("");
+      return `<svg width="268" height="${h}" viewBox="0 0 268 ${h}" class="max-w-full h-auto">${bars}</svg>`;
+    }
+
     /* =========================================================================
        6. PROCEDURAL MATHS & LOGIC GENERATORS (100% DYNAMIC + DEDUPED)
        ========================================================================= */
+    function genPlaceValue(cls) {
+      const roll = Math.random();
+      if (roll < 0.22) {
+        // Ch. 1: Tasty Chikoos / Trays of 10 (Tens and Ones)
+        const tens = randInt(2, 8), ones = randInt(1, 9), total = tens * 10 + ones;
+        const askTrays = Math.random() < 0.5;
+        if (askTrays) {
+          return {
+            topicLabel: "Tens & Ones (Trays of 10)",
+            prompt: `Manoj has ${total} chikoos to pack in trays of 10. How many full trays of 10 and loose chikoos will he have?`,
+            options: shuffle([
+              `${tens} trays and ${ones} loose`,
+              `${ones} trays and ${tens} loose`,
+              `${tens + 1} trays and ${ones} loose`,
+              `${tens - 1} trays and ${ones} loose`
+            ]),
+            answer: `${tens} trays and ${ones} loose`,
+            method: { title: "Grouping in Tens & Ones", steps: [`Split ${total} into tens and ones: ${tens * 10} + ${ones}.`, `That makes ${tens} full trays of 10 and ${ones} loose chikoos.`], finalStep: `${tens} trays and ${ones} loose`, tip: "The tens digit tells full groups of 10; the ones digit tells loose items!" }
+          };
+        }
+        return {
+          topicLabel: "Tens & Ones (Block Sticks)",
+          prompt: `Which number is made by ${tens} ten-strips (tens) and ${ones} loose blocks (ones)?`,
+          options: makeNumericOptions(total, 6),
+          answer: String(total),
+          method: { title: "Tens + Ones = Number", steps: [`${tens} tens = ${tens * 10}.`, `Add ${ones} ones: ${tens * 10} + ${ones} = ${total}.`], finalStep: `Number = ${total}`, tip: "Write the tens digit on the left and ones digit on the right!" }
+        };
+      }
+      if (roll < 0.40) {
+        // Ch. 1: Let us Make 100 (10 ten-strips)
+        const yellowTens = randInt(1, 9), redTens = 10 - yellowTens;
+        const yUnits = yellowTens * 10, rUnits = redTens * 10;
+        return {
+          topicLabel: "Make 100 (Ten Strips)",
+          prompt: `A 100-unit grid has ${yUnits} yellow units (${yellowTens} yellow ten-strips). How many RED units are needed to complete 100?`,
+          options: makeNumericOptions(rUnits, 10).map(function (v) { return v + " red units"; }),
+          answer: `${rUnits} red units`,
+          method: { title: "Complement to 100", steps: [`10 ten-strips make 100.`, `100 − ${yUnits} = ${rUnits} (${redTens} red ten-strips).`], finalStep: `${rUnits} red units`, tip: "Think in tens: " + yellowTens + " + " + redTens + " = 10 tens = 100!" }
+        };
+      }
+      if (roll < 0.62) {
+        // Ch. 3: Lakshanya's 100-Chart Number Window (SVG!)
+        const center = randInt(2, 8) * 10 + randInt(2, 8);
+        const dirInfo = pick([
+          { dir: "top", ans: center - 10, label: "TOP (just above)", rule: "10 less than" },
+          { dir: "bot", ans: center + 10, label: "BOTTOM (just below)", rule: "10 more than" },
+          { dir: "left", ans: center - 1, label: "LEFT", rule: "1 less than" },
+          { dir: "right", ans: center + 1, label: "RIGHT", rule: "1 more than" }
+        ]);
+        return {
+          topicLabel: "100-Chart Number Window",
+          svg: svgNumberWindow(center, dirInfo.dir),
+          prompt: `On a 1 to 100 number chart, the centre of the window is ${center}. Which number goes at the ${dirInfo.label} (?)?`,
+          options: makeNumericOptions(dirInfo.ans, 5),
+          answer: String(dirInfo.ans),
+          method: { title: "100-Chart Window Rule", steps: [`Moving up = −10, down = +10, left = −1, right = +1.`, `Here we need ${dirInfo.rule} ${center}.`], finalStep: `Missing number = ${dirInfo.ans}`, tip: "Up/Down changes the TENS digit by 1; Left/Right changes the ONES digit by 1!" }
+        };
+      }
+      if (roll < 0.82) {
+        // Ch. 1: Swapping Flash Cards & Comparing 2-Digit Numbers
+        let d1 = randInt(2, 8), d2 = randInt(2, 9);
+        if (d1 === d2) d2 = (d1 % 9) + 1;
+        const big = Math.max(d1, d2) * 10 + Math.min(d1, d2);
+        const small = Math.min(d1, d2) * 10 + Math.max(d1, d2);
+        const askLargest = Math.random() < 0.5;
+        return {
+          topicLabel: "Flash Card Numbers",
+          prompt: askLargest
+            ? `You have digit flash cards [${d1}] and [${d2}]. What is the LARGEST two-digit number you can make?`
+            : `Compare ${big} oranges and ${small} oranges. Which is LESS?`,
+          options: shuffle(Array.from(new Set([String(big), String(small), String(d1 * 10 + d1), String(d2 * 10 + d2), String(big + 10)])).slice(0, 4)),
+          answer: askLargest ? String(big) : String(small),
+          method: { title: "Comparing Tens Place First", steps: [`Always compare the TENS digit first.`, `${Math.floor(big / 10)} tens > ${Math.floor(small / 10)} tens, so ${big} > ${small}.`], finalStep: `Answer: ${askLargest ? big : small}`, tip: "Put the bigger digit in the TENS place to get the largest number!" }
+        };
+      }
+      // Ch. 1: Who am I? (Largest/Smallest 2-digit numbers & Vallam Kali Ordinals)
+      const riddle = pick([
+        { q: "Who am I? I am the LARGEST two-digit number.", opts: ["99", "98", "90", "100"], ans: "99", tip: "100 is a three-digit number, so 99 is the largest two-digit number!" },
+        { q: "Who am I? I am the LARGEST two-digit number where NO digit is repeated.", opts: ["98", "99", "89", "97"], ans: "98", tip: "Start with 9 in tens, then next biggest digit 8 in ones → 98!" },
+        { q: "Who am I? I am the SMALLEST two-digit number.", opts: ["10", "11", "09", "20"], ans: "10", tip: "After 9 (1-digit), 10 is the very first 2-digit number!" },
+        { q: "Who am I? I am the SMALLEST two-digit number with 3 at the tens place.", opts: ["30", "31", "13", "39"], ans: "30", tip: "Put 3 in tens and the smallest digit 0 in ones → 30!" },
+        { q: "Who am I? I am the LARGEST two-digit number with 2 at the ones place.", opts: ["92", "29", "82", "22"], ans: "92", tip: "Put the largest digit 9 in tens and 2 in ones → 92!" },
+        { q: "In Kerala's Vallam Kali boat race, Red boat is 1st, Pink is 2nd, Yellow is 3rd, Green is 4th, and Blue is 5th. Which boat is in 3rd position?", opts: ["Yellow boat", "Pink boat", "Green boat", "Blue boat"], ans: "Yellow boat", tip: "1st = first, 2nd = second, 3rd = third!" }
+      ]);
+      return {
+        topicLabel: "Number Riddles (Who am I?)",
+        prompt: riddle.q,
+        options: shuffle(riddle.opts),
+        answer: riddle.ans,
+        method: { title: "Place Value Clues", steps: ["Read whether you need the largest or smallest 2-digit number.", "Check any fixed digit in the tens or ones place."], finalStep: `Answer: ${riddle.ans}`, tip: riddle.tip }
+      };
+    }
+
+    function genDataHandling(cls) {
+      const themes = [
+        { title: "Favourite Colours", items: ["Red", "Green", "Blue", "Yellow"], unit: "children" },
+        { title: "Picnic Day Fruits", items: ["Apple", "Banana", "Guava", "Orange"], unit: "children" },
+        { title: "Coming to School", items: ["On-foot", "Auto", "Bus", "Bicycle"], unit: "students" },
+        { title: "Games We Play", items: ["Gilli-danda", "Kabaddi", "Pithu", "Cricket"], unit: "students" }
+      ];
+      const th = pick(themes);
+      const vals = shuffle([3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).slice(0, 4);
+      const rows = th.items.map(function (name, i) { return { label: name, count: vals[i] }; });
+      const sorted = rows.slice().sort(function (a, b) { return b.count - a.count; });
+      const most = sorted[0], least = sorted[sorted.length - 1];
+      const total = rows.reduce(function (s, r) { return s + r.count; }, 0);
+      const qType = Math.random();
+      if (qType < 0.30) {
+        return {
+          topicLabel: `Data Handling (${th.title})`,
+          svg: svgDataBarChart(rows),
+          prompt: `Look at the chart for '${th.title}'. Which one is liked/used by the MOST ${th.unit}?`,
+          options: shuffle(th.items),
+          answer: most.label,
+          method: { title: "Reading the Longest Bar", steps: ["Compare the numbers at the end of each bar.", `${most.label} has the highest count (${most.count}).`], finalStep: `Most = ${most.label}`, tip: "Longest bar = Largest number!" }
+        };
+      }
+      if (qType < 0.58) {
+        return {
+          topicLabel: `Data Handling (${th.title})`,
+          svg: svgDataBarChart(rows),
+          prompt: `Look at the chart for '${th.title}'. Which one has the LEAST number of ${th.unit}?`,
+          options: shuffle(th.items),
+          answer: least.label,
+          method: { title: "Reading the Shortest Bar", steps: ["Compare all four counts.", `${least.label} has the smallest count (${least.count}).`], finalStep: `Least = ${least.label}`, tip: "Shortest bar = Smallest number!" }
+        };
+      }
+      if (qType < 0.80) {
+        const diff = most.count - least.count;
+        return {
+          topicLabel: `Data Handling (${th.title})`,
+          svg: svgDataBarChart(rows),
+          prompt: `How many MORE ${th.unit} chose ${most.label} (${most.count}) than ${least.label} (${least.count})?`,
+          options: makeNumericOptions(diff, 3),
+          answer: String(diff),
+          method: { title: "Comparing Two Bars", steps: [`Find both counts: ${most.label} = ${most.count}, ${least.label} = ${least.count}.`, `Subtract: ${most.count} − ${least.count}.`], finalStep: `Difference = ${diff}`, tip: "'How many more' means subtract the smaller count from the bigger count!" }
+        };
+      }
+      return {
+        topicLabel: `Data Handling (${th.title})`,
+        svg: svgDataBarChart(rows),
+        prompt: `How many ${th.unit} are shown in total in this '${th.title}' chart?`,
+        options: makeNumericOptions(total, 4),
+        answer: String(total),
+        method: { title: "Total Count", steps: [`Add all four counts: ${rows.map(function (r) { return r.count; }).join(" + ")}.`], finalStep: `Total = ${total}`, tip: "Pair numbers that make 10 first to add faster!" }
+      };
+    }
+
     function genAddition(cls) {
+      if (cls === 2 && Math.random() < 0.55) {
+        const sub = Math.random();
+        if (sub < 0.35) {
+          // Ch. 6: Garlands of 10 flowers / Playing with Blocks (Regrouping Tens & Ones)
+          const t1 = randInt(1, 5), o1 = randInt(4, 9), t2 = randInt(1, 4), o2 = randInt(3, 9);
+          const n1 = t1 * 10 + o1, n2 = t2 * 10 + o2, ans = n1 + n2;
+          const isGarland = Math.random() < 0.5;
+          return {
+            topicLabel: isGarland ? "Addition (Festival Garlands)" : "Addition (Tens & Ones Blocks)",
+            prompt: isGarland
+              ? `Each garland has 10 flowers. Rohan has ${t1} garlands and ${o1} loose flowers (${n1}). Suwali has ${t2} garlands and ${o2} loose flowers (${n2}). How many flowers together?`
+              : `Mahi has ${t1} tens ${o1} ones blocks and Isha has ${t2} tens ${o2} ones blocks. How many blocks do they have in total?`,
+            options: makeNumericOptions(ans, 5),
+            answer: String(ans),
+            method: { title: "Regrouping Tens & Ones", steps: [`Add ones: ${o1} + ${o2} = ${o1 + o2}${o1 + o2 >= 10 ? ` (1 ten and ${(o1 + o2) % 10} ones)` : ""}.`, `Add tens: ${t1} + ${t2}${o1 + o2 >= 10 ? " + 1 carried ten" : ""} = ${Math.floor(ans / 10)} tens.`], finalStep: `${n1} + ${n2} = ${ans}`, tip: "Whenever ones reach 10 or more, bundle 10 ones into 1 new ten!" }
+          };
+        }
+        if (sub < 0.65) {
+          // Ch. 6: Ginladi / Number Line Jump Addition (Break into +Tens then +Ones)
+          const a = randInt(15, 58), bTens = randInt(1, 3) * 10, bOnes = randInt(2, 8), b = bTens + bOnes, ans = a + b;
+          return {
+            topicLabel: "Addition (Ginladi Jumps)",
+            prompt: `On a Ginladi (number line), start at ${a}. Jump +${bTens} and then +${bOnes}. Which number do you reach? (${a} + ${b})`,
+            options: makeNumericOptions(ans, 4),
+            answer: String(ans),
+            method: { title: "Jump by Tens then Ones", steps: [`${a} + ${bTens} = ${a + bTens}.`, `Then add ${bOnes}: ${a + bTens} + ${bOnes} = ${ans}.`], finalStep: `${a} + ${b} = ${ans}`, tip: "Splitting the second number into tens + ones makes mental addition easy!" }
+          };
+        }
+        // Ch. 6: Textbook Word Problems (Marbles, Pencils, Fair, Bus, Fact Family)
+        const a = randInt(12, 46), b = randInt(14, 48), ans = a + b;
+        const tb = pick([
+          { p: `Simarpreet had ${a} colour pencils. Her mother gifted her ${b} more. How many colour pencils does she have now?`, u: "" },
+          { p: `Heena collected ${a} red marbles and ${b} blue marbles. How many marbles does she have in all?`, u: "" },
+          { p: `Sarika spent ₹${a} at the fair and Manish spent ₹${b}. How much money did both spend together?`, money: true },
+          { p: `There are ${a} men and ${b} women in a bus. How many people are there in the bus?`, u: "" },
+          { p: `Hania and Mansi bought a gift wrapper for ₹${a} and ribbons for ₹${b}. How much did they spend?`, money: true }
+        ]);
+        return {
+          topicLabel: "Addition (NCERT Word Problem)",
+          prompt: tb.p,
+          options: makeNumericOptions(ans, 5).map(function (v) { return tb.money ? "₹" + v : v; }),
+          answer: tb.money ? "₹" + ans : String(ans),
+          method: { title: "Column Addition (T & O)", steps: [`Write ${a} and ${b} in Tens and Ones columns.`, `Add ones first, carry over if ≥ 10, then add tens.`], finalStep: `Total = ${tb.money ? "₹" + ans : ans}`, tip: "Always check if the ones column makes a new ten!" }
+        };
+      }
       if (cls === 6 && Math.random() < 0.45) return genIntegers(6);
       const r = ({ 1: [2, 10], 2: [12, 48], 3: [110, 480], 4: [1100, 4800], 5: [12000, 48000], 6: [25000, 95000] })[cls] || [10, 99];
       const a = randInt(r[0], r[1]), b = randInt(r[0], r[1]), ans = a + b;
@@ -1223,6 +1449,59 @@
     }
 
     function genSubtraction(cls) {
+      if (cls === 2 && Math.random() < 0.55) {
+        const sub = Math.random();
+        if (sub < 0.30) {
+          // Ch. 6: Decorating with Garlands (Opening 1 garland of 10 to borrow!)
+          const t1 = randInt(4, 8), o1 = randInt(1, 6), t2 = randInt(1, t1 - 2), o2 = randInt(o1 + 1, 9);
+          const n1 = t1 * 10 + o1, n2 = t2 * 10 + o2, ans = n1 - n2;
+          return {
+            topicLabel: "Subtraction (Garland Borrowing)",
+            prompt: `Jyoti has ${n1} flowers (${t1} garlands of 10 and ${o1} loose). She gives ${n2} flowers to her mother. How many flowers are left?`,
+            options: makeNumericOptions(ans, 5),
+            answer: String(ans),
+            method: { title: "Opening 1 Garland (Regrouping)", steps: [`Since ${o1} < ${o2}, open 1 garland of 10: now ${t1 - 1} garlands and ${o1 + 10} loose flowers.`, `Ones: ${o1 + 10} − ${o2} = ${o1 + 10 - o2}. Tens: ${t1 - 1} − ${t2} = ${t1 - 1 - t2}.`], finalStep: `${n1} − ${n2} = ${ans} flowers`, tip: "Opening 1 ten gives 10 extra ones so you can subtract easily!" }
+          };
+        }
+        if (sub < 0.50) {
+          // Ch. 6: Skip the Rope (Complement to target) & Subtracting 0 or itself
+          if (Math.random() < 0.45) {
+            const target = pick([20, 30, 35, 50]), done = randInt(8, target - 4), left = target - done;
+            return {
+              topicLabel: "Subtraction (Skip the Rope)",
+              prompt: `Aman has to complete ${target} skips. He skipped ${done} times in his first chance. How many more skips does he need? (${done} + ? = ${target})`,
+              options: makeNumericOptions(left, 3),
+              answer: String(left),
+              method: { title: "Counting On / Subtraction", steps: [`Subtract ${done} from ${target}: ${target} − ${done}.`], finalStep: `${left} more skips`, tip: "Check by adding: " + done + " + " + left + " = " + target + "!" }
+            };
+          }
+          const x = randInt(12, 48), isZero = Math.random() < 0.5, ans = isZero ? x : 0;
+          return {
+            topicLabel: "Subtraction (Zero & Same Number)",
+            prompt: isZero ? `What is ${x} − 0? (If you spend ₹0 out of ₹${x})` : `What is ${x} − ${x}? (If you spend all ₹${x} out of ₹${x})`,
+            options: makeNumericOptions(ans, 3),
+            answer: String(ans),
+            method: { title: isZero ? "Subtracting Zero" : "Subtracting Same Number", steps: [isZero ? "Taking away 0 leaves the number unchanged." : "Taking away everything leaves 0."], finalStep: `Answer = ${ans}`, tip: "n − 0 = n, and n − n = 0!" }
+          };
+        }
+        // Ch. 6: Diyas, Shells, Bus Passengers, Balloons, Bangles, Birds on Tree
+        const a = randInt(40, 88), b = randInt(12, a - 8), ans = a - b;
+        const tb = pick([
+          `A potter made ${a} diyas and sold ${b} of them. How many diyas are left?`,
+          `Anushka collected ${a} seashells and gave ${b} to her brother. How many shells are left with her?`,
+          `${a} passengers were in a bus and ${b} got down at the bus stand. How many passengers are in the bus now?`,
+          `There were ${a} balloons at a party and ${b} balloons burst. How many balloons are left?`,
+          `Kanika made ${a} bangles and sold ${b} of them. How many bangles are left with Kanika?`,
+          `${b} birds were sitting on a tree. More birds joined and now there are ${a} birds. How many birds came later?`
+        ]);
+        return {
+          topicLabel: "Subtraction (NCERT Word Problem)",
+          prompt: tb,
+          options: makeNumericOptions(ans, 5),
+          answer: String(ans),
+          method: { title: "2-Digit Subtraction", steps: [`Subtract ${b} from ${a} using Tens & Ones (borrow 1 ten if needed).`], finalStep: `${a} − ${b} = ${ans}`, tip: "Check your answer by adding: " + ans + " + " + b + " = " + a + "!" }
+        };
+      }
       const r = ({ 1: [4, 19], 2: [18, 95], 3: [140, 950], 4: [1400, 9500], 5: [18000, 88000] })[cls] || [15, 95];
       let a = randInt(r[0], r[1]), b = randInt(r[0], r[1]);
       if (a < b) { const t = a; a = b; b = t; }
@@ -1255,14 +1534,80 @@
 
     function genMultiplication(cls) {
       if (cls === 2) {
-        const t = pick([2, 3, 4, 5]), m = randInt(2, 9), ans = t * m;
-        const word = Math.random() < 0.45;
+        if (Math.random() < 0.45) {
+          const chQ = pick([
+            // Ch. 7: Rani's Gift (Measurement, Balance, Seesaw, Capacity)
+            { lbl: "Measurement (Rani's Gift)", q: "In 'Rani's Gift', Raja's bed measured 8 of the carpenter's handspans but 14 of his son's handspans! Why did the numbers differ?", opts: ["Different people have different handspan sizes", "The bed shrank at night", "The wood was too heavy", "The clock stopped"], ans: "Different people have different handspan sizes", steps: ["A child's handspan is smaller than an adult's handspan."], tip: "That is why we use a standard unit like a stick, cm, or metre!" },
+            { lbl: "Measurement (Balance Scale)", q: "On a beam balance scale, if you put a pumpkin on one pan and a potato on the other, which side goes DOWN?", opts: ["The heavier side (Pumpkin)", "The lighter side (Potato)", "Both stay equal", "Both fly up"], ans: "The heavier side (Pumpkin)", steps: ["Gravity pulls the heavier pan downward."], tip: "Heavier goes DOWN, Lighter goes UP!" },
+            { lbl: "Measurement (Weight)", q: "Two same-sized bags are filled—one with sand and one with dry leaves. Which bag is HEAVIER?", opts: ["The bag of sand", "The bag of dry leaves", "Both weigh the exact same", "Cannot be compared"], ans: "The bag of sand", steps: ["Sand is much denser and heavier than dry leaves of the same size."], tip: "Same size does NOT always mean same weight!" },
+            { lbl: "Measurement (Seesaw Logic)", q: "On a seesaw, 1 watermelon balances 6 mangoes. If 1 coconut equals 2 mangoes, how many coconuts balance 1 watermelon?", opts: ["3 coconuts", "2 coconuts", "6 coconuts", "4 coconuts"], ans: "3 coconuts", steps: ["1 watermelon = 6 mangoes.", "Since 2 mangoes = 1 coconut, 6 ÷ 2 = 3 coconuts!"], tip: "Group the 6 mangoes into pairs of 2!" },
+            { lbl: "Measurement (Nimbu Pani)", q: "Raghu uses 2 spoons of lemon juice for 1 glass of nimbu pani. How many spoons of lemon juice does he need for 3 glasses?", opts: ["6 spoons", "3 spoons", "5 spoons", "4 spoons"], ans: "6 spoons", steps: ["For 3 glasses, multiply by 3: 2 + 2 + 2 = 6 spoons."], tip: "Scale every ingredient by the number of glasses!" },
+            // Ch. 9: Which Season is it? (Seasons, Calendar, Duration, Directions)
+            { lbl: "Time & Seasons (Ch. 9)", q: "In which season do peacocks dance, frogs hop, and rain drops fall from dark clouds?", opts: ["Monsoon (Rainy)", "Winter", "Summer", "Autumn"], ans: "Monsoon (Rainy)", steps: ["Rainy season (Monsoon) brings rain, peacocks dancing, and frogs."], tip: "5 seasons: Spring, Summer, Monsoon, Autumn, Winter!" },
+            { lbl: "Time & Calendar (Ch. 9)", q: "How many days are there in April, June, September, and November?", opts: ["30 days", "31 days", "28 days", "29 days"], ans: "30 days", steps: ["April, June, September, November each have 30 days."], tip: "30 days hath September, April, June, and November!" },
+            { lbl: "Time & Calendar (Ch. 9)", q: "How many days are there in January, March, May, July, August, October, and December?", opts: ["31 days", "30 days", "28 days", "32 days"], ans: "31 days", steps: ["These 7 months each have 31 days."], tip: "Use your knuckles to remember 31-day months!" },
+            { lbl: "Time & Duration (Ch. 9)", q: "Which unit of time best describes how long a SEED takes to grow into a big plant or a SUMMER VACATION lasts?", opts: ["Months", "Seconds", "Minutes", "Hours"], ans: "Months", steps: ["Cooking/Yoga take hours; knitting a sweater takes days; seasons/seed growth take months."], tip: "Match activity to Hours, Days, or Months!" },
+            { lbl: "Time & Travel (Ch. 9)", q: "A family starts a Kondapalli Fort trip at 9:00 morning and returns after 8 hours. What time do they return?", opts: ["5:00 evening", "3:00 afternoon", "7:00 evening", "12:00 noon"], ans: "5:00 evening", steps: ["Count 8 hours ahead of 9:00: 10, 11, 12, 1, 2, 3, 4, 5."], tip: "9 + 3 = 12 noon, plus 5 more hours = 5:00 evening!" },
+            { lbl: "Directions (Ch. 9)", q: "When you stand facing the rising Sun (East), which direction is to your LEFT thumb?", opts: ["North", "South", "West", "East"], ans: "North", steps: ["Facing East: Front = East, Back = West, Left = North, Right = South."], tip: "East in front, West behind, North on left, South on right!" },
+            { lbl: "Directions (Ch. 9)", q: "Which tool uses a magnetic needle to help travellers find North, South, East, and West?", opts: ["Compass", "Ruler", "Clock", "Balance scale"], ans: "Compass", steps: ["A compass is a direction-finding tool."], tip: "Compass = Directions!" },
+            // Ch. 10: Fun at the Fair (Indian Currency, Paise Coins, Balloon Dart)
+            { lbl: "Money (Fun at the Fair)", q: "Which famous Indian monument is printed on the back of a ₹500 currency note?", opts: ["Red Fort (Lal Qila)", "Taj Mahal", "Gateway of India", "Qutub Minar"], ans: "Red Fort (Lal Qila)", steps: ["The ₹500 note features the Red Fort in Delhi."], tip: "Look closely at a ₹500 note to spot Lal Qila!" },
+            { lbl: "Money (Old Paise Coins)", q: "How many 25 paise coins make ₹1 (100 paise)?", opts: ["4 coins", "2 coins", "5 coins", "10 coins"], ans: "4 coins", steps: ["25 + 25 + 25 + 25 = 100 paise = ₹1."], tip: "Two 50p = ₹1, Four 25p = ₹1, Five 20p = ₹1!" },
+            { lbl: "Money (Old Paise Coins)", q: "How many 20 paise coins make ₹1 (100 paise)?", opts: ["5 coins", "4 coins", "2 coins", "10 coins"], ans: "5 coins", steps: ["20 × 5 = 100 paise = ₹1."], tip: "Count by 20s: 20, 40, 60, 80, 100 → 5 coins!" },
+            { lbl: "Money (Balloon Dart)", q: "In Matru's Balloon Dart game: Pink = ₹1, Red = ₹2, Blue = ₹5, Yellow = ₹10, Green = ₹20. What is the HIGHEST prize by popping 3 DIFFERENT colours?", opts: ["₹35", "₹30", "₹25", "₹37"], ans: "₹35", steps: ["Pick the 3 highest colours: Green (₹20) + Yellow (₹10) + Blue (₹5) = ₹35."], tip: "Always pick the 3 largest prize values!" },
+            { lbl: "Money (Fun at the Fair)", q: "Your father gave you ₹40 for the fair. At the end, you have ₹3 left. How much money did you spend?", opts: ["₹37", "₹43", "₹33", "₹38"], ans: "₹37", steps: ["Money spent = Total given − Money left = ₹40 − ₹3 = ₹37."], tip: "Check: ₹37 + ₹3 = ₹40!" }
+          ]);
+          return {
+            topicLabel: chQ.lbl,
+            prompt: chQ.q,
+            options: shuffle(chQ.opts),
+            answer: chQ.ans,
+            method: { title: chQ.lbl, steps: chQ.steps, finalStep: `Answer: ${chQ.ans}`, tip: chQ.tip }
+          };
+        }
+        const roll = Math.random();
+        if (roll < 0.45) {
+          // Ch. 8: Wheels (bicycles×2, autos×3, cars×4), Butterfly wings×2, Octopus legs×8, Bindis×5, Shirt buttons×4, Soldiers×10
+          const ctx = pick([
+            { item: "bicycles", each: 2, part: "wheels", g: randInt(3, 9) },
+            { item: "autorickshaws", each: 3, part: "wheels", g: randInt(2, 8) },
+            { item: "cars", each: 4, part: "wheels", g: randInt(2, 8) },
+            { item: "butterflies", each: 2, part: "wings", g: randInt(3, 9) },
+            { item: "octopuses", each: 8, part: "legs", g: randInt(2, 4) },
+            { item: "packets of bindis", each: 5, part: "bindis", g: randInt(3, 9) },
+            { item: "shirts", each: 4, part: "buttons", g: randInt(3, 8) },
+            { item: "lines of soldiers", each: 10, part: "soldiers", g: randInt(2, 6) }
+          ]);
+          const ans = ctx.g * ctx.each;
+          return {
+            topicLabel: "Grouping & Multiplication",
+            prompt: `There are ${ctx.g} ${ctx.item}. Each has ${ctx.each} ${ctx.part}. How many ${ctx.part} are there in total? (${ctx.g} groups of ${ctx.each})`,
+            options: makeNumericOptions(ans, Math.max(2, ctx.each)),
+            answer: String(ans),
+            method: { title: "Groups of Equal Size", steps: [`${ctx.g} groups of ${ctx.each} = ${ctx.g} × ${ctx.each}.`], finalStep: `${ctx.g} × ${ctx.each} = ${ans} ${ctx.part}`, tip: "'Groups of' or 'times' is written with the × sign!" }
+          };
+        }
+        if (roll < 0.72) {
+          // Ch. 8: Commutative Property (Ram's 4×3 = Gopal's 3×4 flowers / Gulab Jamuns 4×5 = 5×4)
+          const a = randInt(2, 6), b = randInt(3, 7);
+          const ans = a * b;
+          return {
+            topicLabel: "Multiplication Property",
+            prompt: `Ram made ${a} bouquets of ${b} flowers (${a} × ${b} = ${ans}). Gopal made ${b} bouquets of ${a} flowers. How many flowers did Gopal use?`,
+            options: makeNumericOptions(ans, 3),
+            answer: String(ans),
+            method: { title: "Order Doesn't Change Product", steps: [`${a} groups of ${b} equals ${b} groups of ${a}.`, `${a} × ${b} = ${b} × ${a} = ${ans}.`], finalStep: `Gopal used ${ans} flowers`, tip: "4 × 3 and 3 × 4 always give the same answer!" }
+          };
+        }
+        // Ch. 8: Repeated Addition to Multiplication
+        const t = pick([2, 3, 4, 5, 10]), m = randInt(3, 7), ans = t * m;
+        const repStr = Array(m).fill(String(t)).join(" + ");
         return {
-          topicLabel: word ? "Multiplication (Word Problem)" : "Multiplication (Intro)",
-          prompt: word ? `There are ${m} boxes with ${t} laddoos in each box. How many laddoos in total?` : `${t} × ${m} = ?`,
-          options: makeNumericOptions(ans, t),
-          answer: String(ans),
-          method: { title: "Repeated Addition", steps: [`Multiply ${m} groups of ${t}: ${t} × ${m}.`], finalStep: `${t} × ${m} = ${ans}`, tip: "Multiplication is fast repeated addition!" }
+          topicLabel: "Repeated Addition → ×",
+          prompt: `Which multiplication matches: ${repStr}?`,
+          options: shuffle([`${m} × ${t} = ${ans}`, `${m} + ${t} = ${m + t}`, `${m + 1} × ${t} = ${(m + 1) * t}`, `${m} × ${t + 1} = ${m * (t + 1)}`]),
+          answer: `${m} × ${t} = ${ans}`,
+          method: { title: "Repeated Addition", steps: [`Count how many times ${t} is added: ${m} times.`, `${m} times ${t} is written as ${m} × ${t} = ${ans}.`], finalStep: `${m} × ${t} = ${ans}`, tip: "Multiplication is a shortcut for adding the same number again and again!" }
         };
       }
       const maxA = cls === 3 ? 29 : cls === 4 ? 48 : 75;
@@ -1294,6 +1639,36 @@
     }
 
     function genDivision(cls) {
+      if (cls === 2) {
+        const sc = pick([
+          { p: "8 gulab jamuns are shared equally between 2 brothers. How many gulab jamuns does each get?", ans: 4, d: 2, n: 8, tip: "Share 1 by 1: 4 for you, 4 for me!" },
+          { p: "Ritu puts 12 red bindis equally on 2 ice-cream cones. How many bindis go on each cone?", ans: 6, d: 2, n: 12, tip: "Half of 12 is 6!" },
+          { p: "Garima has 20 star beads. She uses 5 beads to make 1 bracelet. How many bracelets can she make?", ans: 4, d: 5, n: 20, tip: "Count in 5s: 5, 10, 15, 20 → 4 bracelets!" },
+          { p: "Each string has 7 beads. How many strings can we make with 21 beads?", ans: 3, d: 7, n: 21, tip: "7 × 3 = 21 → 3 strings!" },
+          { p: "There are 54 flowers. Join 9 flowers to make 1 bracelet. How many bracelets can we make?", ans: 6, d: 9, n: 54, tip: "9 × 6 = 54 → 6 bracelets!" },
+          { p: "There are 25 roses and 5 roses fit in 1 vase. How many vases are needed?", ans: 5, d: 5, n: 25, tip: "5 × 5 = 25 → 5 vases!" },
+          { p: "27 candles are placed equally into 3 boxes. How many candles are in each box?", ans: 9, d: 3, n: 27, tip: "3 × 9 = 27 → 9 candles per box!" },
+          { p: "A tailor puts 6 buttons on 1 shirt. With 30 buttons, how many shirts can be stitched?", ans: 5, d: 6, n: 30, tip: "6 × 5 = 30 → 5 shirts!" },
+          { p: "Share 24 bananas equally among 3 monkeys. How many bananas does each monkey get?", ans: 8, d: 3, n: 24, tip: "3 × 8 = 24 → 8 bananas each!" }
+        ]);
+        if (Math.random() < 0.65) {
+          return {
+            topicLabel: "Equal Sharing (NCERT Ch. 8)",
+            prompt: sc.p,
+            options: makeNumericOptions(sc.ans, 2),
+            answer: String(sc.ans),
+            method: { title: "Equal Sharing & Grouping", steps: [`Divide ${sc.n} equally by ${sc.d}.`, `Check with multiplication: ${sc.d} × ${sc.ans} = ${sc.n}.`], finalStep: `Answer = ${sc.ans}`, tip: sc.tip }
+          };
+        }
+        const d = pick([2, 3, 4, 5]), q = randInt(2, 8), n = d * q;
+        return {
+          topicLabel: "Equal Sharing (Groups)",
+          prompt: `Pooja divides ${n} laddoos equally into ${d} plates. How many laddoos will be on each plate?`,
+          options: makeNumericOptions(q, 2),
+          answer: String(q),
+          method: { title: "Equal Sharing", steps: [`Share ${n} laddoos equally across ${d} plates.`, `${d} × ${q} = ${n}, so ${q} laddoos per plate.`], finalStep: `${n} ÷ ${d} = ${q}`, tip: "Equal sharing means every plate gets the exact same number!" }
+        };
+      }
       const maxD = cls === 3 ? 9 : cls === 4 ? 12 : 16;
       const maxQ = cls === 3 ? 10 : cls === 4 ? 16 : 25;
       const d = randInt(2, maxD), q = randInt(2, maxQ), n = d * q;
@@ -1447,6 +1822,27 @@
         { name: "Pentagon", sides: 5, svg: `<svg width="100" height="90" viewBox="0 0 110 100"><polygon points="55,10 98,42 82,90 28,90 12,42" fill="#ddd6fe" stroke="#7c3aed" stroke-width="4"/></svg>` },
         { name: "Hexagon", sides: 6, svg: `<svg width="100" height="90" viewBox="0 0 110 100"><polygon points="55,8 95,29 95,71 55,92 15,71 15,29" fill="#a5f3fc" stroke="#0891b2" stroke-width="4"/></svg>` }
       ];
+      if (cls === 2 && Math.random() < 0.65) {
+        const solidQ = pick([
+          { q: "In the Garba Festival, a drum (dholak) and flute are similar to which 3D solid shape?", opts: ["Cylinder", "Cube", "Cone", "Sphere"], ans: "Cylinder", steps: ["A drum has 2 flat circular faces and 1 curved face."], tip: "Drum, chalk, water bottle = Cylinder!" },
+          { q: "A round earthen pot (matka) or a laddoo is similar to which 3D solid shape?", opts: ["Sphere", "Cone", "Cuboid", "Cylinder"], ans: "Sphere", steps: ["A sphere is completely round with 0 corners."], tip: "Ball, laddoo, matka = Sphere!" },
+          { q: "A shehnai or an ice-cream cone is similar to which 3D solid shape?", opts: ["Cone", "Cube", "Cylinder", "Sphere"], ans: "Cone", steps: ["A cone has 1 flat circular face and 1 pointed corner (vertex)."], tip: "Birthday cap, carrot, shehnai = Cone!" },
+          { q: "A harmonium, crayon box, or gift box is similar to which 3D solid shape?", opts: ["Cuboid", "Sphere", "Cone", "Cylinder"], ans: "Cuboid", steps: ["A cuboid has 6 rectangular flat faces."], tip: "Brick, harmonium, lunchbox = Cuboid!" },
+          { q: "A playing dice (ludo die) is an example of which 3D solid shape?", opts: ["Cube", "Cone", "Cylinder", "Sphere"], ans: "Cube", steps: ["All 6 faces of a cube are equal squares."], tip: "Dice and Rubik's cube = Cube!" },
+          { q: "Heena & Atif decorate a gift box (cuboid) by putting 1 star on each face. How many FACES does a cuboid have?", opts: ["6", "4", "8", "12"], ans: "6", steps: ["Top, bottom, front, back, left, and right = 6 faces."], tip: "Both Cube and Cuboid have 6 faces!" },
+          { q: "Heena puts a ribbon along every EDGE of the gift box (cuboid). How many EDGES does a cuboid have?", opts: ["12", "6", "8", "10"], ans: "12", steps: ["4 top edges + 4 bottom edges + 4 vertical edges = 12 edges."], tip: "Cube & Cuboid: 6 faces, 12 edges, 8 corners!" },
+          { q: "Atif puts a colourful pompom ball on each CORNER of the gift box (cuboid). How many CORNERS does it have?", opts: ["8", "6", "12", "4"], ans: "8", steps: ["4 corners on the top + 4 corners on the bottom = 8 corners."], tip: "Count 4 on top and 4 on bottom = 8 corners!" },
+          { q: "Which 3D solid shape has NO corners and NO flat faces?", opts: ["Sphere (Ball)", "Cube (Dice)", "Cone (Cap)", "Cuboid (Box)"], ans: "Sphere (Ball)", steps: ["A sphere only has 1 curved surface and 0 corners."], tip: "A ball rolls smoothly because it has no corners!" },
+          { q: "Which 3D solid shape has exactly ONE pointed corner?", opts: ["Cone", "Cube", "Cylinder", "Sphere"], ans: "Cone", steps: ["A cone tapers to 1 sharp point at the top."], tip: "Cone = 1 corner; Cylinder = 0 corners!" }
+        ]);
+        return {
+          topicLabel: "3D Shapes (NCERT Ch. 2)",
+          prompt: solidQ.q,
+          options: shuffle(solidQ.opts),
+          answer: solidQ.ans,
+          method: { title: "3D Solid Properties", steps: solidQ.steps, finalStep: `Answer: ${solidQ.ans}`, tip: solidQ.tip }
+        };
+      }
       if (cls <= 3) {
         const s = pick(shapes.slice(0, cls === 1 ? 4 : 6));
         return {
@@ -1791,6 +2187,24 @@
     }
 
     function genPatterns(cls) {
+      if (cls === 2 && Math.random() < 0.55) {
+        const pQ = pick([
+          { q: "Look at the green diagonal on the 100-chart: 1, 12, 23, 34, 45, ? What comes next?", opts: ["56", "55", "54", "65"], ans: "56", steps: ["Each step adds +11 (1 ten down and 1 one right).", "45 + 11 = 56."], tip: "Diagonal on a 100-chart adds +11 each time!" },
+          { q: "Jumpy the frog jumps BACKWARD: 40, 37, 34, 31, ? Where does Jumpy land next?", opts: ["28", "29", "27", "30"], ans: "28", steps: ["Each jump goes backward by −3.", "31 − 3 = 28."], tip: "Subtract 3 from the last number!" },
+          { q: "Jumpy jumps backward in fives: 70, 65, 60, 55, ? What comes next?", opts: ["50", "45", "52", "60"], ans: "50", steps: ["Each jump subtracts −5.", "55 − 5 = 50."], tip: "Counting back by 5s ends in 0 or 5!" },
+          { q: "If you start at 4 and skip-count in TWOS (4, 6, 8, 10...), will you EVER land on 17?", opts: ["No (17 is odd)", "Yes", "Only after 20", "Only if jumping twice"], ans: "No (17 is odd)", steps: ["Starting from even 4 and adding 2 always gives EVEN numbers.", "17 is an ODD number, so you skip right over it."], tip: "Even + 2 is always Even!" },
+          { q: "Which number is COMMON to skip-counting in TWOS (2,4,6...) and FIVES (5,10,15...)?", opts: ["10 (and 20, 30...)", "15", "8", "25"], ans: "10 (and 20, 30...)", steps: ["Skip in 2s: 2, 4, 6, 8, 10...", "Skip in 5s: 5, 10, 15... First match is 10!"], tip: "Numbers ending in 0 are in both 2s and 5s!" },
+          { q: "Growing Block Pattern (Ch. 3): 1, 3, 6, 10, ? (+2, +3, +4, +5)", opts: ["15", "13", "14", "16"], ans: "15", steps: ["Differences grow by 1 each time: +2, +3, +4, next is +5.", "10 + 5 = 15."], tip: "These are triangular staircase numbers!" },
+          { q: "Growing Block Pattern (Ch. 3): 5, 8, 11, ? (adds 3 blocks each step)", opts: ["14", "13", "15", "12"], ans: "14", steps: ["5 + 3 = 8, 8 + 3 = 11, 11 + 3 = 14."], tip: "Find how many blocks are added each step!" }
+        ]);
+        return {
+          topicLabel: "Patterns (NCERT Ch. 3)",
+          prompt: pQ.q,
+          options: shuffle(pQ.opts),
+          answer: pQ.ans,
+          method: { title: "Number Chart & Skip Patterns", steps: pQ.steps, finalStep: `Answer: ${pQ.ans}`, tip: pQ.tip }
+        };
+      }
       if (cls <= 3 && Math.random() < 0.5) {
         const shapes = [
           { type: "circle", color: "#ef4444", label: "Red Circle" },
@@ -1885,6 +2299,24 @@
           { q: "Fill in: A rabbit ___ long ears.", opts: ["has","have","are","am"], ans: "has", steps: ["Singular noun takes 'has'."], tip: "One thing → has." },
           { q: "Which word is a Verb? 'Aarav kicks the ball.'", opts: ["kicks","Aarav","ball","the"], ans: "kicks", steps: ["A verb is an action word."], tip: "'Kicks' is the action." }
         );
+        if (cls === 2) {
+          pool.push(
+            { q: "Choose 'a' or 'an' (Mridang): I saw ___ otter near the river.", opts: ["an","a","the","is"], ans: "an", steps: ["'Otter' starts with the vowel sound 'o'."], tip: "Mridang vowel 'o': an ox, an otter, an orange!" },
+            { q: "Choose 'a' or 'an' (Mridang): She bought ___ inkpot and ___ pen.", opts: ["an ... a","a ... an","an ... an","a ... a"], ans: "an ... a", steps: ["'Inkpot' begins with vowel 'i' → an; 'pen' begins with consonant 'p' → a."], tip: "an inch, an inkpot, an igloo!" },
+            { q: "Choose 'a' or 'an' (Mridang): The train has ___ engine.", opts: ["an","a","are","in"], ans: "an", steps: ["'Engine' starts with vowel sound 'e'."], tip: "an egg, an engine, an elephant!" },
+            { q: "Choose 'a' or 'an' (Mridang): The woodcutter carried ___ axe.", opts: ["an","a","is","on"], ans: "an", steps: ["'Axe' starts with vowel sound 'a'."], tip: "an ant, an axe, an apple!" },
+            { q: "Fill in 'ch' or 'sh' (Mridang): Today I have brought upma for lun___.", opts: ["ch (lunch)","sh (lunsh)","ck (lunck)","pl (lunpl)"], ans: "ch (lunch)", steps: ["'Lunch' ends with the 'ch' sound."], tip: "Mridang 'ch' words: lunch, chips, teacher, chart, chair!" },
+            { q: "Fill in 'ch' or 'sh' (Mridang): The sun is ___ining today and I am wearing ___orts.", opts: ["sh (shining, shorts)","ch (chining, chorts)","bl (blining, blorts)","pl (plining, plorts)"], ans: "sh (shining, shorts)", steps: ["'Shining' and 'shorts' begin with 'sh'."], tip: "Mridang 'sh' words: shining, shorts, shirt, shawl, shoes!" },
+            { q: "Which sound is COMMON to 'back, pack, pick, tick, pluck, duck, truck'?", opts: ["ck","sh","ch","bl"], ans: "ck", steps: ["Every single word ends with the 'ck' sound."], tip: "Unit 4 'A Show of Clouds' phonics pattern: -ck!" },
+            { q: "Which word starts with the 'bl' blend (Mridang)?", opts: ["blanket","plate","plant","plum"], ans: "blanket", steps: ["blue, black, blanket start with 'bl'."], tip: "bl = blue, black, blanket; pl = plum, plate, plant!" },
+            { q: "Which word starts with the 'pl' blend (Mridang)?", opts: ["plant","black","blue","blanket"], ans: "plant", steps: ["plum, plate, plant start with 'pl'."], tip: "Listen to the first two letters: p + l = pl!" },
+            { q: "Match the animal to its action (Mridang 'It is Fun'): The horse ___.", opts: ["trots","swims","flies","crawls"], ans: "trots", steps: ["In 'It is Fun', a horse trots, a lamb leaps, a frog hops."], tip: "Horse → trots; Lamb → leaps; Snake → crawls!" },
+            { q: "Match the animal to its action (Mridang): The snake ___.", opts: ["crawls","trots","flies","leaps"], ans: "crawls", steps: ["Snakes have no legs, so they crawl on the ground."], tip: "Snake crawls, Monkey swings!" },
+            { q: "Match the animal to its sound (Mridang 'My Name'): A bee ___.", opts: ["buzzes","roars","quacks","caws"], ans: "buzzes", steps: ["Crow caws, sparrow chirps, lion roars, cat meows, bee buzzes, duck quacks."], tip: "Buzzzz... like a bee!" },
+            { q: "Match the bird to its sound (Mridang): A sparrow ___.", opts: ["chirps","roars","meows","quacks"], ans: "chirps", steps: ["Sparrows make a 'chi-chi' chirping sound."], tip: "Sparrow chirps, Crow caws, Duck quacks!" },
+            { q: "What is the opposite of 'fat' (Mridang 'OUT! OUT!')?", opts: ["thin","big","open","up"], ans: "thin", steps: ["Opposites in Ch. 2: up-down, in-out, open-close, fat-thin, hot-cold, small-big."], tip: "Fat ↔ Thin!" }
+          );
+        }
       } else if (cls <= 4) {
         ENG_IRREG_PAST.forEach(function (p) {
           pool.push({ q: `Choose the past tense of '${p[0]}':`, opts: [p[1], p[0] + "ed", p[0] + "s", p[0] + "ing"], ans: p[1], steps: [`'${p[0]}' is an irregular verb: ${p[0]} → ${p[1]}.`], tip: "Irregular verbs don't just add -ed!" });
@@ -1946,7 +2378,16 @@
           { q: "Which punctuation ends a telling sentence?", opts: ["Full stop (.)","Question mark (?)","Comma (,)","Colon (:)"], ans: "Full stop (.)", steps: ["Statements end with a period (.)."], tip: "Telling sentence → ." },
           { q: "Which pronoun is ALWAYS written as a capital letter?", opts: ["I","he","she","we"], ans: "I", steps: ["The pronoun 'I' is always capitalized."], tip: "Always write capital 'I'!" },
           { q: "Which mark separates items in a list? 'apples___ bananas and grapes'", opts: ["Comma (,)","Full stop (.)","Question mark (?)","Exclamation (!)"], ans: "Comma (,)", steps: ["Commas separate list items."], tip: "Use commas between items." }
-        ];
+        ].concat(cls === 2 ? [
+          { q: "Join using 'and' (Mridang): 'I like to eat mangoes. I like to eat grapes.'", opts: ["I like to eat mangoes and grapes.","I like to eat mangoes grapes.","And I like to eat mangoes grapes.","I like mangoes to eat and grapes."], ans: "I like to eat mangoes and grapes.", steps: ["Combine the two fruits with 'and' so you don't repeat 'I like to eat'."], tip: "Use 'and' to join two similar ideas cleanly!" },
+          { q: "Join using 'and' (Mridang): 'The cat sat on the mat. The dog sat on the mat.'", opts: ["The cat and the dog sat on the mat.","The cat sat and the dog on the mat.","The cat the dog sat on and mat.","And the cat dog sat on the mat."], ans: "The cat and the dog sat on the mat.", steps: ["Join the two subjects ('The cat' and 'the dog') with 'and'."], tip: "Two subjects + 'and' + shared action!" },
+          { q: "Join using 'and' (Mridang): 'There are tables in my classroom. There are chairs in my classroom.'", opts: ["There are tables and chairs in my classroom.","There are tables chairs and in classroom.","Tables and chairs are there my classroom.","There tables and are chairs in classroom."], ans: "There are tables and chairs in my classroom.", steps: ["Combine 'tables' and 'chairs' using 'and'."], tip: "Keep the sentence short and natural!" },
+          { q: "Unscramble the jumbled letters (Mridang 'Between Home and School'): [ o h m e ]", opts: ["home","hemo","mhoe","ohem"], ans: "home", steps: ["Rearrange o, h, m, e to spell the place where you live."], tip: "h-o-m-e = home!" },
+          { q: "Unscramble the jumbled letters (Mridang): [ a n c a l ]", opts: ["canal","calna","nacal","lanac"], ans: "canal", steps: ["Ravi jumps over 'canals' on his way to school."], tip: "c-a-n-a-l = canal!" },
+          { q: "Unscramble the jumbled letters (Mridang): [ d a p y d ]", opts: ["paddy","daddy","daypd","padyd"], ans: "paddy", steps: ["Ravi passes through green 'paddy' fields."], tip: "p-a-d-d-y = paddy!" },
+          { q: "Unscramble the jumbled letters (Mridang): [ o n m g a ]", opts: ["mango","goman","magno","ngoma"], ans: "mango", steps: ["Ravi walks through a 'mango' grove."], tip: "m-a-n-g-o = mango!" },
+          { q: "In 'Song of I' (Mridang), why is 'I' special?", opts: ["'I' is both a letter and a word","'I' is only a number","'I' is always written in small letters","'I' is a punctuation mark"], ans: "'I' is both a letter and a word", steps: ["You use capital 'I' instead of your own name when talking about yourself."], tip: "'I' is both a letter and a word!" }
+        ] : []);
       }
       if (cls <= 5) {
         return [
@@ -2002,7 +2443,50 @@
             { q: "How many monkeys did Riya see?", opts: ["Two","Four","Six","One"], ans: "Two", steps: ["Line 2: 'two cheeky monkeys'."], tip: "Find the number." }
           ]
         }
-      ] : cls <= 5 ? [
+      ].concat(cls === 2 ? [
+        { passage: "My Bicycle (Mridang Unit 1): I have a red bicycle. I pedal and I ride. Trin... trin... trin... goes the bell. Makes my friends move aside. The seat is blue in colour, the tyres and pedals are black. To keep my bicycle moving, all I need is some air. I put on my little helmet, and go happily everywhere.",
+          qs: [
+            { q: "What colour is the child's bicycle in the poem?", opts: ["Red","Blue","Green","Yellow"], ans: "Red", steps: ["Line 1: 'I have a red bicycle.'"], tip: "The bicycle is red, and the seat is blue!" },
+            { q: "Which two parts of the bicycle are BLACK in colour?", opts: ["Tyres and pedals","Seat and bell","Handle and carrier","Helmet and seat"], ans: "Tyres and pedals", steps: ["'The tyres and pedals are black.'"], tip: "Check the second stanza!" },
+            { q: "What does the child need to keep the bicycle moving?", opts: ["Some air","Some water","Some petrol","Some milk"], ans: "Some air", steps: ["'All I need is some air.'"], tip: "Bicycle tyres need air!" },
+            { q: "What safety gear does the child put on while riding?", opts: ["A little helmet","Sunglasses","A raincoat","A scarf"], ans: "A little helmet", steps: ["'I put on my little helmet.'"], tip: "Always wear a helmet when cycling!" }
+          ]
+        },
+        { passage: "OUT! OUT! (Mridang Unit 1): Jeet and Babli were playing 'bat and ball' on a holiday. Babli hit the ball and it went into Mohit's locked garden. They could not find it, so Babli made a new ball by rolling rags, paper, and wool, and tying it with a string. When Jeet hit the new ball hard, it opened up in the air! Babli caught a piece of rag and shouted, 'OUT! OUT!'",
+          qs: [
+            { q: "Where did the first ball go when Babli hit it?", opts: ["Into Mohit's locked garden","Into a pond","Onto the school roof","Into a bus"], ans: "Into Mohit's locked garden", steps: ["The ball went into Mohit's garden, and his house was locked."], tip: "Scan for 'Mohit's garden'." },
+            { q: "What items did Babli use to make a new ball?", opts: ["Rags, paper, wool and string","Clay and stones","Leaves and mud","Plastic bottles"], ans: "Rags, paper, wool and string", steps: ["She rolled rags, paper, and wool and tied them with a string."], tip: "Creative reuse of household items!" },
+            { q: "Why did Babli shout 'OUT! OUT!'?", opts: ["She caught a piece of rag when the ball scattered","Jeet ran home","It started raining","Mohit opened his gate"], ans: "She caught a piece of rag when the ball scattered", steps: ["Jeet hit the rag ball hard; it opened in mid-air and Babli caught a rag!"], tip: "A funny cricket catch!" }
+          ]
+        },
+        { passage: "Seeing without Seeing (Mridang Unit 2): Little Onshangla told her mother Ava about a new boy in her class who wears black glasses and cannot see. Ava tied a scarf over Onshangla's eyes to play a game. By touching and smelling, Onshangla guessed a rose. By hearing 'Trin... Trin...', she guessed a small bell. By touching and tasting, she knew the glass held orange juice!",
+          qs: [
+            { q: "What does Onshangla call her mother?", opts: ["Ava","Amma","Aai","Baa"], ans: "Ava", steps: ["Onshangla calls her mother 'Ava'."], tip: "Check line 1 of the passage." },
+            { q: "How did Onshangla identify the ROSE with her eyes closed?", opts: ["By touching and smelling it","By tasting it","By shaking it","By dropping it"], ans: "By touching and smelling it", steps: ["She felt it was soft, then sniffed it to recognise a rose."], tip: "Touch + Smell!" },
+            { q: "What was inside the glass that Onshangla first thought was water?", opts: ["Orange juice","Cold milk","Lemonade","Hot tea"], ans: "Orange juice", steps: ["When she tasted it, she cried: 'It is not water, it is orange juice!'"], tip: "Taste helped her tell juice from water!" }
+          ]
+        },
+        { passage: "Between Home and School (Mridang Unit 3): Hello, I am Ravi. I study in Class 2. My friend and I go to school on foot. We pass through the paddy fields, the mango grove and then reach the main road. That is the shortest route we take to school. We jump over canals, climb trees, swing from branches, and watch garden lizards—yet we reach school on time!",
+          qs: [
+            { q: "How do Ravi and his friend go to school?", opts: ["On foot","By train","By boat","By aeroplane"], ans: "On foot", steps: ["'My friend and I go to school on foot.'"], tip: "They walk along the shortest route!" },
+            { q: "Which of these do Ravi and his friend NOT see on their way to school?", opts: ["A water park","Paddy fields","A mango grove","Garden lizards"], ans: "A water park", steps: ["They see paddy fields, mango grove, canals, trees, lizards, and main road."], tip: "Check the exact places Ravi mentions." },
+            { q: "Why do Ravi and his friend take that route through the fields?", opts: ["It is the shortest route to school","It has a shopping mall","It is the longest route","Cars are not allowed to stop"], ans: "It is the shortest route to school", steps: ["'That is the shortest route we take to school.'"], tip: "Shortest route helps them reach on time!" }
+          ]
+        },
+        { passage: "A Show of Clouds (Mridang Unit 4): As I lie on my back, looking up at the sky, I see a big white bear looking down at me. I see a ship sailing on a white sea. I see an elephant waving its trunk at me. Oh! It's fun to me, to see whatever I want to see.",
+          qs: [
+            { q: "Which two ANIMALS did the child imagine in the clouds?", opts: ["A white bear and an elephant","A tiger and a monkey","A horse and a frog","A cow and a dog"], ans: "A white bear and an elephant", steps: ["Stanza 1: big white bear; Stanza 3: an elephant waving its trunk."], tip: "Bear + Elephant!" },
+            { q: "What did the child see sailing on a 'white sea' in the sky?", opts: ["A ship","A train","A bicycle","A kite"], ans: "A ship", steps: ["Stanza 2: 'I see a ship sailing on a white sea.'"], tip: "Clouds look like a white sea!" }
+          ]
+        },
+        { passage: "My Name (Mridang Unit 4): A little fly forgot his name! First he asked an ant, who told him to ask the tree. The tree sent him to the cow sleeping in its shade. The cow sent him to the grass it eats, and the grass sent him to the fallen leaves. Just as a leaf was about to answer, the wind blew and the leaf began to fly! Seeing this, he shouted happily, 'My name is Fly!'",
+          qs: [
+            { q: "Who forgot his name in the story?", opts: ["A little fly","A little ant","A brown cow","A green leaf"], ans: "A little fly", steps: ["Line 1: 'A little fly forgot his name!'"], tip: "Check the opening sentence." },
+            { q: "How did the little fly finally remember his name?", opts: ["He saw a leaf begin to fly in the wind","The ant wrote it down","The cow told him","He read a book"], ans: "He saw a leaf begin to fly in the wind", steps: ["The wind blew, the leaf began to fly, and that word reminded him: 'Fly!'"], tip: "Seeing the leaf 'fly' triggered his memory!" },
+            { q: "Where was the cow sleeping?", opts: ["In the shade of the tree","Inside a barn","Near a pond","On a roof"], ans: "In the shade of the tree", steps: ["The tree said: 'ask the cow sleeping in my shade.'"], tip: "Trees give cool shade!" }
+          ]
+        }
+      ] : []) : cls <= 5 ? [
         { passage: "Honeybees live in large colonies inside hives. Worker bees collect sweet nectar from flowers to make golden honey. By carrying pollen between flowers, bees help fruits and vegetables grow.",
           qs: [
             { q: "What do worker bees collect from flowers?", opts: ["Sweet nectar","Rainwater","Dry leaves","Tree bark"], ans: "Sweet nectar", steps: ["Line 2: 'collect sweet nectar'."], tip: "Scan for 'collect'." },
@@ -2081,7 +2565,11 @@
           { q: "Arrange: [ birds / in / fly / sky / the ]", opts: ["Birds fly in the sky.","Sky fly in the birds.","Fly birds the in sky.","In sky the fly birds."], ans: "Birds fly in the sky.", steps: ["Birds + fly + in the sky."], tip: "Subject first." },
           { q: "Arrange: [ is / My / friend / best / Riya ]", opts: ["Riya is my best friend.","Best friend is my Riya.","My is Riya best friend.","Friend best my is Riya."], ans: "Riya is my best friend.", steps: ["Riya + is + my best friend."], tip: "Start with the name." },
           { q: "Arrange: [ reads / He / a / book / story ]", opts: ["He reads a story book.","He a story book reads.","Reads he a story book.","A story book reads he."], ans: "He reads a story book.", steps: ["He + reads + a story book."], tip: "Subject + Verb + Object." }
-        ];
+        ].concat(cls === 2 ? [
+          { q: "Story Order (Mridang 'OUT! OUT!'): 1. Jeet got ready to throw. 2. Jeet threw the ball. 3. Babli hit the ball. 4. The ball went into Mohit's garden. Which happened LAST?", opts: ["They lost the ball and the game stopped","Jeet got ready to throw","Babli hit the ball","Jeet threw the ball"], ans: "They lost the ball and the game stopped", steps: ["Ready → Threw → Hit → Went into Mohit's locked garden → Lost the ball!"], tip: "Follow the events in time order!" },
+          { q: "Chain Order (Mridang 'My Name'): Who did the little fly ask in the exact order?", opts: ["Ant → Tree → Cow → Grass → Leaf","Leaf → Grass → Cow → Tree → Ant","Cow → Ant → Tree → Leaf → Grass","Tree → Cow → Ant → Grass → Leaf"], ans: "Ant → Tree → Cow → Grass → Leaf", steps: ["Ant climbs Tree → Cow sleeps under Tree → Cow eats Grass → Leaf falls on Grass!"], tip: "Each one sends the fly to the next connected thing!" },
+          { q: "Nested Order (Mridang 'This is My Town'): From BIGGEST to SMALLEST:", opts: ["Town → Street → House → Room → Bed → Basket → Flowers","Flowers → Basket → Bed → Room → House → Street → Town","House → Town → Street → Room → Bed","Street → Town → Room → House → Flowers"], ans: "Town → Street → House → Room → Bed → Basket → Flowers", steps: ["In my town → streets → houses → rooms → bed → basket → flowers!"], tip: "Each item sits inside the one before it!" }
+        ] : []);
       }
       return [
         { q: "Order: P: Finally, we ate the cake. Q: First, we mixed flour and milk. R: Then, we baked it. S: Next, we poured the batter.", opts: ["Q → S → R → P","P → Q → R → S","Q → R → S → P","S → Q → R → P"], ans: "Q → S → R → P", steps: ["First (Q) → Next (S) → Then (R) → Finally (P)."], tip: "Follow sequence words!" },
@@ -2095,9 +2583,33 @@
       ];
     }
 
+    function buildMridangBookPool() {
+      return [
+        // Unit 1: My Bicycle & OUT! OUT!
+        { q: "In the poem 'My Bicycle', what sound does the bicycle bell make?", opts: ["Trin... trin... trin...","Honk... honk...","Choo... choo...","Beep... beep..."], ans: "Trin... trin... trin...", steps: ["Line 3: 'Trin... trin... trin... goes the bell.'"], tip: "The bell warns friends to move aside!" },
+        { q: "Which of these is NOT a part of a bicycle (Mridang p. 5)?", opts: ["Wing","Pedal","Carrier","Brake"], ans: "Wing", steps: ["Bicycle parts: seat, pedal, wheel, bell, handle, carrier, brake."], tip: "Aeroplanes have wings, bicycles don't!" },
+        { q: "In 'My Bicycle', why is a wheelchair mentioned in 'Let us speak'?", opts: ["Wheels help senior citizens, injured and differently-abled people move","Wheelchairs fly in the air","Wheelchairs are only for racing","Wheelchairs have no wheels"], ans: "Wheels help senior citizens, injured and differently-abled people move", steps: ["Wheels aid in movement for everyone."], tip: "Be kind and sensitive to everyone's needs!" },
+        { q: "TRUE or FALSE (Mridang 'My Bicycle'): 'The child has a blue bicycle.'", opts: ["False (It is a RED bicycle)","True","Only the wheels are blue","It is a green bicycle"], ans: "False (It is a RED bicycle)", steps: ["The bicycle is RED; only the seat is blue!"], tip: "Read colours carefully: Red bicycle, blue seat, black tyres & pedals." },
+        { q: "In 'OUT! OUT!', which TWO games did Jeet and Babli play BEFORE 'bat and ball'?", opts: ["Skipping the rope and hide-and-seek","Football and chess","Swimming and skating","Ludo and carrom"], ans: "Skipping the rope and hide-and-seek", steps: ["'Both of them skipped the rope. They played hide and seek.'"], tip: "Check the opening paragraph of 'OUT! OUT!'." },
+        // Unit 2: It is Fun & Seeing without Seeing
+        { q: "In the poem 'It is Fun', which animal does the child want to LEAP like?", opts: ["A lamb","A fish","A bird","A frog"], ans: "A lamb", steps: ["'To leap like a lamb, to climb like a cat, to hop like a frog.'"], tip: "Leap → Lamb; Hop → Frog; Climb → Cat!" },
+        { q: "In 'Seeing without Seeing', which habit is GOOD for our eyes?", opts: ["Read in good light and eat carrots","Stare directly at the sun","Sit very close to the TV","Play on a mobile phone for a very long time"], ans: "Read in good light and eat carrots", steps: ["Good habits: sit straight, read in good light, eat carrots & vegetables, splash water on eyelids."], tip: "Protect your eyes every day!" },
+        { q: "In 'Seeing without Seeing', which habit is BAD for our eyes?", opts: ["Staring at the sun","Sitting straight while reading","Eating carrots and green vegetables","Closing eyes and splashing cool water"], ans: "Staring at the sun", steps: ["Bright sunlight can harm our eyes—never stare at the sun!"], tip: "Good light = Yes; Staring at the sun = No!" },
+        // Unit 3: Come Back Soon, Between Home and School, This is My Town
+        { q: "In 'Come Back Soon', which vehicle does the poet suggest taking to the MOON?", opts: ["A rocket","A taxi","A boat","A train"], ans: "A rocket", steps: ["'Take a rocket to the moon, but be sure to come back soon.'"], tip: "Rockets travel into space!" },
+        { q: "Sort the transport (Mridang 'Come Back Soon'): Which of these travels on WATER?", opts: ["Yacht and raft","Helicopter and aeroplane","Tractor and jeep","Truck and cart"], ans: "Yacht and raft", steps: ["Water transport: boat, ship, yacht, raft."], tip: "Land = bus/tractor/jeep; Air = plane/helicopter; Water = boat/ship/yacht/raft!" },
+        { q: "Sort the transport (Mridang): Which of these travels in the AIR?", opts: ["Helicopter","Yacht","Cart","Tractor"], ans: "Helicopter", steps: ["Aeroplanes and helicopters fly in the air."], tip: "Air transport has wings or rotors!" },
+        { q: "In 'This is My Town', what is inside the basket on the bed?", opts: ["Some flowers","Some books","Some apples","Some toys"], ans: "Some flowers", steps: ["'On the bed, there is a basket. In the basket, there are some flowers.'"], tip: "Flowers → Basket → Bed → Room → House → Street → Town!" },
+        // Unit 4: A Show of Clouds & My Name
+        { q: "Which of these do we see in the sky ONLY AT NIGHT (Mridang 'A Show of Clouds')?", opts: ["Twinkling stars and Moon","Bright Sun","Rainbow at noon","Blue daytime clouds"], ans: "Twinkling stars and Moon", steps: ["Day sky: Sun, clouds, birds; Night sky: Moon and stars."], tip: "Compare the Day vs Night picture on p. 58!" },
+        { q: "Which pair of words in Mridang (p. 50) sounds almost alike except for ONE vowel?", opts: ["fan — fin","cat — dog","sun — moon","book — chair"], ans: "fan — fin", steps: ["Mridang minimal pairs: fan/fin, wall/well, house/mouse, lane/line."], tip: "Listen closely to middle vowel sounds!" }
+      ];
+    }
+
     function genEnglish(cls, subTopic) {
       let pool = [], label = "English", mTitle = "English Strategy";
-      if (subTopic === "eng_grammar") { pool = buildEnglishGrammarPool(cls); label = "English Grammar"; mTitle = "Grammar Rule"; }
+      if (subTopic === "eng_mridang") { pool = buildMridangBookPool(); label = "Mridang Book Quiz"; mTitle = "NCERT Mridang Concept"; }
+      else if (subTopic === "eng_grammar") { pool = buildEnglishGrammarPool(cls); label = "English Grammar"; mTitle = "Grammar Rule"; }
       else if (subTopic === "eng_writing") { pool = buildEnglishWritingPool(cls); label = "Writing Skills"; mTitle = "CBSE Writing Format"; }
       else if (subTopic === "eng_passage") { pool = buildEnglishPassagePool(cls); label = "Unseen Passage"; mTitle = "Comprehension Strategy"; }
       else { pool = buildEnglishSequencePool(cls); label = "Sentence Sequencing"; mTitle = "Logical Ordering"; }
@@ -2848,6 +3360,22 @@
 
     function genPuzzleLogic(cls) {
       if (cls <= 2) {
+        if (cls === 2 && Math.random() < 0.48) {
+          const tbPuz = pick([
+            { q: "A tailor wants to cut a 6-metre long cloth into 1-metre pieces. How many CUTS does he need to make?", opts: ["5 cuts", "6 cuts", "4 cuts", "7 cuts"], ans: "5 cuts", steps: ["Each cut creates 1 piece, and the 5th cut leaves the 6th piece already separated!"], tip: "Always 1 fewer cut than the number of pieces!" },
+            { q: "I think of a number and DOUBLE it. If my answer is 18, what was my starting number?", opts: ["9", "8", "10", "36"], ans: "9", steps: ["Find half of 18: 9 + 9 = 18."], tip: "To undo doubling, split into two equal halves!" },
+            { q: "Who am I? I am in a bicycle, a car, and a bus. They can't move if I am flat. What is my shape?", opts: ["Circle (Wheel)", "Square", "Triangle", "Rectangle"], ans: "Circle (Wheel)", steps: ["Wheels are round circles so they can roll smoothly."], tip: "Flat tyre = Wheel = Circle!" },
+            { q: "Think of a number, add 8, minus half? Wait—try this NCERT trick: Think of 6, double it (12), add 8 (20), take half (10), subtract your starting number (6). What do you ALWAYS get?", opts: ["4", "6", "8", "2"], ans: "4", steps: ["10 − 6 = 4! Half of the 8 you added is always 4."], tip: "Try it with any number—the magic answer is always 4!" },
+            { q: "In an Addition Pyramid, bottom row is [5, 3, 6]. Middle row is [5+3 = 8, 3+6 = 9]. What number goes at the TOP?", opts: ["17", "14", "16", "15"], ans: "17", steps: ["Add the two middle numbers: 8 + 9 = 17."], tip: "Each block equals the sum of the two blocks below it!" }
+          ]);
+          return {
+            topicLabel: "Brain Teaser (NCERT Ch. 11)",
+            prompt: tbPuz.q,
+            options: shuffle(tbPuz.opts),
+            answer: tbPuz.ans,
+            method: { title: "NCERT Puzzle Logic", steps: tbPuz.steps, finalStep: `Answer: ${tbPuz.ans}`, tip: tbPuz.tip }
+          };
+        }
         if (Math.random() < 0.5) {
           const isTri = Math.random() < 0.5;
           return {
@@ -2933,10 +3461,11 @@
 
     /* Master Dispatcher + Pool Size Helper */
     function getTopicBadgeText(cls, topicId) {
-      const dynamicIds = ["addition","subtraction","multiplication","division","tables","fractions","integers","exponents","algebra","shapes","measurements","patterns","puz_grid","puz_code","puz_odd","puz_logic","puz_mix","mega_all"];
+      const dynamicIds = ["place_value","data_handling","addition","subtraction","multiplication","division","tables","fractions","integers","exponents","algebra","shapes","measurements","patterns","puz_grid","puz_code","puz_odd","puz_logic","puz_mix","mega_all"];
       if (dynamicIds.indexOf(topicId) !== -1) return "∞ Dynamic";
       let pool = [];
-      if (topicId === "eng_grammar") pool = buildEnglishGrammarPool(cls);
+      if (topicId === "eng_mridang") pool = buildMridangBookPool();
+      else if (topicId === "eng_grammar") pool = buildEnglishGrammarPool(cls);
       else if (topicId === "eng_writing") pool = buildEnglishWritingPool(cls);
       else if (topicId === "eng_passage") pool = buildEnglishPassagePool(cls);
       else if (topicId === "eng_sequence") pool = buildEnglishSequencePool(cls);
@@ -2951,6 +3480,8 @@
 
     function generateQuestionForTopic(cls, topic) {
       const dk = `c${cls}_${topic}`;
+      if (topic === "place_value") return NoRepeatEngine.generateUniqueProcedural(dk, function () { return genPlaceValue(cls); });
+      if (topic === "data_handling") return NoRepeatEngine.generateUniqueProcedural(dk, function () { return genDataHandling(cls); });
       if (topic === "addition") return NoRepeatEngine.generateUniqueProcedural(dk, function () { return genAddition(cls); });
       if (topic === "subtraction") return NoRepeatEngine.generateUniqueProcedural(dk, function () { return genSubtraction(cls); });
       if (topic === "multiplication") return NoRepeatEngine.generateUniqueProcedural(dk, function () { return genMultiplication(cls); });
@@ -2972,7 +3503,7 @@
 
       const validMaths = CBSE_SYLLABUS[cls].mathsTopics.map(function (t) { return t.id; });
       const validSST = cls >= 6 ? ["sst_history","sst_geo","sst_civics"] : ["sst_all"];
-      const validAll = validMaths.concat(validSST, ["puz_grid","puz_code","puz_odd","puz_logic","eng_grammar","eng_writing","eng_passage","eng_sequence","evs_all","hin_vyakaran","hin_gadyansh","hin_lekhan","mar_vyakaran","mar_utara","mar_lekhan"]);
+      const validAll = validMaths.concat(validSST, cls === 2 ? ["eng_mridang"] : [], ["puz_grid","puz_code","puz_odd","puz_logic","eng_grammar","eng_writing","eng_passage","eng_sequence","evs_all","hin_vyakaran","hin_gadyansh","hin_lekhan","mar_vyakaran","mar_utara","mar_lekhan"]);
       return generateQuestionForTopic(cls, pick(validAll));
     }
 
