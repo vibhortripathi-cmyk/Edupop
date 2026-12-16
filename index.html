@@ -583,9 +583,14 @@ Edupop
 <!-- Main Content -->
 <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
 
-<!-- Static Preview Warning (Automatically hidden the instant JavaScript runs) -->
-<div id="static-viewer-banner" class="mb-4 rounded-2xl bg-amber-100 border-2 border-amber-500 p-4 text-amber-900 text-xs sm:text-sm font-bold shadow-md">
-⚠️ <strong>Static Preview Mode:</strong> Your phone's built-in file viewer has JavaScript turned off, so buttons will not respond here. Tap <strong>⋮ (Menu) → Open with Chrome / Safari</strong> or upload as <code>index.html</code> to GitHub Pages to run interactively!
+<!-- Static Preview Warning (Automatically hidden the instant JavaScript runs in Chrome/Safari/GitHub Pages) -->
+<div id="static-viewer-banner" class="mb-4 rounded-2xl bg-amber-100 border-2 border-amber-500 p-4 text-amber-900 text-xs sm:text-sm font-bold shadow-md space-y-1.5">
+<div>⚠️ <strong>Static Preview Only (JavaScript Disabled by Viewer):</strong></div>
+<div class="font-medium leading-relaxed">
+This in-app file viewer blocks JavaScript, so buttons will not respond here. To run the interactive app on your phone:<br/>
+1. Open the <strong>Chrome</strong> app directly and type <code class="bg-white px-1.5 py-0.5 rounded border border-amber-300">file:///sdcard/Download/edupop-index-v14.html</code> (or in <strong>Files → Downloads</strong>, long-press the file → <strong>⋮ → Open with → Chrome</strong>).<br/>
+2. Or upload this file as <code>index.html</code> to your GitHub repo (<code>edupop.pages.dev</code>).
+</div>
 </div>
 
 <!-- ==================== VIEW 1: HOME / SETUP ==================== -->
@@ -1250,6 +1255,13 @@ Edupop • CBSE / NCERT Class 1 to Class 8 Interactive Learning Arena • Zero-R
 <!-- ==================== JAVASCRIPT ==================== -->
 <script>
 "use strict";
+window.onerror = function (msg, url, line) {
+  var b = document.getElementById("static-viewer-banner");
+  if (b) {
+    b.style.display = "block";
+    b.innerHTML = "⚠️ <strong>Script Error (Line " + line + "):</strong> " + String(msg);
+  }
+};
 
 /* =========================================================================
 1. STATE & PERSISTENCE
