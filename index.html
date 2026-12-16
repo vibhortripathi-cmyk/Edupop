@@ -583,6 +583,11 @@ Edupop
 <!-- Main Content -->
 <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
 
+<!-- Static Preview Warning (Automatically hidden the instant JavaScript runs) -->
+<div id="static-viewer-banner" class="mb-4 rounded-2xl bg-amber-100 border-2 border-amber-500 p-4 text-amber-900 text-xs sm:text-sm font-bold shadow-md">
+⚠️ <strong>Static Preview Mode:</strong> Your phone's built-in file viewer has JavaScript turned off, so buttons will not respond here. Tap <strong>⋮ (Menu) → Open with Chrome / Safari</strong> or upload as <code>index.html</code> to GitHub Pages to run interactively!
+</div>
+
 <!-- ==================== VIEW 1: HOME / SETUP ==================== -->
 <section id="view-home" class="space-y-6 animate-pop">
 
@@ -607,6 +612,28 @@ Select your class to unlock its exact CBSE syllabus across Maths, Social Science
 </div>
 <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10"></div>
 <div class="absolute right-20 -bottom-12 w-28 h-28 rounded-full bg-white/10"></div>
+</div>
+
+<!-- NEW: School White-Label & Student Scorecard Quick Bar -->
+<div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-indigo-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl shrink-0">🏫</div>
+<div class="min-w-0">
+<div class="text-xs font-bold uppercase tracking-wider text-indigo-600">School White-Label &amp; Report Cards</div>
+<p class="text-xs sm:text-sm text-slate-600 font-medium">Brand this app with your school logo &amp; generate printable/WhatsApp student scorecards.</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2 shrink-0">
+<button id="btn-home-school-brand" type="button" class="btn-3d px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm">
+🏫 Brand School
+</button>
+<button id="btn-home-demo-school" type="button" class="btn-3d px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold text-xs">
+✨ Demo School
+</button>
+<button id="btn-home-sample-scorecard" type="button" class="btn-3d px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm">
+📋 Sample Scorecard
+</button>
+</div>
 </div>
 
 <!-- STEP 1: Class 1 to Class 8 (Pre-rendered directly in HTML) -->
@@ -6890,14 +6917,18 @@ showToast("Scorecard copied! Ready to paste in WhatsApp.");
 /* =========================================================================
 13. EVENT LISTENERS & INITIALIZATION
 ========================================================================= */
-document.addEventListener("DOMContentLoaded", function () {
-loadState();
-loadSchoolAndStudent();
-applySchoolBranding();
-NoRepeatEngine.load();
-updateNavStats();
-updateClassUI();
-updateModeToggles();
+function bootEdupop() {
+try {
+var warnBanner = document.getElementById("static-viewer-banner");
+if (warnBanner) warnBanner.style.display = "none";
+} catch (e) {}
+try { loadState(); } catch (e) {}
+try { loadSchoolAndStudent(); } catch (e) {}
+try { applySchoolBranding(); } catch (e) {}
+try { NoRepeatEngine.load(); } catch (e) {}
+try { updateNavStats(); } catch (e) {}
+try { updateClassUI(); } catch (e) {}
+try { updateModeToggles(); } catch (e) {}
 
 document.getElementById("class-grid").addEventListener("click", function (e) {
 const btn = e.target.closest("[data-class]");
@@ -7111,13 +7142,48 @@ saveStudentProfile();
 document.getElementById("btn-share-scorecard").addEventListener("click", shareOrDownloadScorecardPNG);
 document.getElementById("btn-print-scorecard").addEventListener("click", function () { SFX.click(); window.print(); });
 document.getElementById("btn-copy-whatsapp").addEventListener("click", copyWhatsAppReport);
+
+// Home Screen Quick Buttons for School Branding & Sample Scorecard
+var btnHomeBrand = document.getElementById("btn-home-school-brand");
+if (btnHomeBrand) btnHomeBrand.addEventListener("click", openSchoolModal);
+
+var btnHomeDemo = document.getElementById("btn-home-demo-school");
+if (btnHomeDemo) btnHomeDemo.addEventListener("click", function () {
+SFX.click();
+schoolConfig.schoolName = "Delhi Public School";
+schoolConfig.city = "Navi Mumbai";
+schoolConfig.tagline = "Service Before Self • CBSE Affiliated";
+schoolConfig.emblem = "🎓";
+schoolConfig.logoDataUrl = "";
+schoolConfig.theme = "emerald";
+saveSchoolConfig();
+applySchoolBranding();
+showToast("Demo school branding applied! Click 'Brand School' to customize.");
 });
+
+var btnHomeSampleCard = document.getElementById("btn-home-sample-scorecard");
+if (btnHomeSampleCard) btnHomeSampleCard.addEventListener("click", function () {
+SFX.click();
+if (!studentProfile.name) {
+studentProfile.name = "Aarav Sharma";
+studentProfile.roll = "Roll 14 • Sec B";
+saveStudentProfile();
+}
+finishGame("🌟 Sample Scorecard Preview", "Preview how student certificates look for parents & teachers!", "9/10", "90%", 0, true);
+});
+}
+
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", bootEdupop);
+} else {
+bootEdupop();
+}
 </script>
 <!-- PWA Service Worker Registration -->
 <script>
-if ("serviceWorker" in navigator) {
-window.addEventListener("load", () => {
-navigator.serviceWorker.register("./sw.js");
+if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.protocol === "http:")) {
+window.addEventListener("load", function () {
+navigator.serviceWorker.register("./sw.js").catch(function () {});
 });
 }
 </script>
