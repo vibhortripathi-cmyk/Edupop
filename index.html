@@ -5653,9 +5653,8 @@
 
       gridEl.innerHTML = activeSubj.topics.map(function (t) {
         const active = t.id === appState.selectedTopic;
-        const badge = getTopicBadgeText(appState.selectedClass, t.id);
         const cls = active ? "border-purple-500 bg-purple-50 text-purple-900 ring-2 ring-purple-200" : "border-slate-200 bg-white hover:border-purple-300 text-slate-700";
-        return `<button type="button" data-topic="${t.id}" class="topic-card btn-3d p-3.5 rounded-2xl border-2 flex items-center justify-between gap-2 text-left transition-all ${cls}"><div class="flex items-center gap-3 min-w-0"><span class="text-2xl shrink-0">${t.icon}</span><div class="min-w-0"><div class="font-bold text-sm leading-tight truncate">${t.label}</div><div class="text-[11px] text-slate-500 font-medium truncate mt-0.5">${t.sub || ""}</div></div></div><span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100/80 text-indigo-700">${badge}</span></button>`;
+        return `<button type="button" data-topic="${t.id}" class="topic-card btn-3d p-3.5 rounded-2xl border-2 flex items-center justify-between gap-2 text-left transition-all ${cls}"><div class="flex items-center gap-3 min-w-0"><span class="text-2xl shrink-0">${t.icon}</span><div class="min-w-0"><div class="font-bold text-sm leading-tight truncate">${t.label}</div><div class="text-[11px] text-slate-500 font-medium truncate mt-0.5">${t.sub || ""}</div></div></div></button>`;
       }).join("");
 
       const activeTopicObj = activeSubj.topics.find(function (t) { return t.id === appState.selectedTopic; });
