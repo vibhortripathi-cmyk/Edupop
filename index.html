@@ -1031,7 +1031,7 @@
        1. STATE & PERSISTENCE
        ========================================================================= */
     const STORAGE_KEY = "edupop_cbse_v5";
-    const SESSION_SEEN_KEY = "edupop_seen_v11";
+    const SESSION_SEEN_KEY = "edupop_seen_v12";
 
     const appState = {
       selectedClass: 1,
@@ -3620,15 +3620,28 @@
       ];
     }
 
+    function getExpandedEnglishPool(cls, subTopic) {
+      return getCachedPool(`c${cls}_${subTopic}`, function () {
+        if (subTopic === "eng_mridang") return expandBookQuiz100(2, buildMridangBookPool());
+        if (subTopic === "eng_santoor") return expandBookQuiz100(3, buildSantoorBookPool());
+        if (subTopic === "eng_book") return expandBookQuiz100(cls, buildNCERTBookPool(cls));
+        if (subTopic === "eng_grammar") return expandEnglishGrammar100(cls, buildEnglishGrammarPool(cls));
+        if (subTopic === "eng_writing") return expandEnglishWriting100(cls, buildEnglishWritingPool(cls));
+        if (subTopic === "eng_passage") return dedupePool(buildEnglishPassagePool(cls).concat(buildExtraPassageQuestions100()));
+        return dedupePool(buildEnglishSequencePool(cls).concat(cls <= 3 ? buildJumblePool100() : buildPQRSPool100()));
+      });
+    }
+
     function genEnglish(cls, subTopic) {
-      let pool = [], label = "English", mTitle = "English Strategy";
-      if (subTopic === "eng_mridang") { pool = buildMridangBookPool(); label = "Mridang Book Quiz"; mTitle = "NCERT Mridang Concept"; }
-      else if (subTopic === "eng_santoor") { pool = buildSantoorBookPool(); label = "Santoor Book Quiz"; mTitle = "NCERT Santoor Concept"; }
-      else if (subTopic === "eng_book") { pool = buildNCERTBookPool(cls); label = `Class ${cls} NCERT Book Quiz`; mTitle = "NCERT Chapter Concept"; }
-      else if (subTopic === "eng_grammar") { pool = buildEnglishGrammarPool(cls); label = "English Grammar"; mTitle = "Grammar Rule"; }
-      else if (subTopic === "eng_writing") { pool = buildEnglishWritingPool(cls); label = "Writing Skills"; mTitle = "CBSE Writing Format"; }
-      else if (subTopic === "eng_passage") { pool = buildEnglishPassagePool(cls); label = "Unseen Passage"; mTitle = "Comprehension Strategy"; }
-      else { pool = buildEnglishSequencePool(cls); label = "Sentence Sequencing"; mTitle = "Logical Ordering"; }
+      let label = "English", mTitle = "English Strategy";
+      if (subTopic === "eng_mridang") { label = "Mridang Book Quiz"; mTitle = "NCERT Mridang Concept"; }
+      else if (subTopic === "eng_santoor") { label = "Santoor Book Quiz"; mTitle = "NCERT Santoor Concept"; }
+      else if (subTopic === "eng_book") { label = `Class ${cls} NCERT Book Quiz`; mTitle = "NCERT Chapter Concept"; }
+      else if (subTopic === "eng_grammar") { label = "English Grammar"; mTitle = "Grammar Rule"; }
+      else if (subTopic === "eng_writing") { label = "Writing Skills"; mTitle = "CBSE Writing Format"; }
+      else if (subTopic === "eng_passage") { label = "Unseen Passage"; mTitle = "Comprehension Strategy"; }
+      else { label = "Sentence Sequencing"; mTitle = "Logical Ordering"; }
+      const pool = getExpandedEnglishPool(cls, subTopic);
       const it = NoRepeatEngine.drawFromPool(`c${cls}_${subTopic}`, pool);
       return {
         topicLabel: label,
@@ -3840,7 +3853,9 @@
     }
 
     function getFullEVSPool(cls) {
-      return buildEVSSciencePool(cls).concat(buildExtraEVSSciencePool(cls));
+      return getCachedPool(`c${cls}_evs`, function () {
+        return buildExpandedEVSScience(cls, buildEVSSciencePool(cls).concat(buildExtraEVSSciencePool(cls)));
+      });
     }
 
     function genEVS(cls) {
@@ -4040,8 +4055,14 @@
       return hist.concat(geo, civ);
     }
 
+    function getExpandedSSTPool(cls, subTopic) {
+      return getCachedPool(`c${cls}_${subTopic}`, function () {
+        return buildExpandedSST(cls, subTopic, buildSSTPool(cls, subTopic));
+      });
+    }
+
     function genSST(cls, subTopic) {
-      const pool = buildSSTPool(cls, subTopic);
+      const pool = getExpandedSSTPool(cls, subTopic);
       const it = NoRepeatEngine.drawFromPool(`c${cls}_${subTopic}`, pool);
       const labelMap = { sst_history: "History (CBSE)", sst_geo: "Geography (CBSE)", sst_civics: "Civics (CBSE)", sst_all: cls >= 6 ? `Class ${cls} Social Science` : (cls <= 2 ? "India & GK" : "Social Studies") };
       return {
@@ -4171,8 +4192,14 @@
       return pool;
     }
 
+    function getExpandedHindiPool(cls, subTopic) {
+      return getCachedPool(`c${cls}_${subTopic}`, function () {
+        return expandHindi100(cls, subTopic, buildHindiPool(cls, subTopic));
+      });
+    }
+
     function genHindi(cls, subTopic) {
-      const pool = buildHindiPool(cls, subTopic);
+      const pool = getExpandedHindiPool(cls, subTopic);
       const it = NoRepeatEngine.drawFromPool(`c${cls}_${subTopic}`, pool);
       return {
         topicLabel: "हिन्दी (CBSE)",
@@ -4272,8 +4299,14 @@
       return pool;
     }
 
+    function getExpandedMarathiPool(cls, subTopic) {
+      return getCachedPool(`c${cls}_${subTopic}`, function () {
+        return expandMarathi100(cls, subTopic, buildMarathiPool(cls, subTopic));
+      });
+    }
+
     function genMarathi(cls, subTopic) {
-      const pool = buildMarathiPool(cls, subTopic);
+      const pool = getExpandedMarathiPool(cls, subTopic);
       const it = NoRepeatEngine.drawFromPool(`c${cls}_${subTopic}`, pool);
       return {
         topicLabel: "मराठी (CBSE)",
@@ -4574,22 +4607,955 @@
       return genPuzzle(cls, pick(["puz_grid","puz_code","puz_odd","puz_logic"]));
     }
 
+
+    /* =========================================================================
+       9C. 100+ QUESTION BANK EXPANSION ENGINE (ZERO-REPEAT ACROSS ALL TOPICS)
+       ========================================================================= */
+    const POOL_CACHE = {};
+
+    function dedupePool(arr) {
+      const seen = new Set();
+      const out = [];
+      for (let i = 0; i < arr.length; i++) {
+        const it = arr[i];
+        const key = (it.q || it.prompt || "") + "||" + (it.ans || it.answer || "");
+        if (!seen.has(key) && it.opts && it.opts.length >= 4) {
+          seen.add(key);
+          out.push(it);
+        }
+      }
+      return out;
+    }
+
+    function pick3Wrong(allVals, correctVal) {
+      const uniq = [];
+      for (let i = 0; i < allVals.length; i++) {
+        const v = allVals[i];
+        if (v !== correctVal && uniq.indexOf(v) === -1) uniq.push(v);
+      }
+      // Deterministic spread pick based on correctVal hash so pools stay stable & fast
+      let h = 0;
+      for (let i = 0; i < correctVal.length; i++) h = (h * 31 + correctVal.charCodeAt(i)) >>> 0;
+      const res = [];
+      for (let k = 0; k < 3 && uniq.length > 0; k++) {
+        const idx = (h + k * 7) % uniq.length;
+        res.push(uniq.splice(idx, 1)[0]);
+      }
+      return res;
+    }
+
+    function pairsToMCQs(pairs, qFn, stepFn, tipText) {
+      const allVals = pairs.map(function (p) { return p[1]; });
+      return pairs.map(function (p) {
+        const wrongs = pick3Wrong(allVals, p[1]);
+        return {
+          q: qFn(p[0], p[1]),
+          opts: [p[1]].concat(wrongs),
+          ans: p[1],
+          steps: [stepFn(p[0], p[1])],
+          tip: tipText
+        };
+      });
+    }
+
+    // --- ENGLISH 100+ SHARED TABLES ---
+    const ENG_SYNONYMS_100 = [
+      ["Happy","Joyful"],["Big","Large"],["Small","Tiny"],["Fast","Quick"],["Smart","Clever"],
+      ["Brave","Courageous"],["Begin","Start"],["End","Finish"],["Silent","Quiet"],["Rich","Wealthy"],
+      ["Afraid","Scared"],["Angry","Furious"],["Beautiful","Pretty"],["Cold","Chilly"],["Difficult","Hard"],
+      ["Easy","Simple"],["Famous","Well-known"],["Gift","Present"],["Help","Assist"],["Huge","Enormous"],
+      ["Ill","Sick"],["Kind","Gentle"],["Listen","Hear"],["Neat","Tidy"],["Old","Ancient"],
+      ["Polite","Courteous"],["Repair","Fix"],["Sad","Unhappy"],["Shine","Glow"],["Strong","Powerful"],
+      ["True","Correct"],["Wise","Intelligent"],["Annual","Yearly"],["Brief","Short"],["Calm","Peaceful"]
+    ];
+    const ENG_OPPOSITES_EXTRA = [
+      ["Accept","Refuse"],["Arrive","Depart"],["Bitter","Sweet"],["Borrow","Lend"],["Build","Destroy"],
+      ["Cheap","Expensive"],["Create","Destroy"],["Cruel","Kind"],["Deep","Shallow"],["Dry","Wet"],
+      ["Entrance","Exit"],["Float","Sink"],["Fresh","Stale"],["Friend","Enemy"],["Gain","Loss"],
+      ["Guilty","Innocent"],["Honest","Dishonest"],["Include","Exclude"],["Junior","Senior"],["Laugh","Cry"],
+      ["Loose","Tight"],["Major","Minor"],["Natural","Artificial"],["Noisy","Quiet"],["Permanent","Temporary"],
+      ["Public","Private"],["Remember","Forget"],["Rough","Smooth"],["Safe","Dangerous"],["Sharp","Blunt"],
+      ["Success","Failure"],["Victory","Defeat"],["Visible","Invisible"],["Wild","Tame"],["Young","Old"]
+    ];
+    const ENG_COLLECTIVE_100 = [
+      ["bees","swarm"],["lions","pride"],["birds","flock"],["fish","school"],["wolves","pack"],
+      ["cattle","herd"],["grapes","bunch"],["flowers","bouquet"],["ships","fleet"],["stars","galaxy"],
+      ["singers","choir"],["monkeys","troop"],["puppies","litter"],["cards","deck"],["players","team"],
+      ["ants","colony"],["geese","gaggle"],["musicians","band"],["books","library"],["mountains","range"],
+      ["islands","archipelago"],["soldiers","army"],["sailors","crew"],["judges","bench"],["sticks","bundle"]
+    ];
+    const ENG_COMP_SUP = [
+      ["tall","taller","tallest"],["fast","faster","fastest"],["small","smaller","smallest"],["big","bigger","biggest"],
+      ["happy","happier","happiest"],["heavy","heavier","heaviest"],["strong","stronger","strongest"],["bright","brighter","brightest"],
+      ["cold","colder","coldest"],["warm","warmer","warmest"],["brave","braver","bravest"],["wise","wiser","wisest"],
+      ["good","better","best"],["bad","worse","worst"],["far","farther","farthest"],["little","less","least"],
+      ["many","more","most"],["beautiful","more beautiful","most beautiful"],["careful","more careful","most careful"],["useful","more useful","most useful"]
+    ];
+    const ENG_CONTRACTIONS_100 = [
+      ["do not","don't"],["cannot","can't"],["will not","won't"],["is not","isn't"],["are not","aren't"],
+      ["was not","wasn't"],["were not","weren't"],["have not","haven't"],["has not","hasn't"],["had not","hadn't"],
+      ["would not","wouldn't"],["should not","shouldn't"],["could not","couldn't"],["did not","didn't"],["does not","doesn't"],
+      ["I am","I'm"],["you are","you're"],["we are","we're"],["they are","they're"],["he is","he's"],
+      ["she is","she's"],["it is","it's"],["let us","let's"],["I will","I'll"],["they have","they've"]
+    ];
+    const ENG_SPELLING_100 = [
+      ["because","becuase","becoz","becouse"],["friend","freind","frend","friand"],["school","skool","scool","schol"],
+      ["tomorrow","tommorow","tomorow","tommorrow"],["beautiful","beautifull","beutiful","beatiful"],["different","diferent","diffrent","differant"],
+      ["library","libary","librery","libarry"],["calendar","calender","calandar","calander"],["separate","seperate","separete","seprate"],
+      ["necessary","neccessary","nesessary","necesary"],["environment","enviroment","enviornment","enveronment"],["government","goverment","governmant","govrnment"],
+      ["knowledge","knowlege","knwledge","knowledje"],["receive","recieve","receve","recive"],["believe","beleive","belive","beleave"],
+      ["grammar","grammer","gramar","grammarr"],["February","Febuary","Februry","Febrary"],["Wednesday","Wensday","Wednesdey","Wednsday"],
+      ["bicycle","bycycle","bicicle","bicycel"],["elephant","elefant","eliphant","elephent"],["umbrella","umberella","umbrela","umbralla"],
+      ["mountain","mountian","montain","mounten"],["scientist","sceintist","scintist","scientest"],["important","importent","importnat","improtant"],
+      ["discipline","disipline","disciplin","discepline"],["committee","comittee","commitee","committe"],["achieve","acheive","achive","acheve"],
+      ["beginning","begining","beggining","beginng"],["disappear","dissappear","disapear","dissapear"],["occasion","ocasion","occassion","ocassion"]
+    ];
+    const ENG_PREPOSITIONS_100 = [
+      ["The cat is hiding ___ the sofa.","under","between","among","into"],["She was born ___ July.","in","on","at","by"],
+      ["The train arrives ___ 6:30 PM.","at","in","on","into"],["My birthday is ___ Monday.","on","in","at","from"],
+      ["He divided the sweets ___ two brothers.","between","among","into","under"],["Distribute these pencils ___ all students.","among","between","at","on"],
+      ["The frog jumped ___ the pond.","into","on","at","between"],["She is very good ___ painting.","at","in","on","for"],
+      ["We are proud ___ our country.","of","in","at","with"],["He apologized ___ being late.","for","of","at","on"],
+      ["The bridge goes ___ the river.","over","in","between","into"],["Keep the books ___ the shelf.","on","at","into","from"],
+      ["She walked ___ the classroom quietly.","into","between","among","of"],["I prefer tea ___ coffee.","to","than","from","over"],
+      ["He has lived here ___ 2020.","since","for","from","at"],["We waited ___ half an hour.","for","since","at","on"],
+      ["The bird flew ___ the window.","through","between","among","of"],["Listen carefully ___ your teacher.","to","at","for","on"],
+      ["She is afraid ___ spiders.","of","from","at","with"],["The dog ran ___ the ball.","after","between","of","since"]
+    ];
+    const ENG_HOMOPHONES_100 = [
+      ["Please ___ your name neatly on the sheet.","write","right","rite","wright"],
+      ["Turn ___ at the next traffic light.","right","write","rite","wright"],
+      ["The ___ hopped across the green meadow.","hare","hair","here","hear"],
+      ["Comb your ___ before going to school.","hair","hare","hear","here"],
+      ["I can ___ the sweet song of the cuckoo.","hear","here","hare","hair"],
+      ["Please come ___ and help me.","here","hear","hare","hair"],
+      ["We bought a ___ of new sports shoes.","pair","pear","pare","peer"],
+      ["A juicy green ___ is a healthy fruit.","pear","pair","pare","peer"],
+      ["Mom used wheat ___ to make rotis.","flour","flower","floor","flore"],
+      ["The lotus is a beautiful water ___.","flower","flour","floor","flore"],
+      ["The hungry lion chased a spotted ___.","deer","dear","dare","dire"],
+      ["The soldier wore shining steel armour at ___.","night","knight","nite","knit"],
+      ["The brave ___ rode a white horse.","knight","night","nite","knit"],
+      ["The wind ___ the dry leaves away.","blew","blue","blow","bloo"],
+      ["The clear sky looks bright ___.","blue","blew","blow","bloo"],
+      ["A monkey has a long curly ___.","tail","tale","tall","tell"],
+      ["Grandma told us a wonderful fairy ___.","tale","tail","tall","tell"],
+      ["There are seven days in a ___.","week","weak","wake","wick"],
+      ["He felt ___ after a high fever.","weak","week","wake","wick"],
+      ["The ship will ___ across the ocean.","sail","sale","seal","soil"]
+    ];
+    const ENG_IDIOMS_100 = [
+      ["A piece of cake","Very easy to do"],["Hit the sack","Go to sleep"],["Under the weather","Feeling slightly ill"],
+      ["Spill the beans","Reveal a secret"],["Cost an arm and a leg","Very expensive"],["Bite the bullet","Face a tough task bravely"],
+      ["Burn the midnight oil","Work or study late into the night"],["Blessing in disguise","Something good that seemed bad at first"],
+      ["Call it a day","Stop working for the day"],["Get out of hand","Go out of control"],["Hit the nail on the head","Be exactly right"],
+      ["In hot water","In serious trouble"],["Let the cat out of the bag","Accidentally reveal a secret"],["Make a long story short","Tell something briefly"],
+      ["Miss the boat","Miss an opportunity"],["On cloud nine","Extremely happy"],["Pull someone's leg","Tease someone playfully"],
+      ["See eye to eye","Agree completely"],["The ball is in your court","It is your turn to decide"],["Time flies","Time passes very quickly"]
+    ];
+    const ENG_SVA_100 = [
+      ["Each of the students ___ given a badge.","was","were","are","have"],
+      ["Mathematics ___ my favourite subject.","is","are","were","have"],
+      ["The news ___ very encouraging today.","is","are","were","have"],
+      ["Slow and steady ___ the race.","wins","win","winning","were"],
+      ["Either Riya or her friends ___ coming.","are","is","was","has"],
+      ["A bouquet of roses ___ on the table.","is","are","were","have"],
+      ["Ten kilometres ___ a long distance to walk.","is","are","were","have"],
+      ["Everyone in the hall ___ clapping.","was","were","are","have"],
+      ["My pair of scissors ___ missing.","is","are","were","have"],
+      ["The police ___ investigating the case.","are","is","was","has"],
+      ["Neither Aarav nor Kabir ___ late today.","was","were","are","have"],
+      ["The players, as well as the captain, ___ ready.","are","is","was","has"],
+      ["Quality of these apples ___ excellent.","is","are","were","have"],
+      ["Fifty rupees ___ enough for this pen.","is","are","were","have"],
+      ["One of my cousins ___ in Bengaluru.","lives","live","living","are"]
+    ];
+
+    // --- WORD JUMBLE GENERATOR (105+ CLEAN SENTENCES FOR CLASSES 1–3) ---
+    const JUMBLE_SENTENCES_100 = [
+      "The sun rises in the east.","We love our green planet.","Riya drinks warm milk daily.","The little bird built a nest.","Aarav plays football with friends.",
+      "My mother cooks tasty food.","The brown dog chased the ball.","Stars twinkle in the night sky.","Fish swim in the cool river.","Green trees give us fresh air.",
+      "Our school library has many books.","The farmer grows wheat and rice.","Monkeys jump from tree to tree.","Peacocks dance in the rain.","I brush my teeth twice daily.",
+      "The red bus stopped at school.","Grandfather reads the morning paper.","Honeybees make sweet golden honey.","Rabbits have soft white fur.","Elephants have long strong trunks.",
+      "We celebrate Diwali with diyas.","The train runs on iron tracks.","Aeroplanes fly high in the sky.","Sailors steer ships across oceans.","Teachers help us learn new things.",
+      "Doctors care for sick people.","Always cross at a zebra crossing.","Wash your hands before eating.","Kind words make everyone happy.","The lotus blooms in muddy water.",
+      "A giraffe has a long neck.","The yellow mango tastes very sweet.","Winter mornings are cold and foggy.","Children sail paper boats in puddles.","The postman brings letters to homes.",
+      "A spider spins a silk web.","Cows eat fresh green grass.","The clock shows the right time.","Keep your classroom neat and clean.","Sharing toys brings joy to friends.",
+      "The lion is the king of beasts.","Turtles carry shells on their backs.","Butterflies have colourful wings.","The moon shines softly at night.","Clouds bring cool monsoon rain.",
+      "Plant more trees to save Earth.","Water is precious so save it.","Good habits keep us healthy.","A tailor stitches neat uniforms.","The baker bakes fresh soft bread.",
+      "My sister draws pretty flowers.","The kite flew high above trees.","Frogs hop near the quiet pond.","Owls stay awake during the night.","Penguins live on icy cold land.",
+      "Camels walk easily on desert sand.","The rainbow has seven bright colours.","A squirrel stores nuts for winter.","The puppy wagged its fluffy tail.","We sing the national anthem proudly.",
+      "Fruits and vegetables make us strong.","Always wear a helmet while cycling.","The carpenter makes wooden tables.","A potter shapes clay into pots.","The fireman puts out dangerous fires.",
+      "Rivers flow down from high mountains.","The earth moves around the sun.","Books are our best loyal friends.","Polite children say please and thank you.","The parrot has a curved red beak.",
+      "Ducks swim with their webbed feet.","The ant works hard all summer.","A caterpillar turns into a butterfly.","Seeds need water and warm sunlight.","Roots hold plants firmly in soil.",
+      "The wind blew the dry leaves.","A bright star shone above us.","Meera wore her new blue dress.","Kabir solved the tricky math puzzle.","The baby laughed at the funny clown.",
+      "We packed snacks for the picnic.","The gardener waters roses every morning.","Bananas grow in big green bunches.","The dolphin leaped above the waves.","A kangaroo carries its baby safely.",
+      "Hens lay eggs in warm nests.","Sheep give us soft warm wool.","The bridge crosses the wide river.","A compass always points toward north.","Reading daily improves our vocabulary.",
+      "Honesty is always the best policy.","Unity gives strength to every team.","Respect elders and help the needy.","Never waste food on your plate.","Turn off lights when leaving rooms."
+    ];
+
+    function buildJumblePool100() {
+      return JUMBLE_SENTENCES_100.map(function (sent, idx) {
+        const clean = sent.replace(/\.$/, "");
+        const words = clean.split(" ");
+        // Deterministic jumble
+        const jumbled = words.slice().sort(function (a, b) {
+          return ((a.charCodeAt(0) * 7 + idx) % 19) - ((b.charCodeAt(0) * 7 + idx) % 19);
+        });
+        if (jumbled.join(" ") === clean && jumbled.length > 1) {
+          const t = jumbled[0]; jumbled[0] = jumbled[jumbled.length - 1]; jumbled[jumbled.length - 1] = t;
+        }
+        const w1 = words.slice().reverse().join(" ") + ".";
+        const w2 = words.slice(1).concat([words[0]]).join(" ") + ".";
+        const w3 = (words.length > 2 ? [words[1], words[0]].concat(words.slice(2)) : words.slice().reverse()).join(" ") + ".";
+        return {
+          q: `Arrange into a correct sentence: [ ${jumbled.join(" / ")} ]`,
+          opts: [sent, w1, w2, w3],
+          ans: sent,
+          steps: ["Identify the Subject (who/what) first, followed by the Verb (action) and remaining details."],
+          tip: "Start with the capitalised word and end with a full stop!"
+        };
+      });
+    }
+
+    // --- 4-STEP P/Q/R/S LOGICAL SEQUENCE BANK (100+ FOR CLASSES 4–8) ---
+    const PQRS_EVENTS_100 = [
+      ["Rohan woke up early at 6 AM.","He brushed his teeth and took a bath.","He ate a healthy breakfast.","He boarded the school bus on time."],
+      ["The farmer ploughed the fertile field.","He sowed healthy wheat seeds in rows.","He irrigated and cared for the crop.","He harvested the golden wheat crop."],
+      ["Meera washed her hands with soap.","She sliced fresh apples and bananas.","She mixed them in a clean bowl.","She served fresh fruit salad to all."],
+      ["Sun's heat evaporated ocean water.","Water vapour rose and cooled into clouds.","Heavy clouds condensed into raindrops.","Rainwater flowed back into rivers."],
+      ["A caterpillar hatched from a tiny egg.","It munched on green leaves and grew.","It spun a protective silk chrysalis.","A colourful butterfly emerged at last."],
+      ["The teacher announced a science fair.","Aarav designed a solar-oven model.","He presented his project to the judges.","He proudly won the first prize."],
+      ["Heavy monsoon clouds gathered overhead.","Thunder rumbled across the dark sky.","Cool rain poured down on the fields.","Peacocks spread their feathers and danced."],
+      ["Grandma planted a mango sapling.","She watered it gently every day.","Over years it grew into a shady tree.","Children enjoyed its sweet summer mangoes."],
+      ["Ananya wanted to borrow a storybook.","She visited the quiet school library.","She signed the register at the desk.","She took the book home to read."],
+      ["The potter kneaded soft wet clay.","He shaped a lamp on his spinning wheel.","He baked the clay diyas in a kiln.","People lit the diyas on Diwali night."],
+      ["Kabir noticed a flat bicycle tyre.","He checked the tube for a puncture.","He patched the hole and pumped air.","He rode happily around the park."],
+      ["The football match began at 4 PM.","Both teams passed the ball swiftly.","Riya scored the winning goal late.","The crowd cheered loudly for her team."],
+      ["A traveller lost his way in a forest.","He took out his magnetic compass.","He found North and chose the right trail.","He reached the village safely by dusk."],
+      ["Scientists assembled the lunar rocket.","The countdown reached zero at Sriharikota.","The rocket launched into Earth's orbit.","The lander touched down near the south pole."],
+      ["Cotton bolls were picked from farms.","Fibres were spun into strong yarn.","Weavers wove the yarn into cloth.","A tailor stitched neat summer shirts."],
+      ["The postman sorted letters at the office.","He packed his bag and rode his cycle.","He rang the doorbell at each house.","He handed the parcel to a smiling child."],
+      ["A thirsty crow spotted a half-full pot.","Its beak could not reach the water.","It dropped small pebbles one by one.","The water rose and the crow drank happily."],
+      ["Students planned a tree-plantation drive.","They dug small pits along the ground.","They placed saplings and patted soil.","They promised to water them every week."],
+      ["Maya wrote a neat letter to her cousin.","She placed it inside a stamped envelope.","She dropped it into the red letterbox.","Her cousin smiled upon receiving it."],
+      ["A squirrel spotted ripe acorns nearby.","It carried them to a hollow tree trunk.","Winter snow covered the forest floor.","The squirrel ate its stored food warmly."],
+      ["The chef preheated the baking oven.","He mixed flour, cocoa, and milk smoothly.","He baked the cake for thirty minutes.","He decorated it with fresh strawberries."],
+      ["Dark smoke rose from a kitchen pan.","The alert neighbour dialled the fire brigade.","Firefighters arrived quickly with hoses.","They put out the flames safely."],
+      ["A bee spotted bright marigold flowers.","It sipped sweet nectar and collected pollen.","It flew back to its busy beehive.","Workers turned the nectar into golden honey."],
+      ["Early humans lived as hunter-gatherers.","They discovered fire using flint stones.","They learned to grow crops near rivers.","They settled down in permanent villages."],
+      ["The orchestra tuned their instruments.","The conductor raised his wooden baton.","Melodious music filled the grand hall.","The audience applauded with a standing ovation."],
+      ["Ritu packed warm sweaters and woollens.","Her family drove up to Shimla hills.","Soft white snowflakes began to fall.","They built a cheerful snowman together."],
+      ["The mechanic opened the car bonnet.","He found a loose battery cable.","He tightened the cable with a wrench.","The engine started smoothly right away."],
+      ["A seed fell onto damp forest soil.","Tiny roots grew downward for water.","A tender green shoot pushed toward light.","Broad leaves opened to make food."],
+      ["The class chose a cleanliness monitor.","Students picked up wrapper litter.","They sorted dry and wet waste bins.","The schoolyard sparkled clean and tidy."],
+      ["A little kitten climbed a tall tree.","It meowed loudly, scared to come down.","A kind firefighter brought a ladder.","He safely handed the kitten to its owner."],
+      ["The tailor measured Aarav's uniform size.","He marked the blue cloth with chalk.","He cut and stitched the pieces neatly.","Aarav wore his crisp new uniform."],
+      ["Birds sensed the coming icy winter.","They gathered in large V-shaped flocks.","They flew thousands of miles south.","They reached warm wetlands safely."],
+      ["Rohan saved coins in his piggy bank.","He counted his savings after six months.","He went with Dad to the bookstore.","He bought an illustrated space atlas."],
+      ["An electrician switched off the main fuse.","He wore insulated rubber safety gloves.","He replaced the damaged copper wire.","He restored power and tested the bulb."],
+      ["Milk was boiled and cooled slightly.","A spoonful of curd starter was added.","It was kept warm overnight to set.","Fresh creamy curd was ready by morning."],
+      ["The artist stretched a white canvas.","She sketched the mountain outline lightly.","She blended vibrant sunset oil colours.","Her painting was displayed in the gallery."],
+      ["The referee blew the starting whistle.","Sprinters dashed down the 100m track.","Meera kept a steady stride to the end.","She crossed the finish ribbon first."],
+      ["A fisherman repaired his woven net.","He rowed his wooden boat at dawn.","He cast the net into calm waters.","He returned home with a good catch."],
+      ["Students opened their notebooks in class.","The teacher explained fractions on the board.","Everyone solved five practice sums.","They checked answers and cleared doubts."],
+      ["The pilot checked all cockpit gauges.","Air traffic control cleared the runway.","The aeroplane accelerated and took off.","Passengers admired clouds from above."],
+      ["Sugarcane stalks were harvested fresh.","Mills crushed them to extract sweet juice.","The juice was boiled in large pans.","Golden jaggery blocks were cooled and packed."],
+      ["A dentist examined Kabir's teeth carefully.","She advised brushing twice every day.","She showed the right circular motion.","Kabir promised to avoid sticky sweets."],
+      ["Heavy rains flooded the low riverbank.","Volunteers set up a safe relief camp.","They distributed clean water and blankets.","Families returned home once waters receded."],
+      ["The librarian unpacked new science books.","She stamped each book with a code.","She arranged them neatly on shelves.","Students eagerly queued up to read."],
+      ["An author brainstormed a mystery plot.","She wrote drafts chapter by chapter.","Editors proofread every page carefully.","The printed novel hit bookstores nationwide."],
+      ["A hiker packed a map and water bottle.","She climbed steadily along the ridge.","She reached the misty peak at sunrise.","She captured photographs of the valley."],
+      ["Volunteers collected old newspapers.","The recycling mill pulped the paper.","Clean sheets were pressed and dried.","Recycled notebooks were made for schools."],
+      ["The astronomer set up her telescope.","Night fell and the sky turned clear.","She focused on Saturn's icy rings.","Her students gasped in pure wonder."],
+      ["A carpenter selected seasoned teak wood.","He planed and measured every plank.","He joined the legs with strong glue.","He polished the finished study desk."],
+      ["The train conductor checked tickets.","The green signal flashed at the platform.","The express train gathered smooth speed.","It arrived at Mumbai right on schedule."]
+    ];
+
+    function buildPQRSPool100() {
+      const out = [];
+      const perms = [
+        { map: [1, 3, 0, 2], ans: "R → P → S → Q", w: ["P → Q → R → S", "R → S → P → Q", "Q → R → P → S"] },
+        { map: [2, 0, 3, 1], ans: "Q → S → P → R", w: ["P → Q → R → S", "Q → P → S → R", "S → Q → P → R"] }
+      ];
+      PQRS_EVENTS_100.forEach(function (ev, idx) {
+        // Create 2 distinct ordering variants from each 4-step story (50 * 2 = 100!)
+        for (let v = 0; v < 2; v++) {
+          const pm = perms[(idx + v) % 2];
+          const p = ev[pm.map[0]], q = ev[pm.map[1]], r = ev[pm.map[2]], s = ev[pm.map[3]];
+          const prefix = v === 0 ? "Order logically:" : "Sequence the events:";
+          out.push({
+            q: `${prefix} P: ${p} Q: ${q} R: ${r} S: ${s}`,
+            opts: [pm.ans].concat(pm.w),
+            ans: pm.ans,
+            steps: [`First event: ${ev[0]}`, `Final event: ${ev[3]}`],
+            tip: "Find the opening event and closing result first!"
+          });
+        }
+      });
+      return out;
+    }
+
+    // --- EXTRA MINI PASSAGES (25 PASSAGES × 4 Qs = 100+ PASSAGE QUESTIONS) ---
+    const EXTRA_PASSAGES_100 = [
+      ["The Neem tree is native to India and grows well even in dry soil. Its bitter green leaves are used in traditional medicines and natural soaps. Farmers also use neem oil to protect crops from harmful insects.",
+        [["Where does the Neem tree grow well?","Even in dry soil","Only on glaciers","Only underwater","Inside caves"],["How do Neem leaves taste?","Bitter","Salty","Sweet","Sour"],["What do farmers use neem oil for?","Protecting crops from insects","Painting houses","Fueling cars","Making ice"],["What is the Neem tree native to?","India","Antarctica","Greenland","Iceland"]]],
+      ["The Royal Bengal Tiger lives in Indian forests like the Sundarbans and Jim Corbett. It has orange fur with unique black stripes that help it hide in tall grass. Tigers are strong swimmers and hunt mostly at dusk.",
+        [["What helps a tiger hide in tall grass?","Orange fur with black stripes","White feathers","Green scales","Bright blue spots"],["When do tigers mostly hunt?","At dusk","Only at noon","Only in winter","Never"],["Are tigers good swimmers?","Yes, they are strong swimmers","No, they fear water","Only cubs swim","They fly instead"],["Which forest is famous for Bengal Tigers?","Sundarbans","Sahara","Arctic tundra","Atacama"]]],
+      ["Paper was first invented in ancient China nearly two thousand years ago. Early paper was made from mulberry bark, hemp, and old rags. Today, recycling used paper helps save millions of trees every year.",
+        [["Where was paper first invented?","Ancient China","Antarctica","Australia","Brazil"],["What was early paper made from?","Mulberry bark, hemp, and rags","Plastic bottles","Iron rods","Glass sand"],["How does recycling paper help nature?","It saves millions of trees","It stops rainfall","It dries oceans","It melts mountains"],["About how old is the invention of paper?","Nearly 2,000 years","50 years","10 years","100 years"]]],
+      ["Elephants are the largest land mammals on Earth. They use their flexible trunks to breathe, smell, drink water, and pick up heavy logs. Female elephants lead family groups called herds.",
+        [["Which is the largest land mammal on Earth?","Elephant","Giraffe","Horse","Tiger"],["Who leads an elephant herd?","Female elephants","Young calves","Birds","Lions"],["What is a group of elephants called?","A herd","A flock","A school","A hive"],["What can elephants do with their trunks?","Breathe, drink, and pick up logs","Fly in the air","Spin webs","Change colour"]]],
+      ["The Himalayas are the highest mountain range in the world. Their snow-capped peaks feed mighty rivers like the Ganga, Yamuna, and Brahmaputra. The name 'Himalaya' means 'Abode of Snow' in Sanskrit.",
+        [["What does 'Himalaya' mean in Sanskrit?","Abode of Snow","Land of Deserts","Sea of Sand","River of Fire"],["Which river is fed by Himalayan snow?","The Ganga","The Nile","The Amazon","The Thames"],["Which is the highest mountain range in the world?","The Himalayas","The Aravallis","The Vindhyas","The Nilgiris"],["What covers the highest Himalayan peaks?","Snow","Lava","Coral","Mud"]]],
+      ["Bicycles are an eco-friendly mode of transport that run purely on human pedal power. Riding a bicycle causes zero air pollution and keeps our heart and legs strong. Cyclists should always wear a helmet for safety.",
+        [["What powers a bicycle?","Human pedal power","Diesel fuel","Coal steam","Jet engines"],["How much air pollution does cycling cause?","Zero air pollution","Heavy smoke","Loud exhaust","Acid rain"],["What safety gear should cyclists always wear?","A helmet","A heavy coat","Slippers","Headphones"],["Which body parts get stronger from cycling?","Heart and legs","Only ears","Only hair","Only nails"]]],
+      ["Coral reefs are often called the 'rainforests of the sea' because they shelter thousands of marine species. They are built slowly by tiny animals called coral polyps. Warming oceans and plastic waste threaten these delicate ecosystems.",
+        [["Why are coral reefs called 'rainforests of the sea'?","They shelter thousands of marine species","They grow tall oak trees","They have rainstorms underwater","They are made of wood"],["Which tiny animals build coral reefs?","Coral polyps","Blue whales","Penguins","Starfish only"],["What threatens coral reefs today?","Warming oceans and plastic waste","Too many fish","Moonlight","Cold wind"],["How quickly do coral reefs grow?","Slowly over time","In one hour","In one night","In five minutes"]]],
+      ["Silk is a soft, shiny natural fibre produced by silkworms. Silkworms feed on fresh mulberry leaves and spin protective cocoons around themselves. India is one of the world's largest producers of fine silk.",
+        [["Which insect produces natural silk?","Silkworm","Honeybee","Ant","Grasshopper"],["What leaves do silkworms feed on?","Mulberry leaves","Cactus spines","Pine needles","Seaweed"],["What do silkworms spin around themselves?","Protective cocoons","Mud nests","Stone caves","Glass jars"],["How is silk described in the passage?","A soft, shiny natural fibre","A heavy metal","A synthetic plastic","A brittle rock"]]],
+      ["The Indian Space Research Organisation (ISRO) was founded in 1969 by Dr. Vikram Sarabhai. ISRO builds satellites that help with weather forecasting, disaster alerts, and rural education. Its launchpad is located at Sriharikota in Andhra Pradesh.",
+        [["In which year was ISRO founded?","1969","1947","2000","1995"],["Who is remembered as the founder of ISRO?","Dr. Vikram Sarabhai","Isaac Newton","Thomas Edison","Galileo"],["Where is ISRO's main launchpad located?","Sriharikota (Andhra Pradesh)","Shimla","Jaipur","Guwahati"],["How do ISRO satellites help citizens?","Weather forecasting and disaster alerts","Mining coal","Cooking food","Stitching clothes"]]],
+      ["Owls are nocturnal birds, which means they stay awake at night and rest during the day. Their large forward-facing eyes give them sharp night vision, and soft-edged feathers let them fly almost silently.",
+        [["What does 'nocturnal' mean?","Active at night and resting by day","Living underwater","Sleeping all winter","Eating only fruit"],["What helps owls fly almost silently?","Soft-edged feathers","Heavy iron wings","Loud whistles","Long tails"],["Why do owls have large forward-facing eyes?","For sharp night vision","To swim faster","To dig burrows","To crack nuts"],["When do owls usually rest?","During the day","At midnight","During storms only","Never"]]],
+      ["Tea is one of the most popular beverages in the world. Tea bushes grow best on cool, rainy hill slopes such as Assam and Darjeeling. Workers carefully pluck the tender top leaves and buds by hand.",
+        [["Where do tea bushes grow best?","Cool, rainy hill slopes","Dry sandy deserts","Frozen polar ice","Deep caves"],["Which Indian regions are famous for tea?","Assam and Darjeeling","Thar Desert","Rann of Kutch","Ladakh"],["Which parts of the tea bush are plucked?","Tender top leaves and buds","Thick woody roots","Dry bark","Hard seeds"],["How are fine tea leaves usually plucked?","Carefully by hand","With bulldozers","With magnets","With hammers"]]],
+      ["Libraries are quiet treasure houses of knowledge open to learners of all ages. Alongside printed books and magazines, modern libraries offer e-books and quiet study zones. Reading regularly sharpens imagination and focus.",
+        [["What are libraries called in the passage?","Treasure houses of knowledge","Noisy playgrounds","Shopping malls","Factories"],["What digital resource do modern libraries offer?","E-books","Ice cream","Bicycles","Balloons"],["What does regular reading sharpen?","Imagination and focus","Only height","Only speed","Nothing"],["Who can use libraries?","Learners of all ages","Only astronauts","Only pilots","Only athletes"]]],
+      ["Volcanoes are openings in Earth's crust through which hot molten rock, ash, and gases escape. Underground molten rock is called magma, and once it reaches the surface it is called lava. Cooled lava creates rich, fertile volcanic soil.",
+        [["What is molten rock UNDERGROUND called?","Magma","Lava","Chalk","Ice"],["What is molten rock called once it reaches the SURFACE?","Lava","Magma","Fog","Hail"],["What useful thing does cooled lava eventually form?","Fertile volcanic soil","Plastic","Paper","Saltwater"],["What escapes from a volcano besides molten rock?","Ash and gases","Snowflakes","Rainbows","Leaves"]]],
+      ["Camels are wonderfully adapted to survive in hot deserts. They have broad padded feet that stop them from sinking into loose sand, and long eyelashes that shield their eyes from sandstorms. Their humps store fat for long journeys.",
+        [["What stops camels from sinking into loose sand?","Broad padded feet","Sharp claws","Webbed feet","Hooves of iron"],["What protects a camel's eyes during sandstorms?","Long eyelashes","Sunglasses","Scales","Feathers"],["What is stored inside a camel's hump?","Fat for energy","Cold ice","Rocks","Dry leaves"],["Which habitat are camels adapted to?","Hot deserts","Deep oceans","Rainforests","Polar ice"]]],
+      ["Yoga began in ancient India thousands of years ago as a practice for body and mind. Simple breathing exercises called Pranayama reduce stress and improve concentration. Practising yoga daily builds flexibility and calm.",
+        [["Where did yoga originate?","Ancient India","Antarctica","Canada","Brazil"],["What are yoga breathing exercises called?","Pranayama","Sprinting","Weightlifting","Cycling"],["What mental benefit does Pranayama offer?","Reduces stress and improves concentration","Causes fatigue","Increases noise","Stops sleep"],["What physical quality does daily yoga build?","Flexibility","Rust","Heaviness","Thirst"]]],
+      ["Rainwater harvesting is a smart method of collecting rain from rooftops and storing it in tanks or underground pits. It recharges groundwater levels and ensures water availability during dry summer months.",
+        [["Where is rainwater often collected from in cities?","Rooftops","Car tyres","Tree tops","Chimneys"],["What does rainwater harvesting recharge?","Groundwater levels","Mobile batteries","Solar panels","Car engines"],["When is stored rainwater especially helpful?","During dry summer months","During blizzards","Only at midnight","Never"],["Why is rainwater harvesting called a smart method?","It saves water for future use","It wastes water","It causes floods","It stops clouds"]]],
+      ["Bamboo is actually the fastest-growing giant grass in the world, not a wooden tree. People in Northeast India use bamboo to make houses, bridges, baskets, and musical flutes. Because it regrows rapidly, bamboo is a sustainable resource.",
+        [["What type of plant is bamboo actually?","A giant grass","A cactus","A mushroom","A seaweed"],["Which region of India widely uses bamboo crafts?","Northeast India","Thar Desert","Antarctica","Greenland"],["Why is bamboo considered a sustainable resource?","It regrows very rapidly","It is made of metal","It never grows","It is mined underground"],["Which musical instrument can be made from bamboo?","Flute","Piano","Trumpet","Violin strings"]]],
+      ["Penguins are flightless seabirds that live mostly in the Southern Hemisphere. Their wings have evolved into strong flippers that help them 'fly' swiftly underwater to catch fish. A thick layer of fat keeps them warm in icy seas.",
+        [["How do penguins use their wings?","As flippers to swim underwater","To fly over mountains","To dig deserts","To climb trees"],["What keeps penguins warm in icy seas?","A thick layer of fat","Woollen sweaters","Hot springs","Campfires"],["Where do most penguins live?","Southern Hemisphere","Sahara Desert","Himalayan forests","Amazon jungle"],["What do penguins hunt underwater?","Fish","Mangoes","Grass","Seeds"]]],
+      ["Spices like black pepper, cardamom, and turmeric made India famous across ancient trade routes. Turmeric contains curcumin, known for its healing properties. Today, Indian spices add aroma and flavour to cuisines worldwide.",
+        [["Which compound in turmeric has healing properties?","Curcumin","Iron oxide","Salt","Sugar"],["Which spices made ancient India famous?","Black pepper, cardamom, and turmeric","Ice and snow","Sand and gravel","Plastic and rubber"],["What do spices add to food?","Aroma and flavour","Smoke","Dust","Noise"],["How did Indian spices reach the world long ago?","Across ancient trade routes","By rockets","By submarines","By telegraph"]]],
+      ["Butterflies taste food using special sensors on their feet! They drink sweet flower nectar through a coiled tube-like tongue called a proboscis. Like bees, butterflies help pollinate flowering plants.",
+        [["How do butterflies taste their food?","Using sensors on their feet","With their wings","With their antennae only","With their tails"],["What is a butterfly's coiled tube-like tongue called?","Proboscis","Beak","Trunk","Gills"],["What do butterflies drink from flowers?","Sweet nectar","Muddy water","Salt","Sand"],["How do butterflies help flowering plants?","By pollinating them","By uprooting them","By eating all roots","By blocking sun"]]],
+      ["The Sundarbans in West Bengal is the largest mangrove forest in the world. It lies in the delta formed by the Ganga, Brahmaputra, and Meghna rivers. Mangrove roots rise above muddy water to breathe air.",
+        [["Where are the Sundarbans located in India?","West Bengal","Rajasthan","Himachal Pradesh","Punjab"],["What kind of forest is the Sundarbans?","The largest mangrove forest","A pine forest","A desert","A grassland"],["Why do mangrove roots rise above muddy water?","To breathe air","To catch birds","To block boats","To freeze water"],["Which rivers form the Sundarbans delta?","Ganga, Brahmaputra, and Meghna","Nile and Amazon","Thames and Danube","Colorado"]]],
+      ["Chess is a strategic board game that originated in ancient India as 'Chaturanga'. It is played on an 8×8 checkered board with 64 squares. Playing chess sharpens memory, patience, and logical planning.",
+        [["What was chess called in ancient India?","Chaturanga","Ludo","Carrom","Kabaddi"],["How many squares are on a standard chessboard?","64 squares (8×8)","32 squares","100 squares","16 squares"],["Which skills does playing chess sharpen?","Memory, patience, and logical planning","Running speed","Swimming","Singing"],["Where did chess originate?","Ancient India","Antarctica","Australia","Brazil"]]],
+      ["Solar cookers use shiny mirrors to reflect sunlight into an insulated black box. Since black absorbs maximum heat, the food inside cooks slowly without burning wood or gas. It is a clean, fuel-free way to cook.",
+        [["Why is the inside of a solar cooker painted black?","Black absorbs maximum heat","Black reflects all light","Black freezes food","Black makes noise"],["What reflects sunlight into the cooker?","Shiny mirrors","Wooden planks","Wet cloth","Cardboard"],["What fuel does a solar cooker save?","Wood and cooking gas","Water","Soil","Sand"],["How does food cook inside a solar cooker?","Slowly using clean sunlight","By burning coal","By electricity only","By freezing"]]],
+      ["Earthquakes happen when huge rock plates beneath Earth's crust suddenly slip and release energy. During an earthquake, people indoors should 'Drop, Cover, and Hold On' under a sturdy table away from glass windows.",
+        [["What causes earthquakes?","Sudden slipping of rock plates beneath Earth's crust","Heavy wind","Ocean fish","Full moon"],["What is the safety rule indoors during an earthquake?","Drop, Cover, and Hold On","Stand near glass windows","Use elevators","Run onto roofs"],["What should you stay away from during shaking?","Glass windows and heavy shelves","Sturdy tables","Open fields","Pillows"],["What is released when underground plates slip?","Energy (seismic waves)","Rainwater","Snow","Sunlight"]]],
+      ["Composting turns kitchen fruit peels, vegetable scraps, and dry leaves into rich organic manure. Microorganisms and earthworms break down the waste naturally. Using compost reduces landfill garbage and makes garden plants healthier.",
+        [["What can be turned into compost?","Fruit peels, vegetable scraps, and dry leaves","Plastic bags and glass","Iron nails","Batteries"],["Which helpful creatures break down compost waste?","Microorganisms and earthworms","Lions","Eagles","Whales"],["How does composting help the environment?","Reduces landfill garbage and enriches soil","Increases smoke","Pollutes rivers","Wastes water"],["What is the final rich product of composting called?","Organic manure (compost)","Plastic","Petrol","Cement"]]]
+    ];
+
+    function buildExtraPassageQuestions100() {
+      const out = [];
+      EXTRA_PASSAGES_100.forEach(function (item) {
+        const pas = item[0];
+        item[1].forEach(function (q) {
+          out.push({
+            passage: pas,
+            q: q[0],
+            opts: [q[1], q[2], q[3], q[4]],
+            ans: q[1],
+            steps: ["Read the passage carefully and locate the exact detail mentioned in the question."],
+            tip: "Match keywords from the question directly with the passage!"
+          });
+        });
+      });
+      return out;
+    }
+
+    // --- EVS & SCIENCE 100+ STRUCTURED FACT TABLES ---
+    const SCI_ANIMAL_HOMES = [
+      ["Lion","Den"],["Dog","Kennel"],["Horse","Stable"],["Cow","Shed"],["Bird","Nest"],
+      ["Bee","Hive"],["Rabbit","Burrow"],["Spider","Web"],["Ant","Anthill"],["Pig","Sty"],
+      ["Hen","Coop"],["Sheep","Pen"],["Monkey","Tree"],["Fish","Water"],["Bear","Cave"],
+      ["Mouse","Hole"],["Squirrel","Drey"],["Owl","Tree hollow"],["Duck","Pond"],["Frog","Pond / Land"]
+    ];
+    const SCI_ANIMAL_BABIES = [
+      ["Dog","Puppy"],["Cat","Kitten"],["Cow","Calf"],["Lion","Cub"],["Horse","Foal"],
+      ["Sheep","Lamb"],["Goat","Kid"],["Duck","Duckling"],["Hen","Chick"],["Frog","Tadpole"],
+      ["Butterfly","Caterpillar"],["Deer","Fawn"],["Pig","Piglet"],["Kangaroo","Joey"],["Owl","Owlet"],
+      ["Swan","Cygnet"],["Bear","Cub"],["Tiger","Cub"],["Elephant","Calf"],["Rabbit","Kit"]
+    ];
+    const SCI_HELPERS = [
+      ["Doctor","Treats sick patients"],["Teacher","Teaches students in school"],["Postman","Delivers letters and parcels"],
+      ["Firefighter","Puts out fires and rescues people"],["Carpenter","Makes wooden furniture"],["Tailor","Stitches clothes"],
+      ["Cobbler","Mends shoes"],["Potter","Makes clay pots and diyas"],["Farmer","Grows crops and food"],
+      ["Pilot","Flies aeroplanes"],["Astronaut","Travels into space"],["Chef","Cooks food in a restaurant"],
+      ["Plumber","Fixes water pipes and taps"],["Electrician","Repairs wires and switches"],["Gardener","Looks after plants and gardens"],
+      ["Librarian","Manages books in a library"],["Baker","Bakes bread and cakes"],["Mason","Builds walls with bricks"]
+    ];
+    const SCI_VITAMINS_DISEASES = [
+      ["Vitamin A","Night blindness"],["Vitamin B1","Beriberi"],["Vitamin C","Scurvy"],["Vitamin D","Rickets"],
+      ["Iodine","Goitre"],["Iron","Anaemia"],["Calcium","Weak bones and teeth"],["Protein","Kwashiorkor (stunted growth)"],
+      ["Vitamin K","Slow blood clotting"],["Vitamin B12","Pernicious anaemia"]
+    ];
+    const SCI_INSTRUMENTS_UNITS = [
+      ["Force","Newton (N)"],["Pressure","Pascal (Pa)"],["Energy / Work","Joule (J)"],["Power","Watt (W)"],
+      ["Electric Current","Ampere (A)"],["Frequency","Hertz (Hz)"],["Temperature (SI)","Kelvin (K)"],["Length (SI)","Metre (m)"],
+      ["Mass (SI)","Kilogram (kg)"],["Time (SI)","Second (s)"],["Speed (SI)","m/s"],["Loudness of Sound","Decibel (dB)"],
+      ["Electric Resistance","Ohm (Ω)"],["Electric Potential","Volt (V)"],["Area (SI)","Square metre (m²)"],["Volume (SI)","Cubic metre (m³)"]
+    ];
+    const SCI_MEASURING_TOOLS = [
+      ["Body temperature","Clinical thermometer"],["Atmospheric pressure","Barometer"],["Earthquake magnitude","Seismograph"],
+      ["Wind speed","Anemometer"],["Rainfall amount","Rain gauge"],["Vehicle speed","Speedometer"],
+      ["Distance travelled by vehicle","Odometer"],["Electric current","Ammeter"],["Tiny cells and microbes","Microscope"],
+      ["Distant planets and stars","Telescope"],["Heartbeats","Stethoscope"],["Humidity in air","Hygrometer"]
+    ];
+    const SCI_ACIDS_SOURCES = [
+      ["Lemon and Orange","Citric acid"],["Curd","Lactic acid"],["Vinegar","Acetic acid"],["Ant sting","Formic acid"],
+      ["Tamarind and Grapes","Tartaric acid"],["Spinach and Tomato","Oxalic acid"],["Apple","Malic acid"],["Amla (Indian Gooseberry)","Ascorbic acid (Vitamin C)"],
+      ["Baking soda (Base)","Sodium hydrogencarbonate"],["Limewater (Base)","Calcium hydroxide"],["Window cleaner (Base)","Ammonium hydroxide"],["Soap (Base)","Sodium / Potassium hydroxide"]
+    ];
+    const SCI_ORGANS_FUNCTIONS = [
+      ["Heart","Pumps blood throughout the body"],["Lungs","Exchange oxygen and carbon dioxide"],["Brain","Controls thoughts, memory, and actions"],
+      ["Stomach","Churns food with digestive juices"],["Kidneys","Filter waste from blood to form urine"],["Liver","Produces bile to help digest fats"],
+      ["Small intestine","Absorbs digested nutrients into blood"],["Skin","Protects body and senses touch/heat"],["Skeleton","Gives shape and protects internal organs"],
+      ["Red Blood Cells","Carry oxygen via haemoglobin"],["White Blood Cells","Fight disease-causing germs"],["Platelets","Help blood clot at a wound"]
+    ];
+    const SCI_PLANETS_FACTS = [
+      ["Mercury","Closest planet to the Sun and smallest planet"],["Venus","Hottest planet and Morning/Evening Star"],
+      ["Earth","Blue Planet with liquid water and life"],["Mars","Red Planet due to iron oxide dust"],
+      ["Jupiter","Largest planet with the Great Red Spot"],["Saturn","Famous for its prominent icy ring system"],
+      ["Uranus","Ice giant that rotates on its side"],["Neptune","Farthest major planet with supersonic winds"],
+      ["Sun","Star at the centre of our Solar System"],["Moon","Earth's only natural satellite"],
+      ["Milky Way","Our home spiral galaxy"],["Halley's Comet","Famous periodic comet visible every ~76 years"]
+    ];
+    const SCI_SEPARATION = [
+      ["Salt dissolved in water","Evaporation"],["Husk from heavier wheat grains","Winnowing"],["Small stones from rice","Handpicking"],
+      ["Tea leaves from brewed tea","Filtration (Strainer)"],["Bran from wheat flour","Sieving"],["Iron filings from sand","Magnetic separation"],
+      ["Muddy water settling down","Sedimentation & Decantation"],["Butter from curd","Churning"],["Camphor from salt","Sublimation"],["Oil floating on water","Separating funnel"]
+    ];
+
+    function buildExpandedEVSScience(cls, existing) {
+      const extra = [];
+      if (cls <= 3) {
+        extra.push.apply(extra, pairsToMCQs(SCI_ANIMAL_HOMES, function (a) { return `Where does a ${a} live?`; }, function (a, h) { return `${a} lives in a ${h}.`; }, "Match each animal to its natural home!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_ANIMAL_BABIES, function (a) { return `What is the baby of a ${a} called?`; }, function (a, b) { return `Young one of a ${a} is a ${b}.`; }, "Learn animal baby names!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_HELPERS, function (h) { return `What is the main work of a ${h}?`; }, function (h, w) { return `A ${h}: ${w}.`; }, "Community helpers make society run smoothly!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_ORGANS_FUNCTIONS.slice(0, 9), function (o) { return `What is the main job of our ${o}?`; }, function (o, f) { return `${o}: ${f}.`; }, "Know your body organs!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_PLANETS_FACTS.slice(0, 10), function (p) { return `Which fact is TRUE about ${p}?`; }, function (p, f) { return `${p}: ${f}.`; }, "Explore our Solar System!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_SEPARATION.slice(0, 8), function (m) { return `Which method separates: ${m}?`; }, function (m, s) { return `${m} → ${s}.`; }, "Everyday science at home!"));
+      } else if (cls <= 5) {
+        extra.push.apply(extra, pairsToMCQs(SCI_VITAMINS_DISEASES, function (v) { return `Deficiency of ${v} causes:`; }, function (v, d) { return `Lack of ${v} leads to ${d}.`; }, "Balanced diet prevents deficiency diseases!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_ORGANS_FUNCTIONS, function (o) { return `What is the main function of ${o}?`; }, function (o, f) { return `${o}: ${f}.`; }, "Human body systems work together!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_PLANETS_FACTS, function (p) { return `Which description matches ${p}?`; }, function (p, f) { return `${p}: ${f}.`; }, "Remember planet order: MVEMJSUN!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_SEPARATION, function (m) { return `Which separation method works best for: ${m}?`; }, function (m, s) { return `${m} is separated by ${s}.`; }, "Match mixture type to separation method!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_MEASURING_TOOLS, function (q) { return `Which instrument measures ${q}?`; }, function (q, t) { return `${t} measures ${q}.`; }, "Scientific instruments!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_ANIMAL_HOMES, function (a) { return `Identify the home/habitat of a ${a}:`; }, function (a, h) { return `${a} → ${h}.`; }, "Animal habitats!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_ANIMAL_BABIES, function (a) { return `What is the young one of a ${a} called?`; }, function (a, b) { return `${a} → ${b}.`; }, "Animal life cycles!"));
+      } else {
+        extra.push.apply(extra, pairsToMCQs(SCI_INSTRUMENTS_UNITS, function (q) { return `What is the standard SI unit of ${q}?`; }, function (q, u) { return `SI unit of ${q} is ${u}.`; }, "Memorise standard SI units for CBSE Science!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_MEASURING_TOOLS, function (q) { return `Which scientific instrument is used to measure/observe ${q}?`; }, function (q, t) { return `${t} is used for ${q}.`; }, "Match instrument to measurement!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_ACIDS_SOURCES, function (s) { return `Which acid or base is found in ${s}?`; }, function (s, a) { return `${s} contains ${a}.`; }, "Acids taste sour; bases feel soapy!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_ORGANS_FUNCTIONS, function (o) { return `In human biology, what is the role of ${o}?`; }, function (o, f) { return `${o}: ${f}.`; }, "Core NCERT Biology concept!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_VITAMINS_DISEASES, function (v) { return `Deficiency of ${v} results in:`; }, function (v, d) { return `${v} deficiency → ${d}.`; }, "Nutrition & Health!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_SEPARATION, function (m) { return `Which separation technique is used for: ${m}?`; }, function (m, s) { return `${m} → ${s}.`; }, "Separation of Substances!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_PLANETS_FACTS, function (p) { return `Which astronomical fact correctly describes ${p}?`; }, function (p, f) { return `${p}: ${f}.`; }, "Astronomy & Space Science!"));
+        extra.push.apply(extra, pairsToMCQs(SCI_HELPERS.slice(0, 12), function (h) { return `In science & society, what is the role of a ${h}?`; }, function (h, w) { return `${h}: ${w}.`; }, "Applied science roles!"));
+      }
+      return dedupePool(existing.concat(extra));
+    }
+
+    // --- SOCIAL SCIENCE 100+ STRUCTURED FACT TABLES ---
+    const SST_STATES_CAPITALS = [
+      ["Andhra Pradesh","Amaravati"],["Arunachal Pradesh","Itanagar"],["Assam","Dispur"],["Bihar","Patna"],
+      ["Chhattisgarh","Raipur"],["Goa","Panaji"],["Gujarat","Gandhinagar"],["Haryana","Chandigarh"],
+      ["Himachal Pradesh","Shimla"],["Jharkhand","Ranchi"],["Karnataka","Bengaluru"],["Kerala","Thiruvananthapuram"],
+      ["Madhya Pradesh","Bhopal"],["Maharashtra","Mumbai"],["Manipur","Imphal"],["Meghalaya","Shillong"],
+      ["Mizoram","Aizawl"],["Nagaland","Kohima"],["Odisha","Bhubaneswar"],["Punjab","Chandigarh"],
+      ["Rajasthan","Jaipur"],["Sikkim","Gangtok"],["Tamil Nadu","Chennai"],["Telangana","Hyderabad"],
+      ["Tripura","Agartala"],["Uttar Pradesh","Lucknow"],["Uttarakhand","Dehradun"],["West Bengal","Kolkata"],
+      ["Ladakh (UT)","Leh"],["Jammu & Kashmir (UT)","Srinagar / Jammu"],["Puducherry (UT)","Puducherry"],["Andaman & Nicobar (UT)","Sri Vijaya Puram (Port Blair)"]
+    ];
+    const SST_MONUMENTS_CITIES = [
+      ["Taj Mahal","Agra"],["Red Fort (Lal Qila)","New Delhi"],["Gateway of India","Mumbai"],["Hawa Mahal","Jaipur"],
+      ["Charminar","Hyderabad"],["Victoria Memorial","Kolkata"],["Meenakshi Temple","Madurai"],["Sun Temple","Konark"],
+      ["Golden Temple (Harmandir Sahib)","Amritsar"],["Mysore Palace","Mysuru"],["Ajanta & Ellora Caves","Chhatrapati Sambhajinagar"],
+      ["Sanchi Stupa","Madhya Pradesh"],["Brihadisvara Temple","Thanjavur"],["Qutub Minar","New Delhi"],["Hampi Ruins","Karnataka"],
+      ["Khajuraho Temples","Madhya Pradesh"],["Rani ki Vav","Patan (Gujarat)"],["Sabarmati Ashram","Ahmedabad"],
+      ["Cellular Jail","Port Blair"],["Statue of Unity","Kevadia (Gujarat)"]
+    ];
+    const SST_DANCES_FESTIVALS = [
+      ["Bharatanatyam","Tamil Nadu"],["Kathak","Uttar Pradesh"],["Kathakali","Kerala"],["Kuchipudi","Andhra Pradesh"],
+      ["Odissi","Odisha"],["Manipuri","Manipur"],["Sattriya","Assam"],["Mohiniyattam","Kerala"],
+      ["Garba & Dandiya","Gujarat"],["Bhangra & Giddha","Punjab"],["Lavani","Maharashtra"],["Bihu","Assam"],
+      ["Onam","Kerala"],["Pongal","Tamil Nadu"],["Durga Puja","West Bengal"],["Ganesh Chaturthi","Maharashtra"],
+      ["Hornbill Festival","Nagaland"],["Rath Yatra","Odisha"],["Chhath Puja","Bihar"],["Pushkar Fair","Rajasthan"]
+    ];
+    const SST_WORLD_GEO = [
+      ["Japan","Tokyo"],["France","Paris"],["United Kingdom","London"],["Germany","Berlin"],["Italy","Rome"],
+      ["Australia","Canberra"],["Canada","Ottawa"],["Brazil","Brasília"],["Egypt","Cairo"],["Russia","Moscow"],
+      ["Nepal","Kathmandu"],["Sri Lanka","Sri Jayawardenepura Kotte"],["Bhutan","Thimphu"],["Bangladesh","Dhaka"],["China","Beijing"],
+      ["United States","Washington, D.C."],["South Africa","Pretoria / Cape Town"],["Kenya","Nairobi"],["Spain","Madrid"],["Thailand","Bangkok"]
+    ];
+    const SST_RIVERS_FACTS = [
+      ["Ganga","Originates at Gangotri Glacier; longest river in India"],["Yamuna","Largest tributary of the Ganga; flows past Delhi & Agra"],
+      ["Brahmaputra","Known as Tsangpo in Tibet; flows through Assam"],["Narmada","West-flowing river emptying into the Arabian Sea"],
+      ["Godavari","Longest peninsular river, called Dakshina Ganga"],["Krishna","Originates near Mahabaleshwar in Maharashtra"],
+      ["Kaveri","Flows through Karnataka & Tamil Nadu into Bay of Bengal"],["Indus","Flows through Ladakh; gave India its name"],
+      ["Mahanadi","Flows through Chhattisgarh & Odisha; Hirakud Dam"],["Tapi","West-flowing river parallel to the Narmada"],
+      ["Nile","Longest river in Africa flowing into Mediterranean Sea"],["Amazon","Largest river by water volume in South America"]
+    ];
+    const SST_HISTORY_100 = [
+      ["Chandragupta Maurya","Founded the Mauryan Empire (~321 BCE)"],["Emperor Ashoka","Spread Dhamma after the Kalinga War (261 BCE)"],
+      ["Samudragupta","Known as the 'Napoleon of India' of the Gupta dynasty"],["Chandragupta II (Vikramaditya)","Patron of Kalidasa and Navratnas"],
+      ["Harshavardhana","Ruled from Kannauj; visited by Chinese pilgrim Xuanzang"],["Pulakeshin II","Famous Chalukya ruler who defeated Harsha"],
+      ["Rajaraja Chola I","Built the Brihadisvara Temple at Thanjavur"],["Rajendra Chola I","Expanded Chola naval power to Southeast Asia"],
+      ["Qutb-ud-din Aibak","Founded the Delhi Sultanate (Slave Dynasty) in 1206"],["Iltutmish","Completed the Qutub Minar and introduced silver Tanka"],
+      ["Razia Sultan","First and only woman ruler of the Delhi Sultanate"],["Alauddin Khalji","Introduced strict market control reforms"],
+      ["Muhammad bin Tughluq","Shifted capital from Delhi to Daulatabad"],["Babur","Founded the Mughal Empire after Battle of Panipat (1526)"],
+      ["Sher Shah Suri","Built the Grand Trunk Road and introduced the Rupiya"],["Emperor Akbar","Introduced Din-i-Ilahi and Sulh-i-Kul policy"],
+      ["Maharana Pratap","Fought bravely in the Battle of Haldighati (1576)"],["Shah Jahan","Built Taj Mahal, Red Fort, and Jama Masjid"],
+      ["Chhatrapati Shivaji Maharaj","Founded the Maratha Empire; crowned at Raigad (1674)"],["Ahilyabai Holkar","Wise Maratha queen of Indore who rebuilt temples & ghats"],
+      ["Tipu Sultan","Known as the 'Tiger of Mysore'; used iron-cased rockets"],["Siraj-ud-Daulah","Nawab of Bengal defeated at Battle of Plassey (1757)"],
+      ["Mangal Pandey","Sparked the 1857 Revolt at Barrackpore"],["Rani Lakshmibai","Heroine of Jhansi in the 1857 Revolt"],
+      ["Tantia Tope","Brilliant guerrilla general of the 1857 Revolt"],["Raja Ram Mohan Roy","Founded Brahmo Samaj (1828); opposed Sati"],
+      ["Ishwar Chandra Vidyasagar","Championed Widow Remarriage Act (1856)"],["Swami Dayananda Saraswati","Founded Arya Samaj (1875)"],
+      ["Swami Vivekananda","Founded Ramakrishna Mission; spoke at Chicago (1893)"],["Jyotirao Phule","Founded Satyashodhak Samaj in Maharashtra"],
+      ["Savitribai Phule","Opened India's first girls' school in Pune (1848)"],["Dadabhai Naoroji","'Grand Old Man of India'; exposed Drain of Wealth"],
+      ["Bal Gangadhar Tilak","Gave slogan 'Swaraj is my birthright'"],["Lala Lajpat Rai","Known as 'Punjab Kesari'; protested Simon Commission"],
+      ["Mahatma Gandhi","Led Champaran, Non-Cooperation, Dandi March & Quit India"],["Sardar Vallabhbhai Patel","'Iron Man of India'; integrated 560+ princely states"],
+      ["Netaji Subhas Chandra Bose","Led Azad Hind Fauj (INA); slogan 'Jai Hind'"],["Bhagat Singh","Revolutionary freedom fighter; 'Inquilab Zindabad'"],
+      ["Dr. B. R. Ambedkar","Chairman of Drafting Committee of Indian Constitution"],["Jawaharlal Nehru","First Prime Minister of independent India (1947)"],
+      ["Dr. Rajendra Prasad","First President of the Republic of India (1950)"],["Sarojini Naidu","'Nightingale of India'; first woman Governor of an Indian state"],
+      ["Kalidasa","Great Sanskrit poet who wrote Shakuntala & Meghaduta"],["Aryabhata","Ancient mathematician who gave place value zero & Earth's rotation"],
+      ["Banabhatta","Wrote Harshacharita, biography of King Harsha"],["Megasthenes","Greek ambassador who wrote 'Indica' in Mauryan court"],
+      ["Faxian (Fa-Hien)","Chinese pilgrim who visited India during Gupta reign"],["Ibn Battuta","Moroccan traveller who visited Delhi under Tughluq"],
+      ["1526","First Battle of Panipat (Babur vs Ibrahim Lodi)"],["1757","Battle of Plassey (British control over Bengal)"],
+      ["1764","Battle of Buxar (Diwani rights to East India Company)"],["1857","First War of Indian Independence (Great Revolt)"],
+      ["1885","Foundation of the Indian National Congress (INC)"],["1905","Partition of Bengal & Swadeshi Movement"],
+      ["1919","Jallianwala Bagh Massacre in Amritsar"],["1920","Launch of Non-Cooperation Movement"],
+      ["1930","Dandi March (Civil Disobedience Movement)"],["1942","Quit India Movement ('Do or Die')"],
+      ["15 August 1947","India achieved Independence"],["26 January 1950","Constitution of India came into effect (Republic Day)"]
+    ];
+    const SST_CIVICS_100 = [
+      ["Preamble","Introductory statement outlining the ideals of the Constitution"],["Sovereign","India is completely independent in internal & external affairs"],
+      ["Secular","The State has no official religion and respects all faiths equally"],["Democratic","Government elected by the people through free elections"],
+      ["Republic","Head of State (President) is elected, not a hereditary monarch"],["Universal Adult Franchise","Every citizen aged 18+ has the right to vote without discrimination"],
+      ["Article 14","Equality before law for all citizens"],["Article 15","Prohibition of discrimination on religion, race, caste, sex, or birth"],
+      ["Article 17","Abolition of Untouchability in all forms"],["Article 19","Six freedoms including speech, expression, and assembly"],
+      ["Article 21","Protection of Life and Personal Liberty"],["Article 21A","Right to Free and Compulsory Education (ages 6–14)"],
+      ["Article 24","Prohibition of child labour in factories/mines (under age 14)"],["Article 32","Right to Constitutional Remedies (move Supreme Court)"],
+      ["Article 51A","Fundamental Duties of every Indian citizen"],["Lok Sabha","Lower House of Parliament directly elected for 5 years"],
+      ["Rajya Sabha","Upper House (Council of States), a permanent house"],["Speaker of Lok Sabha","Presiding officer who conducts Lok Sabha sessions"],
+      ["Vice President of India","Ex-officio Chairman of the Rajya Sabha"],["President of India","Constitutional Head of State & Supreme Commander of Armed Forces"],
+      ["Prime Minister","Head of the Union Government and Council of Ministers"],["Governor","Constitutional head of an Indian State appointed by President"],
+      ["Chief Minister","Head of the State Government leading the majority in Vidhan Sabha"],["MLA","Member of Legislative Assembly elected from a state constituency"],
+      ["MP","Member of Parliament representing a constituency in Lok/Rajya Sabha"],["Supreme Court","Highest court of appeal and guardian of the Constitution"],
+      ["High Court","Highest judicial court at the State level"],["PIL (Public Interest Litigation)","Allows citizens to approach courts for public welfare"],
+      ["FIR (First Information Report)","First written record of a cognizable offence at a police station"],["Independent Judiciary","Courts free from pressure of Legislature and Executive"],
+      ["Federalism","Division of powers between Central, State, and Local governments"],["Separation of Powers","Checks and balances among Legislature, Executive, and Judiciary"],
+      ["Union List","Subjects like Defence, Railways, and Foreign Affairs (Central Govt)"],["State List","Subjects like Police, Agriculture, and State Health (State Govt)"],
+      ["Concurrent List","Subjects like Education and Forests (both Centre & States)"],["Election Commission of India","Independent body that conducts free and fair elections"],
+      ["EVM","Electronic Voting Machine used in Indian elections"],["Coalition Government","Government formed when multiple parties join to get a majority"],
+      ["Question Hour","First hour of Parliament session when MPs question ministers"],["Money Bill","Bill dealing with taxes/spending, introduced only in Lok Sabha"],
+      ["Gram Sabha","Assembly of all adult voters in a village"],["Gram Panchayat","Elected village council headed by a Sarpanch"],
+      ["Panchayat Samiti","Middle tier of Panchayati Raj at the Block level"],["Zila Parishad","Top tier of Panchayati Raj at the District level"],
+      ["Municipal Corporation","Urban local body for large cities, headed by a Mayor"],["Municipal Council","Urban local body for smaller towns (Nagar Palika)"],
+      ["Patwari (Lekhpal)","Village official who measures land and maintains land records"],["District Collector (DM)","Senior IAS officer heading district administration"],
+      ["RTI Act (2005)","Right to Information — lets citizens ask govt for public records"],["RTE Act (2009)","Right to Education ensuring free elementary schooling"],
+      ["Minimum age to vote","18 years in India"],["Minimum age for Lok Sabha MP / MLA","25 years"],
+      ["Minimum age for Rajya Sabha MP","30 years"],["Minimum age for President / Governor","35 years"],
+      ["Term of Lok Sabha & Vidhan Sabha","5 years"],["Term of a Rajya Sabha member","6 years (1/3rd retire every 2 years)"],
+      ["Number of Fundamental Rights","6 Fundamental Rights in the Indian Constitution"],["Number of Fundamental Duties","11 Fundamental Duties (Article 51A)"],
+      ["Constituent Assembly Adoption Date","26 November 1949 (Constitution Day)"],["4th Pillar of Democracy","Free and independent Media"]
+    ];
+
+    function buildExpandedSST(cls, subTopic, existing) {
+      const extra = [];
+      if (subTopic === "sst_history") {
+        extra.push.apply(extra, pairsToMCQs(SST_HISTORY_100, function (k) { return `In Indian History, who/what is associated with '${k}'?`; }, function (k, v) { return `${k}: ${v}.`; }, "Connect key rulers, reformers, battles & years!"));
+        const allHKeys = SST_HISTORY_100.map(function (x) { return x[0]; });
+        SST_HISTORY_100.slice(0, 48).forEach(function (p) {
+          extra.push({ q: `Identify the historical figure or year: "${p[1]}"`, opts: [p[0]].concat(pick3Wrong(allHKeys, p[0])), ans: p[0], steps: [`${p[1]} → ${p[0]}.`], tip: "Key CBSE History milestone!" });
+        });
+      } else if (subTopic === "sst_geo") {
+        extra.push.apply(extra, pairsToMCQs(SST_STATES_CAPITALS, function (s) { return `What is the capital of ${s}?`; }, function (s, c) { return `Capital of ${s} is ${c}.`; }, "Know all 28 Indian States & UTs!"));
+        extra.push.apply(extra, pairsToMCQs(SST_WORLD_GEO, function (c) { return `What is the capital city of ${c}?`; }, function (c, cap) { return `${c} → ${cap}.`; }, "World Geography Capitals!"));
+        extra.push.apply(extra, pairsToMCQs(SST_RIVERS_FACTS, function (r) { return `Which geographic fact is true about the ${r} River?`; }, function (r, f) { return `${r}: ${f}.`; }, "Major Indian & World Rivers!"));
+        extra.push.apply(extra, pairsToMCQs(SST_MONUMENTS_CITIES, function (m) { return `Where is the famous '${m}' located?`; }, function (m, c) { return `${m} is located in ${c}.`; }, "Indian Heritage & Map Locations!"));
+        extra.push.apply(extra, pairsToMCQs(SST_DANCES_FESTIVALS, function (d) { return `Which Indian state is famous for '${d}'?`; }, function (d, s) { return `${d} belongs to ${s}.`; }, "Cultural Geography of India!"));
+      } else if (subTopic === "sst_civics") {
+        extra.push.apply(extra, pairsToMCQs(SST_CIVICS_100, function (k) { return `In Indian Civics, what does '${k}' refer to?`; }, function (k, v) { return `${k}: ${v}.`; }, "NCERT Social & Political Life!"));
+        const allKeys = SST_CIVICS_100.map(function (x) { return x[0]; });
+        SST_CIVICS_100.slice(0, 50).forEach(function (p) {
+          extra.push({ q: `Which constitutional term or body matches: "${p[1]}"?`, opts: [p[0]].concat(pick3Wrong(allKeys, p[0])), ans: p[0], steps: [`${p[1]} → ${p[0]}.`], tip: "Master key Indian Constitution & Civics terms!" });
+        });
+      } else {
+        // sst_all (Classes 1–5 India & GK / Social Studies, or Class 6–8 SST Mix)
+        extra.push.apply(extra, pairsToMCQs(SST_STATES_CAPITALS, function (s) { return `What is the capital of ${s}?`; }, function (s, c) { return `Capital of ${s} is ${c}.`; }, "Indian States & Capitals!"));
+        extra.push.apply(extra, pairsToMCQs(SST_MONUMENTS_CITIES, function (m) { return `In which city/state is '${m}' located?`; }, function (m, c) { return `${m} → ${c}.`; }, "Famous Indian Heritage!"));
+        extra.push.apply(extra, pairsToMCQs(SST_DANCES_FESTIVALS, function (d) { return `'${d}' is famously celebrated/performed in which Indian state?`; }, function (d, s) { return `${d} → ${s}.`; }, "Unity in Diversity of India!"));
+        extra.push.apply(extra, pairsToMCQs(SST_RIVERS_FACTS, function (r) { return `Which fact describes the ${r} River?`; }, function (r, f) { return `${r}: ${f}.`; }, "Major Rivers!"));
+        extra.push.apply(extra, pairsToMCQs(SST_WORLD_GEO, function (c) { return `What is the capital of ${c}?`; }, function (c, cap) { return `${c} → ${cap}.`; }, "World Countries & Capitals!"));
+        if (cls >= 3) {
+          extra.push.apply(extra, pairsToMCQs(SST_HISTORY_100.slice(20, 42), function (k) { return `Who/what is known for: '${k}'?`; }, function (k, v) { return `${k}: ${v}.`; }, "Indian History & Freedom Struggle!"));
+        }
+        if (cls >= 5) {
+          extra.push.apply(extra, pairsToMCQs(SST_CIVICS_100.slice(0, 25), function (k) { return `In Civics, what does '${k}' mean?`; }, function (k, v) { return `${k}: ${v}.`; }, "Indian Constitution & Governance!"));
+        }
+      }
+      return dedupePool(existing.concat(extra));
+    }
+
+    // --- HINDI 100+ EXPANSION TABLES (VYAKARAN, GADYANSH, LEKHAN) ---
+    const HIN_VILOM_EXTRA = [
+      ["आकाश","पाताल"],["आदि","अंत"],["आय","व्यय"],["आयात","निर्यात"],["उचित","अनुचित"],
+      ["उत्थान","पतन"],["उपकार","अपकार"],["एक","अनेक"],["कच्चा","पक्का"],["खरा","खोटा"],
+      ["गहरा","उथला"],["गुण","दोष"],["चतुर","मूर्ख"],["जन्म","मृत्यु"],["जड़","चेतन"],
+      ["तीव्र","मंद"],["दयालु","निर्दयी"],["धनी","निर्धन"],["निरक्षर","साक्षर"],["पक्ष","विपक्ष"],
+      ["पाप","पुण्य"],["प्रेम","घृणा"],["बाढ़","सूखा"],["मौन","मुखर"],["यश","अपयश"],
+      ["रक्षक","भक्षक"],["राजा","रंक"],["लिखित","मौखिक"],["वरदान","अभिशाप"],["शांति","अशांति"]
+    ];
+    const HIN_PARYAY_EXTRA = [
+      ["अमृत","सुधा"],["असुर","दानव"],["अश्व","घोड़ा"],["इंद्र","देवराज"],["ईश्वर","प्रभु"],
+      ["कपड़ा","वस्त्र"],["किनारा","तट"],["किरण","रश्मि"],["कोयल","पिक"],["गंगा","भागीरथी"],
+      ["गणेश","गजानन"],["गाय","धेनु"],["जंगल","वन"],["तलवार","खड्ग"],["तालाब","सरोवर"],
+      ["दीपक","दीया"],["दूध","दुग्ध"],["देवता","सुर"],["धन","संपत्ति"],["नौका","नाव"],
+      ["पक्षी","खग"],["पत्थर","पाषाण"],["बिजली","विद्युत"],["भौंरा","भ्रमर"],["मछली","मीन"],
+      ["मोर","मयूर"],["राजा","नृप"],["साँप","सर्प"],["सिंह","शेर"],["हाथी","गज"]
+    ];
+    const HIN_EK_SHABD = [
+      ["जो सब कुछ जानता हो","सर्वज्ञ"],["जो कभी न मरे","अमर"],["जिसका कोई शत्रु न हो","अजातशत्रु"],
+      ["जो देखने योग्य हो","दर्शनीय"],["जिसका अंत न हो","अनंत"],["जो प्रतिदिन होता हो","दैनिक"],
+      ["सप्ताह में एक बार होने वाला","साप्ताहिक"],["मास में एक बार होने वाला","मासिक"],["वर्ष में एक बार होने वाला","वार्षिक"],
+      ["कम बोलने वाला","मितभाषी"],["बहुत बोलने वाला","वाचाल"],["जो पढ़ा-लिखा हो","साक्षर"],
+      ["जो ईश्वर को मानता हो","आस्तिक"],["जो ईश्वर को न मानता हो","नास्तिक"],["जहाँ पहुँचना कठिन हो","दुर्गम"],
+      ["जहाँ पहुँचना सरल हो","सुगम"],["दूसरों का उपकार करने वाला","परोपकारी"],["अच्छा आचरण करने वाला","सदाचारी"],
+      ["जो जल में रहता हो","जलचर"],["जो आकाश में उड़ता हो","नभचर"],["चित्र बनाने वाला","चित्रकार"],
+      ["कविता लिखने वाला","कवि"],["मिट्टी के बर्तन बनाने वाला","कुम्हार"],["सोने के गहने बनाने वाला","सुनार"],["साथ पढ़ने वाला","सहपाठी"]
+    ];
+    const HIN_SPELLING_100 = [
+      ["विद्यालय","विध्यालय","विदयालय","वीद्यालय"],["पर्यावरण","प्रयावरण","पर्यावरन","परयावरण"],["आशीर्वाद","आशिर्वाद","अशीर्वाद","आशीरवाद"],
+      ["कवयित्री","कवियत्री","कविइत्री","कवयत्री"],["उज्ज्वल","उज्वल","उज्जवल","ऊज्ज्वल"],["परीक्षा","परिक्षा","पारीक्षा","परीक्शा"],
+      ["अतिथि","अतीथि","अतिथी","अतीथी"],["गृहकार्य","ग्रहकार्य","गृहकारय","गृहाकार्य"],["स्वास्थ्य","सवास्थ्य","स्वास्थ","स्वास्थय"],
+      ["स्वतंत्रता","स्वतनत्रता","स्वतंत्राता","सवतंत्रता"],["परिश्रम","परीश्रम","परिशरम","प्रिश्रम"],["सूर्योदय","सुरयोदय","सूर्योदया","सूयौदय"],
+      ["अध्यापक","अध्यपक","अध्यापाक","अधयापक"],["हिमालय","हीमालय","हिमलय","हिमालया"],["तिरंगा","तीरंगा","तिरगा","तिंरगा"],
+      ["नमस्कार","नम्सकार","नमसकार","नामस्कार"],["पुस्तकालय","पुस्तकलय","पुसतकलय","पुस्तकालया"],["प्रतीक्षा","प्रतिक्षा","प्रतीक्शा","प्रतीषा"],
+      ["विज्ञान","वीज्ञान","विग्यान","विज्ञन"],["संस्कृति","संसकृति","संस्कृती","संस्क्रीति"],["जिज्ञासा","जीज्ञासा","जिग्यासा","जिज्ञाशा"],
+      ["अनुशासन","अनुशाशन","अनूशासन","अनुसासन"],["कर्तव्य","कतर्व्य","कर्तवय","करतव्य"],["महात्मा","महातमा","महात्म्मा","माहात्मा"],
+      ["उत्साह","ऊत्साह","उतसाह","उत्साहा"],["सप्ताह","सपताह","सप्ताहा","सप्तह"],["चिड़िया","चीड़िया","चिड़ीया","चिडिया"],
+      ["त्योहार","त्यौहार","तियोहार","त्योहारा"],["कृपया","क्रपया","कृप्या","क्रीपया"],["समुद्र","समुदर","समूद्र","समुन्द्र"]
+    ];
+    const HIN_JUMBLE_100 = [
+      "सूर्य पूर्व दिशा में उगता है।","हम प्रतिदिन समय पर स्कूल जाते हैं।","पेड़ हमें शुद्ध हवा और फल देते हैं।","भारत हमारा प्यारा महान देश है।",
+      "किसान खेत में अनाज उगाता है।","मोर वर्षा ऋतु में नाचता है।","पुस्तकें हमारी सबसे अच्छी मित्र हैं।","हमें बड़ों का आदर करना चाहिए।",
+      "बच्चे बगीचे में खुशी से खेलते हैं।","मीरा रोज़ सुमधुर गीत गाती है।","गंगा भारत की पवित्र नदी है।","कमल भारत का राष्ट्रीय फूल है।",
+      "बाघ भारत का राष्ट्रीय पशु है।","हमें पानी व्यर्थ नहीं बहाना चाहिए।","सुबह की सैर स्वास्थ्य के लिए अच्छी है।","अच्छी आदतें हमें सफल बनाती हैं।",
+      "मेहनत करने वाला कभी नहीं हारता।","तितली रंग-बिरंगे फूलों पर बैठती है।","चिड़िया पेड़ पर घोंसला बनाती है।","दादी हमें रोचक कहानियाँ सुनाती हैं।",
+      "दीपावली को दीपों का त्योहार कहते हैं।","होली रंगों और प्रेम का पर्व है।","आकाश में रात को तारे चमकते हैं।","गाय हमें पौष्टिक दूध देती है।",
+      "हाथी जंगल का सबसे बड़ा जानवर है।","कुम्हार मिट्टी से सुंदर घड़े बनाता है।","अध्यापक हमें ज्ञान का मार्ग दिखाते हैं।","डाकिया घर-घर पत्र पहुँचाता है।",
+      "स्वच्छ भारत हमारा सुंदर सपना है।","समय बहुत मूल्यवान होता है।","सदा सत्य और मधुर वचन बोलो।","एकता में बहुत बड़ी शक्ति होती है।",
+      "कछुआ धीरे-धीरे पर लगातार चलता है।","चींटी कड़ी मेहनत से अनाज जोड़ती है।","हिमालय भारत के उत्तर में स्थित है।","तिरंगा हमारे देश का गौरव है।",
+      "पेड़ लगाओ और धरती को हरा बनाओ।","खेलने से शरीर स्वस्थ और चुस्त रहता है।"
+    ];
+    const HIN_PASSAGES_EXTRA = [
+      ["हिमालय भारत की उत्तरी सीमा पर स्थित सबसे ऊँची पर्वतमाला है। इसकी चोटियाँ वर्ष भर बर्फ़ से ढकी रहती हैं। गंगा और यमुना जैसी पवित्र नदियाँ यहीं से निकलती हैं।",
+        [["हिमालय भारत की किस दिशा में स्थित है?","उत्तर","दक्षिण","पूर्व","पश्चिम"],["हिमालय की चोटियाँ वर्ष भर किससे ढकी रहती हैं?","बर्फ़ से","रेत से","पत्तों से","मिट्टी से"],["गंगा और यमुना नदियाँ कहाँ से निकलती हैं?","हिमालय से","रेगिस्तान से","समुद्र से","तालाब से"],["'हिमालय' कैसी पर्वतमाला है?","सबसे ऊँची","सबसे छोटी","सूखी","रेतीली"]]],
+      ["मधुमक्खियाँ फूलों का मीठा रस चूसकर शहद बनाती हैं। वे छत्ते में मिल-जुलकर रहती हैं और बहुत परिश्रमी होती हैं। शहद हमारे स्वास्थ्य के लिए अत्यंत लाभदायक होता है।",
+        [["मधुमक्खियाँ क्या बनाती हैं?","शहद","दूध","नमक","तेल"],["मधुमक्खियाँ कहाँ रहती हैं?","छत्ते में","बिल में","घोंसले में","गुफ़ा में"],["मधुमक्खियाँ फूलों से क्या चूसती हैं?","मीठा रस","पानी","धूल","पत्ते"],["मधुमक्खियाँ स्वभाव से कैसी होती हैं?","बहुत परिश्रमी","आलसी","डरपोक","अकेली"]]],
+      ["भारत में अनेक त्योहार मिल-जुलकर मनाए जाते हैं। दीपावली पर लोग घर सजाते हैं और मिट्टी के दीये जलाते हैं। होली पर सब एक-दूसरे को रंग लगाकर गले मिलते हैं।",
+        [["दीपावली पर लोग क्या जलाते हैं?","मिट्टी के दीये","बर्फ़","पत्थर","पानी"],["होली पर लोग क्या लगाकर गले मिलते हैं?","रंग","मिट्टी","धुआँ","तेल"],["भारत में त्योहार कैसे मनाए जाते हैं?","मिल-जुलकर","अलग-अलग","गुस्से से","चुपचाप"],["दीपावली पर लोग क्या सजाते हैं?","अपना घर","समुद्र","आकाश","जंगल"]]],
+      ["जल ही जीवन है। बिना पानी के मनुष्य, पशु-पक्षी और पेड़-पौधे जीवित नहीं रह सकते। हमें नल खुला नहीं छोड़ना चाहिए और वर्षा का जल बचाना चाहिए।",
+        [["'जल ही जीवन है' का क्या अर्थ है?","पानी के बिना जीवन संभव नहीं","पानी बेकार है","पानी केवल नहाने के लिए है","पानी कम ज़रूरी है"],["हमें क्या खुला नहीं छोड़ना चाहिए?","नल","किताब","खिड़की","दरवाज़ा"],["हमें किसका जल बचाना चाहिए?","वर्षा का जल","गंदा नाला","धुआँ","कचरा"],["पानी किनके लिए ज़रूरी है?","मनुष्य, पशु-पक्षी और पेड़-पौधे सभी के लिए","केवल मछलियों के लिए","केवल पेड़ों के लिए","केवल गाड़ियों के लिए"]]],
+      ["किसान हमारे देश के अन्नदाता हैं। वे धूप, सर्दी और बारिश की परवाह किए बिना खेतों में कठिन परिश्रम करते हैं। उन्हीं की मेहनत से हमें रोज़ भोजन मिलता है।",
+        [["हमारे देश के अन्नदाता कौन हैं?","किसान","पायलट","गायक","चित्रकार"],["किसान कहाँ परिश्रम करते हैं?","खेतों में","अंतरिक्ष में","समुद्र में","सिनेमा में"],["किसानों की मेहनत से हमें क्या मिलता है?","रोज़ भोजन (अन्न)","खिलौने","कंप्यूटर","गाड़ियाँ"],["किसान किसकी परवाह नहीं करते?","धूप, सर्दी और बारिश की","फ़सल की","बीज की","मिट्टी की"]]],
+      ["समय बहुत कीमती है। बीता हुआ समय कभी वापस नहीं आता। जो विद्यार्थी समय का सही उपयोग करते हैं, वे जीवन में अवश्य सफल होते हैं।",
+        [["क्या कभी वापस नहीं आता?","बीता हुआ समय","खिलौना","किताब","पेंसिल"],["जीवन में कौन अवश्य सफल होते हैं?","समय का सही उपयोग करने वाले विद्यार्थी","देर से उठने वाले","आलसी लोग","समय गँवाने वाले"],["समय कैसा होता है?","बहुत कीमती","सस्ता","बेकार","असीमित"],["इस गद्यांश से क्या शिक्षा मिलती है?","समय का सदुपयोग करना चाहिए","आराम करते रहना चाहिए","पढ़ाई टालनी चाहिए","देर से काम करना चाहिए"]]],
+      ["तिरंगा भारत का राष्ट्रीय ध्वज है। इसमें सबसे ऊपर केसरिया, बीच में सफ़ेद और नीचे हरा रंग होता है। सफ़ेद पट्टी के बीच नीले रंग का अशोक चक्र है जिसमें 24 तीलियाँ हैं।",
+        [["तिरंगे में सबसे ऊपर कौन-सा रंग है?","केसरिया","हरा","सफ़ेद","नीला"],["अशोक चक्र में कितनी तीलियाँ हैं?","24","12","20","30"],["अशोक चक्र किस रंग का है?","नीला","लाल","पीला","काला"],["तिरंगे में सबसे नीचे कौन-सा रंग है?","हरा","केसरिया","सफ़ेद","बैंगनी"]]],
+      ["गाय एक शांत और उपयोगी पालतू पशु है। वह हरी घास और चारा खाती है। गाय का दूध बच्चों के लिए बहुत पौष्टिक होता है और उससे दही, मक्खन तथा घी बनता है।",
+        [["गाय कैसा पशु है?","शांत और उपयोगी पालतू पशु","हिंसक जंगली पशु","समुद्री जीव","पक्षी"],["गाय क्या खाती है?","हरी घास और चारा","मांस","पत्थर","कागज़"],["गाय के दूध से क्या बनता है?","दही, मक्खन और घी","लोहा","काँच","प्लास्टिक"],["गाय का दूध बच्चों के लिए कैसा होता है?","बहुत पौष्टिक","हानिकारक","कड़वा","बेकार"]]],
+      ["हाथी धरती का सबसे विशाल प्राणी है। इसकी लंबी सूँड़ बहुत मज़बूत होती है जिससे वह भारी लट्ठे उठा सकता है और पानी पी सकता है। हाथी झुंड में रहना पसंद करते हैं।",
+        [["धरती का सबसे विशाल प्राणी कौन है?","हाथी","खरगोश","बिल्ली","कछुआ"],["हाथी पानी किससे पीता है?","अपनी लंबी सूँड़ से","पूंछ से","कान से","पैर से"],["हाथी कैसे रहना पसंद करते हैं?","झुंड में","अकेले","घोंसले में","पानी के नीचे"],["हाथी की सूँड़ कैसी होती है?","लंबी और मज़बूत","छोटी","पंख जैसी","काँच जैसी"]]],
+      ["गंगा भारत की सबसे लंबी और पवित्र नदी है। यह हिमालय के गंगोत्री हिमनद से निकलकर बंगाल की खाड़ी में मिलती है। हमें नदियों को स्वच्छ रखना चाहिए।",
+        [["गंगा नदी कहाँ से निकलती है?","गंगोत्री हिमनद से","अरब सागर से","थार मरुस्थल से","कन्याकुमारी से"],["गंगा अंत में कहाँ मिलती है?","बंगाल की खाड़ी में","हिंद महासागर में सीधे","आर्कटिक में","प्रशांत में"],["गंगा कैसी नदी है?","सबसे लंबी और पवित्र","सबसे छोटी","सूखी","जमी हुई"],["हमें नदियों के साथ क्या करना चाहिए?","उन्हें स्वच्छ रखना चाहिए","कचरा डालना चाहिए","सुखा देना चाहिए","गंदा करना चाहिए"]]],
+      ["खेल हमारे जीवन का महत्वपूर्ण हिस्सा हैं। क्रिकेट, हॉकी, कबड्डी और खो-खो भारत के लोकप्रिय खेल हैं। खेलने से शरीर स्वस्थ रहता है और टीम भावना बढ़ती है।",
+        [["खेलने से हमारे शरीर पर क्या असर होता है?","शरीर स्वस्थ रहता है","कमज़ोरी आती है","नींद नहीं आती","आलस बढ़ता है"],["खेलों से कौन-सी भावना बढ़ती है?","टीम भावना","ईर्ष्या","क्रोध","डर"],["इनमें से कौन-सा भारत का लोकप्रिय खेल है?","कबड्डी और हॉकी","पत्थर फेंकना","शोर मचाना","टीवी देखना"],["खेल हमारे जीवन का कैसा हिस्सा हैं?","महत्वपूर्ण हिस्सा","बेकार हिस्सा","हानिकारक हिस्सा","छोटा नुकसान"]]],
+      ["कागज़ हमें पेड़ों से मिलता है। हर साल लाखों पेड़ कागज़ बनाने के लिए काटे जाते हैं। इसलिए हमें कॉपी के पन्ने बर्बाद नहीं करने चाहिए और पुराने कागज़ का पुनर्चक्रण करना चाहिए।",
+        [["कागज़ मुख्यतः किससे बनता है?","पेड़ों से","लोहे से","प्लास्टिक से","पत्थर से"],["हमें कॉपी के पन्नों के साथ क्या नहीं करना चाहिए?","बर्बाद नहीं करना चाहिए","लिखना नहीं चाहिए","पढ़ना नहीं चाहिए","सहेजना नहीं चाहिए"],["पुराने कागज़ को फिर से उपयोगी बनाना क्या कहलाता है?","पुनर्चक्रण (रीसाइक्लिंग)","जलाना","फेंकना","भिगोना"],["कागज़ बचाने से किसकी रक्षा होती है?","पेड़ों और जंगलों की","पत्थरों की","रेत की","धुएँ की"]]],
+      ["मोर भारत का राष्ट्रीय पक्षी है। इसके रंग-बिरंगे लंबे पंख बहुत सुंदर होते हैं। जब आकाश में काले बादल छाते हैं, तो मोर पंख फैलाकर नाचता है।",
+        [["भारत का राष्ट्रीय पक्षी कौन है?","मोर","कौआ","कबूतर","तोता"],["मोर कब पंख फैलाकर नाचता है?","जब काले बादल छाते हैं","बर्फ़ गिरने पर","आधी रात को","तेज़ गर्मी में"],["मोर के पंख कैसे होते हैं?","रंग-बिरंगे और लंबे","केवल काले","छोटे सफ़ेद","पत्थर जैसे"],["मोर की सुंदरता किसमें है?","उसके रंग-बिरंगे पंखों में","उसके दाँतों में","उसके सींगों में","उसकी सूँड़ में"]]],
+      ["कंप्यूटर आज के युग का एक अद्भुत यंत्र है। इससे हम पढ़ाई, गणना, चित्रकारी और दुनिया भर की जानकारी कुछ ही सेकंड में प्राप्त कर सकते हैं। इसका उपयोग सही और सीमित समय के लिए करना चाहिए।",
+        [["कंप्यूटर कैसा यंत्र है?","आज के युग का अद्भुत यंत्र","प्राचीन हथियार","खिलौना मात्र","वाहन"],["कंप्यूटर से हम क्या कर सकते हैं?","पढ़ाई, गणना और जानकारी प्राप्त करना","केवल सोना","खाना पकाना","पेड़ उगाना"],["कंप्यूटर का उपयोग कैसे करना चाहिए?","सही और सीमित समय के लिए","पूरी रात जागकर","बिना रुके","पढ़ाई छोड़कर"],["कंप्यूटर जानकारी कितनी देर में दे सकता है?","कुछ ही सेकंड में","कई सालों में","महीनों में","कभी नहीं"]]],
+      ["संतुलित आहार हमें स्वस्थ और ऊर्जावान रखता है। इसमें दाल, रोटी, हरी सब्ज़ियाँ, फल और दूध शामिल होने चाहिए। जंक फ़ूड ज़्यादा खाने से शरीर में कमज़ोरी और मोटापा आ सकता है।",
+        [["संतुलित आहार हमें कैसा रखता है?","स्वस्थ और ऊर्जावान","बीमार","कमज़ोर","थका हुआ"],["संतुलित आहार में क्या शामिल होना चाहिए?","दाल, रोटी, हरी सब्ज़ियाँ, फल और दूध","केवल चिप्स","केवल कोल्ड ड्रिंक","केवल मिठाई"],["ज़्यादा जंक फ़ूड खाने से क्या हो सकता है?","कमज़ोरी और मोटापा","तेज़ बुद्धि","लंबी ऊँचाई","मज़बूत दाँत"],["'स्वस्थ' का विलोम शब्द क्या है?","अस्वस्थ","मज़बूत","चुस्त","खुश"]]],
+      ["डॉ. ए. पी. जे. अब्दुल कलाम को भारत का 'मिसाइल मैन' कहा जाता है। वे एक महान वैज्ञानिक और भारत के ग्यारहवें राष्ट्रपति थे। वे बच्चों से बहुत प्रेम करते थे और बड़े सपने देखने की प्रेरणा देते थे।",
+        [["भारत का 'मिसाइल मैन' किसे कहा जाता है?","डॉ. ए. पी. जे. अब्दुल कलाम","महात्मा गांधी","रवींद्रनाथ टैगोर","सुभाष चंद्र बोस"],["डॉ. कलाम भारत के कौन-से राष्ट्रपति थे?","ग्यारहवें (11वें)","पहले","दूसरे","पाँचवें"],["वे बच्चों को किस बात की प्रेरणा देते थे?","बड़े सपने देखने की","हार मानने की","आलस करने की","डरने की"],["डॉ. कलाम एक महान ___ थे।","वैज्ञानिक","राजा","क्रिकेटर","चित्रकार"]]],
+      ["चाँद पृथ्वी का एकमात्र प्राकृतिक उपग्रह है। इसका अपना कोई प्रकाश नहीं होता, बल्कि यह सूर्य के प्रकाश से चमकता है। पूर्णिमा की रात को चाँद पूरा गोल दिखाई देता है।",
+        [["पृथ्वी का प्राकृतिक उपग्रह कौन है?","चाँद (चंद्रमा)","सूर्य","मंगल","बृहस्पति"],["चाँद किसके प्रकाश से चमकता है?","सूर्य के प्रकाश से","अपने प्रकाश से","तारों के प्रकाश से","बिजली से"],["चाँद पूरा गोल किस रात को दिखाई देता है?","पूर्णिमा की रात","अमावस्या की रात","दोपहर में","सुबह में"],["क्या चाँद का अपना प्रकाश होता है?","नहीं","हाँ, बहुत तेज़","केवल सर्दियों में","केवल बारिश में"]]],
+      ["समुद्र का पानी खारा होता है, इसलिए हम इसे सीधे पी नहीं सकते। सूर्य की गर्मी से समुद्र का पानी भाप बनकर ऊपर उठता है और बादल बनाता है। यही बादल मीठे पानी की वर्षा करते हैं।",
+        [["समुद्र का पानी स्वाद में कैसा होता है?","खारा (नमकीन)","मीठा","खट्टा","कड़वा"],["समुद्र का पानी किसकी गर्मी से भाप बनता है?","सूर्य की गर्मी से","चाँद की ठंडक से","बर्फ़ से","हवा से"],["बादल कैसी वर्षा करते हैं?","मीठे पानी की","खारे पानी की","रेत की","तेल की"],["क्या हम समुद्र का पानी सीधे पी सकते हैं?","नहीं, क्योंकि वह खारा है","हाँ, रोज़","केवल गर्मियों में","हाँ, उबालकर भी नहीं"]]],
+      ["रोहन ने अपने जन्मदिन पर एक आम का पौधा लगाया। उसने रोज़ उसे पानी दिया और उसकी देखभाल की। कुछ वर्षों बाद वह पौधा बड़ा पेड़ बन गया और मीठे आम देने लगा।",
+        [["रोहन ने जन्मदिन पर कौन-सा पौधा लगाया?","आम का पौधा","केले का","नीम का","गुलाब का"],["रोहन ने पौधे की देखभाल कैसे की?","रोज़ पानी देकर","उसे तोड़कर","अँधेरे में रखकर","भूलकर"],["कुछ वर्षों बाद पौधा क्या बन गया?","एक बड़ा पेड़","पत्थर","घास","बेल"],["बड़े पेड़ ने क्या दिया?","मीठे आम","खट्टे नींबू","सेब","अंगूर"]]],
+      ["सड़क पार करते समय हमेशा ज़ेबरा क्रॉसिंग का उपयोग करना चाहिए। लाल बत्ती का अर्थ 'रुकना', पीली बत्ती का 'तैयार रहना' और हरी बत्ती का अर्थ 'चलना' होता है।",
+        [["सड़क पार करते समय किसका उपयोग करना चाहिए?","ज़ेबरा क्रॉसिंग का","भागकर बीच सड़क का","आँख बंद करके","फ़ोन देखते हुए"],["लाल बत्ती का क्या अर्थ है?","रुकना","तेज़ भागना","मुड़ना","हॉर्न बजाना"],["हरी बत्ती का क्या अर्थ है?","चलना","रुकना","सोना","खेलना"],["पीली बत्ती क्या संकेत देती है?","तैयार रहना / सावधान","सो जाना","तेज़ दौड़ना","रुककर बैठना"]]],
+      ["कमल भारत का राष्ट्रीय फूल है। यह कीचड़ में खिलता है, फिर भी अत्यंत सुंदर और पवित्र माना जाता है। यह हमें सिखाता है कि कठिन परिस्थितियों में भी हमें अच्छे गुण बनाए रखने चाहिए।",
+        [["कमल कहाँ खिलता है?","कीचड़ में","रेगिस्तान में","बर्फ़ में","पहाड़ की चोटी पर"],["भारत का राष्ट्रीय फूल कौन-सा है?","कमल","गुलाब","गेंदा","चमेली"],["कमल हमें क्या सिखाता है?","कठिन हालात में भी अच्छे गुण बनाए रखना","हार मान लेना","दुखी रहना","गुस्सा करना"],["कमल को कैसा माना जाता है?","सुंदर और पवित्र","कठोर","काँटेदार","सूखा"]]],
+      ["रेलगाड़ी भारत में यात्रा का सबसे लोकप्रिय और सस्ता साधन है। यह लोहे की पटरियों पर चलती है और एक साथ सैकड़ों यात्रियों को दूर-दूर के शहरों तक पहुँचाती है।",
+        [["रेलगाड़ी किस पर चलती है?","लोहे की पटरियों पर","पानी पर","आकाश में","रेत पर"],["भारत में यात्रा का सबसे लोकप्रिय व सस्ता साधन क्या है?","रेलगाड़ी","हेलीकॉप्टर","रॉकेट","पनडुब्बी"],["रेलगाड़ी एक साथ कितने यात्रियों को ले जा सकती है?","सैकड़ों यात्रियों को","केवल एक को","केवल दो को","किसी को नहीं"],["यह साधन किन शहरों को जोड़ता है?","दूर-दूर के शहरों को","केवल एक कमरे को","केवल बगीचे को","केवल छत को"]]]
+    ];
+
+    // --- MARATHI 100+ EXPANSION TABLES (VYAKARAN, UTARA, LEKHAN) ---
+    const MAR_VIRUDDHA_EXTRA = [
+      ["आकाश","पाताळ"],["आदी","अंत"],["आयात","निर्यात"],["उचित","अनुचित"],["उगवणे","मावळणे"],
+      ["उतार","चढ"],["एक","अनेक"],["कच्चे","पक्के"],["खरे","खोटे"],["खोल","उथळ"],
+      ["गुण","दोष"],["चतुर","मूर्ख"],["जन्म","मृत्यू"],["जलद","सावकाश"],["दयाळू","निर्दयी"],
+      ["श्रीमंत","गरीब"],["साक्षर","निरक्षर"],["पाप","पुण्य"],["प्रेम","द्वेष"],["ओले","कोरडे"],
+      ["शांत","अशांत"],["यश","अपयश"],["रक्षक","भक्षक"],["राजा","रंक"],["लेखी","तोंडी"],
+      ["वरदान","शाप"],["स्वच्छ","अस्वच्छ"],["मऊ","कठीण"],["जाड","पातळ"],["लांब","आखूड"]
+    ];
+    const MAR_SAMAN_EXTRA = [
+      ["अमृत","सुधा"],["घोडा","अश्व"],["देव","ईश्वर"],["कापड","वस्त्र"],["काठ","किनारा"],
+      ["किरण","रश्मी"],["कोकिळा","पिक"],["गाय","धेनू"],["जंगल","वन"],["तलाव","सरोवर"],
+      ["दिवा","दीप"],["दूध","दुग्ध"],["संपत्ती","धन"],["होडी","नौका"],["पाखरू","पक्षी"],
+      ["दगड","पाषाण"],["वीज","विद्युत"],["मासा","मीन"],["मोर","मयूर"],["राजा","नृप"],
+      ["साप","सर्प"],["सिंह","वनराज"],["हत्ती","गज"],["आनंद","हर्ष"],["समुद्र","रत्नाकर"],
+      ["ढग","मेघ"],["पाऊस","वर्षा"],["बहीण","भगिनी"],["भाऊ","भ्राता"],["पृथ्वी","वसुंधरा"]
+    ];
+    const MAR_LING_100 = [
+      ["मुलगा","मुलगी"],["आई","वडील"],["राजा","राणी"],["सिंह","सिंहीण"],["मोर","लांडोर"],
+      ["गाय","बैल"],["भाऊ","बहीण"],["आजोबा","आजी"],["काका","काकू"],["मामा","मामी"],
+      ["शिक्षक","शिक्षिका"],["लेखक","लेखिका"],["गायक","गायिका"],["वाघ","वाघीण"],["घोडा","घोडी"],
+      ["कुत्रा","कुत्री"],["कोंबडा","कोंबडी"],["हत्ती","हत्तीण"],["उंदीर","घुशी"],["मांजर","बोका"]
+    ];
+    const MAR_SHABDA_SAMUH = [
+      ["कविता लिहिणारा","कवी"],["चित्र काढणारा","चित्रकार"],["मातीची भांडी बनवणारा","कुंभार"],
+      ["सोन्याचे दागिने बनवणारा","सोनार"],["लाकडाचे काम करणारा","सुतार"],["कपडे शिवणारा","शिंपी"],
+      ["दररोज प्रसिद्ध होणारे","दैनिक"],["आठवड्यातून एकदा होणारे","साप्ताहिक"],["महिन्यातून एकदा होणारे","मासिक"],
+      ["वर्षातून एकदा होणारे","वार्षिक"],["पाण्यात राहणारे प्राणी","जलचर"],["आकाशात उडणारे","नभचर"],
+      ["कधीही न मरणारा","अमर"],["सर्व काही जाणणारा","सर्वज्ञ"],["दुसऱ्यावर उपकार करणारा","परोपकारी"],
+      ["कमी बोलणारा","मितभाषी"],["खूप बोलणारा","वाचाळ"],["देवावर विश्वास ठेवणारा","आस्तिक"],
+      ["सोबत शिकणारा","सहपाठी"],["देशाची सेवा करणारा","देशभक्त"]
+    ];
+    const MAR_SPELLING_100 = [
+      ["आशीर्वाद","आशिर्वाद","अशीर्वाद","आशीरवाद"],["परीक्षा","परिक्षा","पारीक्षा","परीक्शा"],["उज्ज्वल","उज्वल","उज्जवल","ऊज्ज्वल"],
+      ["विद्यालय","विध्यालय","विदयालय","वीद्यालय"],["पर्यावरण","प्रयावरण","पर्यावरन","परयावरण"],["अतिथी","अतीथी","अतिथि","अतीथि"],
+      ["आरोग्य","आरोगय","आरोघ्य","अरोग्य"],["स्वातंत्र्य","स्वतंत्र्य","स्वातंत्र","सवातंत्र्य"],["परिश्रम","परीश्रम","परिशरम","प्रिश्रम"],
+      ["सूर्योदय","सुरयोदय","सूर्योदया","सूयौदय"],["अध्यापक","अध्यपक","अध्यापाक","अधयापक"],["हिमालय","हीमालय","हिमलय","हिमालया"],
+      ["तिरंगा","तीरंगा","तिरगा","तिंरगा"],["नमस्कार","नम्सकार","नमसकार","नामस्कार"],["ग्रंथालय","ग्रंथलय","ग्रन्थालया","ग्रथालय"],
+      ["प्रतीक्षा","प्रतिक्षा","प्रतीक्शा","प्रतीषा"],["विज्ञान","वीज्ञान","विग्यान","विज्ञन"],["संस्कृती","संसकृती","संस्कृति","संस्क्रीती"],
+      ["शिस्त","शीस्त","शिसत","शिस्थ"],["कर्तव्य","कतर्व्य","कर्तवय","करतव्य"],["महात्मा","महातमा","महात्म्मा","माहात्मा"],
+      ["उत्साह","ऊत्साह","उतसाह","उत्साहा"],["आठवडा","आठवाडा","अठवडा","आठवड"],["चिमणी","चीमणी","चिमणि","चिमनी"],
+      ["सणवार","सनवार","सणवारा","सणवर"],["कृपया","क्रपया","कृप्या","क्रीपया"],["समुद्र","समुदर","समूद्र","समुन्द्र"],
+      ["मराठी","मराठि","माराठी","मराटी"],["महाराष्ट्र","महाराश्ट्र","महारष्ट्र","महाराष्ट"],["फुलपाखरू","फुलपाखरु","फूलपाखरू","फुलपाखरो"]
+    ];
+    const MAR_JUMBLE_100 = [
+      "सूर्य पूर्वेला उगवतो.","आपण दररोज वेळेवर शाळेत जातो.","झाडे आपल्याला शुद्ध हवा देतात.","भारत हा आपला महान देश आहे.",
+      "शेतकरी शेतात धान्य पिकवतो.","मोर पावसाळ्यात आनंदाने नाचतो.","पुस्तके ही आपली उत्तम मित्र आहेत.","आपण मोठ्यांचा नेहमी आदर करावा.",
+      "मुले बागेत आनंदाने खेळतात.","मीरा रोज गोड गाणे गाते.","गंगा ही भारताची पवित्र नदी आहे.","कमळ हे भारताचे राष्ट्रीय फूल आहे.",
+      "वाघ हा भारताचा राष्ट्रीय प्राणी आहे.","पाणी जपून वापरणे आपले कर्तव्य आहे.","सकाळची हवा आरोग्यासाठी उत्तम असते.","चांगल्या सवयी आपल्याला यश देतात.",
+      "कष्ट करणारा माणूस नेहमी जिंकतो.","फुलपाखरू रंगीत फुलांवर बसते.","चिमणी झाडावर सुंदर घरटे बांधते.","आजी आपल्याला छान गोष्टी सांगते.",
+      "दिवाळी हा दिव्यांचा मोठा सण आहे.","होळी हा रंगांचा आनंदी सण आहे.","रात्री आकाशात चांदण्या चमकतात.","गाय आपल्याला पौष्टिक दूध देते.",
+      "हत्ती हा जमिनीवरील सर्वात मोठा प्राणी आहे.","कुंभार मातीची सुंदर भांडी बनवतो.","शिक्षक आपल्याला ज्ञानाचा मार्ग दाखवतात.","पोस्टमन घरोघरी पत्रे पोहोचवतो.",
+      "स्वच्छ भारत हे आपले सुंदर स्वप्न आहे.","वेळ हा अत्यंत मौल्यवान असतो.","नेहमी खरे आणि गोड बोलावे.","एकजुटीत खूप मोठी ताकद असते.",
+      "कासव हळूहळू पण सातत्याने चालते.","मुंगी कष्टाने अन्न गोळा करते.","हिमालय भारताच्या उत्तरेला आहे.","तिरंगा हा आपल्या देशाचा अभिमान आहे.",
+      "झाडे लावा आणि झाडे जगवा.","खेळामुळे शरीर निरोगी व तंदुरुस्त राहते.",
+      "आई आपल्याला नेहमी प्रेम आणि संस्कार देते.","पक्षी पहाटे गोड किलबिलाट करतात.",
+      "शेतकरी काळ्या मातीत सोन्यासारखे पीक काढतो.","दररोज सकाळी व्यायाम केल्याने उत्साह वाढतो.",
+      "नद्या आपल्याला पिण्यासाठी गोड पाणी देतात.","शाळेतील ग्रंथालयात खूप छान पुस्तके आहेत."
+    ];
+    const MAR_UTARA_EXTRA = [
+      ["हिमालय ही भारताच्या उत्तरेला असलेली जगातील सर्वात उंच पर्वतरांग आहे. तिची शिखरे वर्षभर बर्फाने झाकलेली असतात. गंगा आणि यमुना या पवित्र नद्या येथूनच उगम पावतात.",
+        [["हिमालय भारताच्या कोणत्या दिशेला आहे?","उत्तर","दक्षिण","पूर्व","पश्चिम"],["हिमालयाची शिखरे वर्षभर कशाने झाकलेली असतात?","बर्फाने","वाळूने","पानांनी","मातीने"],["गंगा व यमुना नद्या कोठून उगम पावतात?","हिमालयातून","वाळवंटातून","समुद्रातून","तलावातून"],["हिमालय ही जगातील कशी पर्वतरांग आहे?","सर्वात उंच","सर्वात लहान","कोरडी","छोटी"]]],
+      ["मधमाश्या फुलांमधील गोड रस शोषून मध तयार करतात. त्या पोळ्यात एकत्र राहतात आणि खूप कष्टाळू असतात. मध आपल्या आरोग्यासाठी अत्यंत उपयुक्त असतो.",
+        [["मधमाश्या काय तयार करतात?","मध","दूध","मीठ","तेल"],["मधमाश्या कोठे राहतात?","पोळ्यात","बिळात","घरट्यात","गुहेत"],["मधमाश्या फुलांमधून काय शोषतात?","गोड रस","पाणी","धूळ","पाने"],["मधमाश्या स्वभावाने कशा असतात?","खूप कष्टाळू","आळशी","भित्रा","एकट्या"]]],
+      ["भारतात विविध सण आनंदाने एकत्र साजरे केले जातात. दिवाळीत लोक घरे स्वच्छ करून मातीचे दिवे लावतात. होळीला सर्वजण रंग खेळून शुभेच्छा देतात.",
+        [["दिवाळीत लोक काय लावतात?","मातीचे दिवे","बर्फ","दगड","पाणी"],["होळीला सर्वजण काय खेळतात?","रंग","माती","धूर","तेल"],["भारतात सण कसे साजरे केले जातात?","आनंदाने एकत्र","रागाने","वेगवेगळे","शांतपणे"],["दिवाळीत लोक काय स्वच्छ करतात?","घरे","समुद्र","आकाश","जंगल"]]],
+      ["पाणी हेच जीवन आहे. पाण्याशिवाय माणसे, प्राणी आणि झाडे जगू शकत नाहीत. आपण पाण्याचा नळ उघडा ठेवू नये आणि पावसाचे पाणी साठवले पाहिजे.",
+        [["पाण्याशिवाय कोण जगू शकत नाही?","माणसे, प्राणी आणि झाडे सर्वच","फक्त मासे","फक्त गाड्या","फक्त दगड"],["आपण काय उघडा ठेवू नये?","पाण्याचा नळ","दप्तर","पुस्तक","खिडकी"],["आपण कोणते पाणी साठवले पाहिजे?","पावसाचे पाणी","धूर","कचरा","वाळू"],["'पाणी' या शब्दाचा समानार्थी शब्द कोणता?","जल","अग्नी","वारा","पर्वत"]]],
+      ["शेतकरी हा आपल्या देशाचा अन्नदाता आहे. तो ऊन, वारा आणि पावसाची पर्वा न करता शेतात कष्ट करतो. त्याच्या मेहनतीमुळे आपल्याला रोज अन्न मिळते.",
+        [["आपल्या देशाचा अन्नदाता कोण आहे?","शेतकरी","पायलट","गायक","चित्रकार"],["शेतकरी कोठे कष्ट करतो?","शेतात","आकाशात","समुद्रात","सिनेमात"],["शेतकऱ्याच्या मेहनतीमुळे आपल्याला काय मिळते?","रोज अन्न","खेळणी","गाड्या","कंप्यूटर"],["शेतकरी कशाची पर्वा करत नाही?","ऊन, वारा आणि पावसाची","पिकाची","बियाणाची","मातीची"]]],
+      ["वेळ हा खूप मौल्यवान आहे. गेलेला वेळ कधीही परत येत नाही. जे विद्यार्थी वेळेचे योग्य नियोजन करतात, ते जीवनात नक्कीच यशस्वी होतात.",
+        [["काय कधीही परत येत नाही?","गेलेला वेळ","पुस्तक","खेळणे","पेन्सिल"],["जीवनात कोण नक्कीच यशस्वी होतात?","वेळेचे योग्य नियोजन करणारे विद्यार्थी","आळशी लोक","उशिरा उठणारे","वेळ वाया घालवणारे"],["वेळ कसा असतो?","खूप मौल्यवान","स्वस्त","निरुपयोगी","अमर्याद"],["या उताऱ्यातून कोणता संदेश मिळतो?","वेळेचा सदुपयोग करावा","आळस करावा","अभ्यास टाळावा","उशिरा काम करावे"]]],
+      ["तिरंगा हा भारताचा राष्ट्रीय ध्वज आहे. त्यात वर केशरी, मध्ये पांढरा आणि खाली हिरवा रंग आहे. पांढऱ्या पट्ट्यात निळ्या रंगाचे अशोक चक्र असून त्याला २४ आरे आहेत.",
+        [["तिरंग्यात सर्वात वर कोणता रंग आहे?","केशरी","हिरवा","पांढरा","निळा"],["अशोक चक्राला किती आरे आहेत?","२४","१२","२०","३०"],["अशोक चक्र कोणत्या रंगाचे आहे?","निळा","लाल","पिवळा","काळा"],["तिरंग्यात सर्वात खाली कोणता रंग आहे?","हिरवा","केशरी","पांढरा","जांभळा"]]],
+      ["गाय हा शांत आणि उपयोगी पाळीव प्राणी आहे. ती हिरवे गवत आणि चारा खाते. गाईचे दूध लहान मुलांसाठी पौष्टिक असते व त्यापासून दही, लोणी आणि तूप बनते.",
+        [["गाय कसा प्राणी आहे?","शांत आणि उपयोगी पाळीव प्राणी","जंगली हिंस्र प्राणी","समुद्री जीव","पक्षी"],["गाय काय खाते?","हिरवे गवत आणि चारा","मांस","दगड","कागद"],["गाईच्या दुधापासून काय बनते?","दही, लोणी आणि तूप","लोखंड","काच","प्लास्टिक"],["गाईचे दूध मुलांसाठी कसे असते?","पौष्टिक","हानिकारक","कडू","वाईट"]]],
+      ["हत्ती हा जमिनीवरील सर्वात विशाल प्राणी आहे. त्याची लांब सोंड खूप मजबूत असते ज्याने तो जड लाकडे उचलतो व पाणी पितो. हत्ती कळपाने राहायला आवडते.",
+        [["जमिनीवरील सर्वात विशाल प्राणी कोणता?","हत्ती","ससा","मांजर","कासव"],["हत्ती पाणी कशाने पितो?","लांब सोंडेने","शेपटीने","कानाने","पायाने"],["हत्ती कसे राहतात?","कळपाने","एकटे","घरट्यात","पाण्याखाली"],["हत्तीची सोंड कशी असते?","लांब आणि मजबूत","छोटी","कमकुवत","काचेची"]]],
+      ["खेळ हा आपल्या जीवनाचा महत्त्वाचा भाग आहे. कबड्डी, खो-खो, हॉकी आणि क्रिकेट हे भारतातील लोकप्रिय खेळ आहेत. खेळामुळे शरीर निरोगी राहते व संघभावना वाढते.",
+        [["खेळामुळे आपले शरीर कसे राहते?","निरोगी व तंदुरुस्त","कमकुवत","आळशी","थकलेले"],["खेळामुळे कोणती भावना वाढते?","संघभावना","राग","भीती","मत्सर"],["यापैकी भारतातील लोकप्रिय खेळ कोणते?","कबड्डी आणि खो-खो","गोंगाट करणे","टीव्ही पाहणे","झोपणे"],["खेळ हा जीवनाचा कसा भाग आहे?","महत्त्वाचा भाग","निरुपयोगी भाग","वाईट भाग","तोटा"]]],
+      ["कागद झाडांपासून बनवला जातो. दरवर्षी लाखो झाडे कागदासाठी तोडली जातात. म्हणून आपण वहीची पाने वाया घालवू नयेत आणि जुन्या कागदाचा पुनर्वापर करावा.",
+        [["कागद मुख्यतः कशापासून बनवला जातो?","झाडांपासून","लोखंडापासून","प्लास्टिकपासून","दगडापासून"],["आपण वहीची पाने काय करू नयेत?","वाया घालवू नयेत","लिहू नयेत","वाचू नयेत","जपून ठेवू नयेत"],["कागद वाचवल्यामुळे कोणाचे रक्षण होते?","झाडांचे आणि जंगलांचे","दगडांचे","वाळूचे","धुराचे"],["जुन्या कागदाचा पुन्हा वापर करणे म्हणजे काय?","पुनर्वापर (पुनर्चक्रण)","जाळणे","फेकून देणे","भिजवणे"]]],
+      ["मोर हा भारताचा राष्ट्रीय पक्षी आहे. त्याचा रंगीत लांब पिसारा खूप सुंदर असतो. आकाशात काळे ढग आले की मोर पिसारा फुलवून नाचतो.",
+        [["भारताचा राष्ट्रीय पक्षी कोणता?","मोर","कावळा","कबूतर","पोपट"],["मोर पिसारा फुलवून केव्हा नाचतो?","आकाशात काळे ढग आल्यावर","बर्फ पडल्यावर","मध्यरात्री","कडक उन्हात"],["मोराचा पिसारा कसा असतो?","रंगीत आणि लांब","फक्त काळा","छोटा पांढरा","दगडासारखा"],["मोराचे सौंदर्य कशात आहे?","त्याच्या रंगीत पिसाऱ्यात","दातात","शिंगात","सोंडेत"]]],
+      ["संतुलित आहार आपल्याला निरोगी आणि उत्साही ठेवतो. त्यात भाकरी, भात, डाळ, पालेभाज्या, फळे आणि दूध असावे. जंक फूड जास्त खाल्ल्यास आरोग्यावर वाईट परिणाम होतो.",
+        [["संतुलित आहार आपल्याला कसे ठेवतो?","निरोगी आणि उत्साही","आजारी","कमकुवत","थकलेले"],["संतुलित आहारात काय असावे?","डाळ, भाकरी, पालेभाज्या, फळे व दूध","फक्त चिप्स","फक्त कोल्ड्रिंक","फक्त गोळ्या"],["जंक फूड जास्त खाल्ल्यास काय होते?","आरोग्यावर वाईट परिणाम होतो","बुद्धी वाढते","उंची वाढते","दात मजबूत होतात"],["'निरोगी' चा विरुद्धार्थी शब्द कोणता?","रोगी (आजारी)","उत्साही","मजबूत","आनंदी"]]],
+      ["डॉ. ए. पी. जे. अब्दुल कलाम यांना भारताचे 'मिसाईल मॅन' म्हणून ओळखले जाते. ते महान शास्त्रज्ञ आणि भारताचे अकरावे राष्ट्रपती होते. ते विद्यार्थ्यांना मोठी स्वप्ने पाहण्याची प्रेरणा देत.",
+        [["भारताचे 'मिसाईल मॅन' कोणाला म्हणतात?","डॉ. ए. पी. जे. अब्दुल कलाम","महात्मा गांधी","टिळक","नेहरू"],["डॉ. कलाम भारताचे कितवे राष्ट्रपती होते?","अकरावे (११वे)","पहिले","दुसरे","पाचवे"],["ते विद्यार्थ्यांना कशाची प्रेरणा देत?","मोठी स्वप्ने पाहण्याची","आळस करण्याची","हार मानण्याची","घाबरण्याची"],["डॉ. कलाम एक महान ___ होते.","शास्त्रज्ञ","राजा","क्रिकेटर","चित्रकार"]]],
+      ["चंद्र हा पृथ्वीचा एकमेव नैसर्गिक उपग्रह आहे. त्याला स्वतःचा प्रकाश नसून तो सूर्याच्या प्रकाशाने चमकतो. पौर्णिमेला चंद्र पूर्ण गोल दिसतो.",
+        [["पृथ्वीचा नैसर्गिक उपग्रह कोणता?","चंद्र","सूर्य","मंगळ","गुरू"],["चंद्र कोणाच्या प्रकाशाने चमकतो?","सूर्याच्या प्रकाशाने","स्वतःच्या प्रकाशाने","ताऱ्यांच्या","विजेच्या"],["चंद्र पूर्ण गोल केव्हा दिसतो?","पौर्णिमेला","अमावस्येला","दुपारी","सकाळी"],["चंद्राला स्वतःचा प्रकाश असतो का?","नाही","होय, खूप जास्त","फक्त हिवाळ्यात","फक्त पावसाळ्यात"]]],
+      ["समुद्राचे पाणी खारट असते, म्हणून ते थेट पिण्यायोग्य नसते. सूर्याच्या उष्णतेने समुद्राच्या पाण्याची वाफ होते व ढग तयार होतात. हे ढग गोड्या पाण्याचा पाऊस पाडतात.",
+        [["समुद्राचे पाणी चवीला कसे असते?","खारट","गोड","आंबट","कडू"],["समुद्राच्या पाण्याची वाफ कशामुळे होते?","सूर्याच्या उष्णतेने","चंद्राच्या थंडाव्याने","बर्फाने","दगडाने"],["ढग कोणत्या पाण्याचा पाऊस पाडतात?","गोड्या पाण्याचा","खारट पाण्याचा","वाळूचा","तेलाचा"],["समुद्राचे पाणी थेट पिण्यायोग्य असते का?","नाही, कारण ते खारट असते","होय, रोज","फक्त उन्हाळ्यात","फक्त रात्री"]]],
+      ["रस्ता ओलांडताना नेहमी झेब्रा क्रॉसिंगचा वापर करावा. लाल दिवा म्हणजे 'थांबा', पिवळा दिवा म्हणजे 'तयार राहा' आणि हिरवा दिवा म्हणजे 'पुढे चला' असा अर्थ होतो.",
+        [["रस्ता ओलांडताना कशाचा वापर करावा?","झेब्रा क्रॉसिंगचा","धावत मधल्या रस्त्याचा","डोळे मिटून","फोन पाहत"],["लाल दिव्याचा अर्थ काय?","थांबा","वेगाने पळा","वळा","हॉर्न वाजवा"],["हिरव्या दिव्याचा अर्थ काय?","पुढे चला","थांबा","झोपा","खेळा"],["पिवळा दिवा काय सांगतो?","तयार राहा / सावध","झोपून जा","वेगाने धावा","बसून राहा"]]],
+      ["कमळ हे भारताचे राष्ट्रीय फूल आहे. ते चिखलात उगवते, तरीही अत्यंत सुंदर आणि पवित्र मानले जाते. कठीण परिस्थितीतही चांगले गुण जपावेत ही शिकवण कमळ देते.",
+        [["कमळ कोठे उगवते?","चिखलात","वाळवंटात","बर्फात","डोंगरावर"],["भारताचे राष्ट्रीय फूल कोणते?","कमळ","गुलाब","झेंडू","मोगरा"],["कमळ आपल्याला काय शिकवते?","कठीण परिस्थितीतही चांगले गुण जपणे","हार मानणे","दुःखी राहणे","राग करणे"],["कमळाला कसे मानले जाते?","सुंदर आणि पवित्र","कठीण","काटेरी","कोरडे"]]],
+      ["रेल्वे ही भारतातील प्रवासाचे अत्यंत लोकप्रिय व स्वस्त साधन आहे. ती लोखंडी रूळांवरून धावते आणि एकाच वेळी शेकडो प्रवाशांना दूरच्या शहरांपर्यंत नेते.",
+        [["रेल्वे कशावरून धावते?","लोखंडी रूळांवरून","पाण्यावरून","आकाशातून","वाळूतून"],["भारतातील प्रवासाचे लोकप्रिय व स्वस्त साधन कोणते?","रेल्वे","हेलिकॉप्टर","रॉकेट","पाणबुडी"],["रेल्वे एका वेळी किती प्रवाशांना नेते?","शेकडो प्रवाशांना","फक्त एका","फक्त दोन","कोणालाही नाही"],["रेल्वे कोणती शहरे जोडते?","दूरची शहरे","फक्त एक खोली","फक्त बाग","फक्त गच्ची"]]],
+      ["छत्रपती शिवाजी महाराजांनी हिंदवी स्वराज्याची स्थापना केली. त्यांचा राज्याभिषेक १६७४ मध्ये रायगड किल्ल्यावर झाला. रयतेचे रक्षण आणि न्यायप्रिय शासन ही त्यांची ओळख होती.",
+        [["छत्रपती शिवाजी महाराजांनी कशाची स्थापना केली?","हिंदवी स्वराज्याची","ब्रिटिश सत्तेची","कंपनीची","शाळेची"],["शिवाजी महाराजांचा राज्याभिषेक कोठे झाला?","रायगड किल्ल्यावर","आग्रा येथे","दिल्लीत","कोलकात्यात"],["शिवाजी महाराजांचा राज्याभिषेक कोणत्या वर्षी झाला?","१६७४","१८५७","१९४७","१५२६"],["शिवाजी महाराजांची मुख्य ओळख काय होती?","रयतेचे रक्षण आणि न्यायप्रिय शासन","फक्त प्रवास","फक्त शिकार","फक्त व्यापार"]]],
+      ["रोहनने आपल्या वाढदिवसाला आंब्याचे रोप लावले. त्याने रोज त्याला पाणी घातले व त्याची काळजी घेतली. काही वर्षांनी त्या रोपाचे मोठे झाड झाले व गोड आंबे लागले.",
+        [["रोहनने वाढदिवसाला कशाचे रोप लावले?","आंब्याचे","केळीचे","कडुलिंबाचे","गुलाबाचे"],["रोहनने रोपाची काळजी कशी घेतली?","रोज पाणी घालून","ते तोडून","अंधारात ठेवून","विसरून"],["काही वर्षांनी रोपाचे काय झाले?","मोठे झाड","दगड","गवत","वेल"],["मोठ्या झाडाला काय लागले?","गोड आंबे","आंबट लिंबू","सफरचंद","द्राक्षे"]]],
+      ["भारतातील नद्या आपल्या जीवनवाहिन्या आहेत. गोदावरी ही महाराष्ट्रातील सर्वात मोठी नदी असून तिला 'दक्षिण गंगा' म्हणतात. नद्यांचे पाणी शेती आणि पिण्यासाठी अत्यंत उपयोगी असते.",
+        [["महाराष्ट्रातील सर्वात मोठी नदी कोणती?","गोदावरी","तापी","कावेरी","नर्मदा"],["गोदावरी नदीला दुसरे कोणत्या नावाने ओळखतात?","दक्षिण गंगा","उत्तर गंगा","समुद्र","सरोवर"],["नद्यांचे पाणी कशासाठी अत्यंत उपयोगी असते?","शेती आणि पिण्यासाठी","फक्त खेळण्यासाठी","धूर करण्यासाठी","कागद जाळण्यासाठी"],["भारतातील नद्यांना काय म्हटले आहे?","जीवनवाहिन्या","वाळवंट","पर्वत","इमारती"]]],
+      ["संगणक हे आजच्या युगातील अद्भुत यंत्र आहे. त्याद्वारे आपण अभ्यास, गणिते, चित्रकला आणि जगभराची माहिती काही सेकंदात मिळवू शकतो. त्याचा वापर मर्यादित व योग्य कामासाठी करावा.",
+        [["संगणक कसे यंत्र आहे?","आजच्या युगातील अद्भुत यंत्र","प्राचीन शस्त्र","केवळ खेळणे","वाहन"],["संगणकाद्वारे आपण काय करू शकतो?","अभ्यास, गणिते व माहिती मिळवणे","फक्त झोपणे","स्वयंपाक","झाड लावणे"],["संगणकाचा वापर कसा करावा?","मर्यादित व योग्य कामासाठी","रात्रभर जागून","अभ्यास सोडून","न थांबता"],["संगणक माहिती किती वेळात देतो?","काही सेकंदात","अनेक वर्षांत","महिन्यांत","कधीच नाही"]]]
+    ];
+
+    function expandEnglishGrammar100(cls, base) {
+      const extra = [];
+      if (cls <= 2) {
+        extra.push.apply(extra, pairsToMCQs(ENG_OPPOSITES_EXTRA.slice(0, 25), function (w) { return `What is the opposite of '${w}'?`; }, function (w, o) { return `${w} ↔ ${o}.`; }, "Opposites have reverse meanings!"));
+        extra.push.apply(extra, pairsToMCQs(ENG_SYNONYMS_100.slice(0, 25), function (w) { return `Which word means the SAME as '${w}'?`; }, function (w, s) { return `${w} = ${s}.`; }, "Same-meaning words are Synonyms!"));
+        extra.push.apply(extra, pairsToMCQs(ENG_PLURALS.slice(12), function (w) { return `Choose the plural of '${w}':`; }, function (w, p) { return `${w} → ${p}.`; }, "Watch special plural forms!"));
+        extra.push.apply(extra, ENG_HOMOPHONES_100.slice(0, 14).map(function (h) {
+          return { q: `Choose the right word: "${h[0]}"`, opts: [h[1], h[2], h[3], h[4]], ans: h[1], steps: [`'${h[1]}' fits the meaning of the sentence.`], tip: "Read the whole sentence carefully!" };
+        }));
+      } else if (cls <= 4) {
+        extra.push.apply(extra, pairsToMCQs(ENG_OPPOSITES_EXTRA, function (w) { return `Choose the Antonym (opposite) of '${w}':`; }, function (w, o) { return `${w} ↔ ${o}.`; }, "Antonym = Opposite meaning!"));
+        extra.push.apply(extra, pairsToMCQs(ENG_SYNONYMS_100, function (w) { return `Choose the Synonym (similar meaning) of '${w}':`; }, function (w, s) { return `${w} = ${s}.`; }, "Synonym = Similar meaning!"));
+        extra.push.apply(extra, pairsToMCQs(ENG_COLLECTIVE_100, function (n) { return `Choose the Collective Noun: A ___ of ${n}`; }, function (n, c) { return `A ${c} of ${n}.`; }, "Group names are Collective Nouns!"));
+        extra.push.apply(extra, ENG_PREPOSITIONS_100.map(function (p) {
+          return { q: `Fill in the Preposition: "${p[0]}"`, opts: [p[1], p[2], p[3], p[4]], ans: p[1], steps: [`Correct preposition here is '${p[1]}'.`], tip: "Check position, time, or fixed pairing!" };
+        }));
+        extra.push.apply(extra, ENG_HOMOPHONES_100.map(function (h) {
+          return { q: `Choose the correct Homophone: "${h[0]}"`, opts: [h[1], h[2], h[3], h[4]], ans: h[1], steps: [`'${h[1]}' matches the context.`], tip: "Homophones sound alike but have different meanings!" };
+        }));
+      } else {
+        extra.push.apply(extra, pairsToMCQs(ENG_SYNONYMS_100, function (w) { return `Choose the closest Synonym of '${w}':`; }, function (w, s) { return `${w} ≈ ${s}.`; }, "Build strong CBSE vocabulary!"));
+        extra.push.apply(extra, pairsToMCQs(ENG_OPPOSITES_EXTRA, function (w) { return `Choose the exact Antonym of '${w}':`; }, function (w, o) { return `${w} ↔ ${o}.`; }, "Antonym = Opposite meaning!"));
+        extra.push.apply(extra, pairsToMCQs(ENG_COLLECTIVE_100, function (n) { return `Identify the Collective Noun: A ___ of ${n}`; }, function (n, c) { return `A ${c} of ${n}.`; }, "Collective nouns name a group as one unit!"));
+        extra.push.apply(extra, pairsToMCQs(ENG_IDIOMS_100, function (i) { return `What does the idiom '${i}' mean?`; }, function (i, m) { return `'${i}' means: ${m}.`; }, "Idioms have figurative, not literal, meanings!"));
+        extra.push.apply(extra, ENG_PREPOSITIONS_100.map(function (p) {
+          return { q: `Choose the correct Preposition: "${p[0]}"`, opts: [p[1], p[2], p[3], p[4]], ans: p[1], steps: [`'${p[1]}' is the grammatically accurate preposition.`], tip: "Watch fixed verb-preposition pairs!" };
+        }));
+        extra.push.apply(extra, ENG_SVA_100.map(function (s) {
+          return { q: `Subject-Verb Agreement: "${s[0]}"`, opts: [s[1], s[2], s[3], s[4]], ans: s[1], steps: [`Match verb '${s[1]}' to the true subject.`], tip: "Identify whether the subject is singular or plural!" };
+        }));
+        extra.push.apply(extra, ENG_COMP_SUP.map(function (c) {
+          return { q: `Choose the Superlative degree of '${c[0]}':`, opts: [c[2], c[1], c[0] + "est", "most " + c[0]].filter(function (v, i, a) { return a.indexOf(v) === i; }).concat(["more " + c[0]]).slice(0, 4), ans: c[2], steps: [`${c[0]} → ${c[1]} → ${c[2]}.`], tip: "Positive → Comparative → Superlative!" };
+        }));
+      }
+      return dedupePool(base.concat(extra));
+    }
+
+    function expandEnglishWriting100(cls, base) {
+      const extra = [];
+      extra.push.apply(extra, pairsToMCQs(ENG_CONTRACTIONS_100, function (k) { return `Write the correct contraction for '${k}':`; }, function (k, v) { return `${k} → ${v}.`; }, "Apostrophe replaces the omitted letters!"));
+      extra.push.apply(extra, ENG_SPELLING_100.map(function (s) {
+        return { q: "Choose the CORRECTLY SPELLED word:", opts: [s[0], s[1], s[2], s[3]], ans: s[0], steps: [`Correct spelling: ${s[0]}.`], tip: "Sound out syllables carefully!" };
+      }));
+      extra.push.apply(extra, ENG_HOMOPHONES_100.map(function (h) {
+        return { q: `Proofreading — pick the right word: "${h[0]}"`, opts: [h[1], h[2], h[3], h[4]], ans: h[1], steps: [`'${h[1]}' is the right spelling for this sentence.`], tip: "Proofread homophones carefully while writing!" };
+      }));
+      extra.push.apply(extra, ENG_PREPOSITIONS_100.map(function (p) {
+        return { q: `Sentence Framing — fill the blank: "${p[0]}"`, opts: [p[1], p[2], p[3], p[4]], ans: p[1], steps: [`Use '${p[1]}' to complete the sentence accurately.`], tip: "Read aloud to check natural flow!" };
+      }));
+      extra.push.apply(extra, ENG_SVA_100.map(function (s) {
+        return { q: `Editing Error Check — fill the correct verb: "${s[0]}"`, opts: [s[1], s[2], s[3], s[4]], ans: s[1], steps: [`Correct verb form: '${s[1]}'.`], tip: "Subject and verb must agree in number!" };
+      }));
+      return dedupePool(base.concat(extra));
+    }
+
+    function expandBookQuiz100(cls, base) {
+      // Combine textbook chapter questions with class-aligned vocab, spellings, homophones, contractions & opposites to reach 100+
+      const extra = [];
+      extra.push.apply(extra, ENG_SPELLING_100.map(function (s) {
+        return { q: `Class ${cls} Spelling Check — pick the correct spelling:`, opts: [s[0], s[1], s[2], s[3]], ans: s[0], steps: [`Standard spelling is '${s[0]}'.`], tip: "Visualise the word before picking!" };
+      }));
+      extra.push.apply(extra, pairsToMCQs(ENG_OPPOSITES_EXTRA.slice(0, 25), function (w) { return `Book Vocabulary — opposite of '${w}':`; }, function (w, o) { return `${w} ↔ ${o}.`; }, "Opposites sharpen comprehension!"));
+      extra.push.apply(extra, pairsToMCQs(ENG_SYNONYMS_100.slice(0, 25), function (w) { return `Book Vocabulary — word closest in meaning to '${w}':`; }, function (w, s) { return `${w} = ${s}.`; }, "Synonyms help you understand stories faster!"));
+      extra.push.apply(extra, pairsToMCQs(ENG_CONTRACTIONS_100.slice(0, 18), function (k) { return `Book Grammar — short form (contraction) of '${k}':`; }, function (k, v) { return `${k} → ${v}.`; }, "Apostrophe replaces missing letters!"));
+      return dedupePool(base.concat(extra));
+    }
+
+    function expandHindi100(cls, subTopic, base) {
+      const extra = [];
+      if (subTopic === "hin_vyakaran") {
+        extra.push.apply(extra, pairsToMCQs(HIN_VILOM_EXTRA, function (w) { return `'${w}' का विलोम शब्द क्या है?`; }, function (w, o) { return `${w} ↔ ${o}।`; }, "विलोम = विपरीत अर्थ।"));
+        extra.push.apply(extra, pairsToMCQs(HIN_PARYAY_EXTRA, function (w) { return `'${w}' का पर्यायवाची शब्द चुनें:`; }, function (w, p) { return `${w} = ${p}।`; }, "पर्यायवाची = समान अर्थ।"));
+        extra.push.apply(extra, pairsToMCQs(HIN_EK_SHABD, function (w) { return `वाक्यांश के लिए एक शब्द: '${w}'`; }, function (w, e) { return `${w} → ${e}।`; }, "अनेक शब्दों के लिए एक सटीक शब्द।"));
+      } else if (subTopic === "hin_gadyansh") {
+        HIN_PASSAGES_EXTRA.forEach(function (item) {
+          item[1].forEach(function (q) {
+            extra.push({ passage: item[0], q: q[0], opts: [q[1], q[2], q[3], q[4]], ans: q[1], steps: ["गद्यांश की पंक्तियों को ध्यान से पढ़कर सटीक उत्तर चुनें।"], tip: "प्रश्न के मुख्य शब्द गद्यांश में खोजें!" });
+          });
+        });
+      } else {
+        // hin_lekhan: jumbles + shuddh vartani + ek shabd
+        HIN_JUMBLE_100.forEach(function (sent, idx) {
+          const clean = sent.replace(/।$/, "");
+          const words = clean.split(" ");
+          const jumbled = words.slice().sort(function (a, b) { return ((a.charCodeAt(0) * 5 + idx) % 17) - ((b.charCodeAt(0) * 5 + idx) % 17); });
+          if (jumbled.join(" ") === clean && jumbled.length > 1) { const t = jumbled[0]; jumbled[0] = jumbled[jumbled.length - 1]; jumbled[jumbled.length - 1] = t; }
+          const w1 = words.slice().reverse().join(" ") + "।";
+          const w2 = words.slice(1).concat([words[0]]).join(" ") + "।";
+          const w3 = (words.length > 2 ? [words[1], words[0]].concat(words.slice(2)) : words.slice().reverse()).join(" ") + "।";
+          extra.push({ q: `सही वाक्यक्रम चुनें: [ ${jumbled.join(" / ")} ]`, opts: [sent, w1, w2, w3], ans: sent, steps: ["हिन्दी वाक्य में कर्ता पहले और क्रिया अंत में आती है।"], tip: "कर्ता + कर्म + क्रिया!" });
+        });
+        HIN_SPELLING_100.forEach(function (s) {
+          extra.push({ q: "शुद्ध वर्तनी (सही शब्द) चुनें:", opts: [s[0], s[1], s[2], s[3]], ans: s[0], steps: [`सही वर्तनी '${s[0]}' है।`], tip: "मात्राओं का ध्यान रखें!" });
+        });
+        extra.push.apply(extra, pairsToMCQs(HIN_EK_SHABD, function (w) { return `लेखन कौशल — एक शब्द में लिखें: '${w}'`; }, function (w, e) { return `${w} → ${e}।`; }, "संक्षिप्त और प्रभावशाली लेखन!"));
+      }
+      return dedupePool(base.concat(extra));
+    }
+
+    function expandMarathi100(cls, subTopic, base) {
+      const extra = [];
+      if (subTopic === "mar_vyakaran") {
+        extra.push.apply(extra, pairsToMCQs(MAR_VIRUDDHA_EXTRA, function (w) { return `'${w}' या शब्दाचा विरुद्धार्थी शब्द कोणता?`; }, function (w, o) { return `${w} ↔ ${o}.`; }, "विरुद्धार्थी = उलट अर्थ."));
+        extra.push.apply(extra, pairsToMCQs(MAR_SAMAN_EXTRA, function (w) { return `'${w}' या शब्दाचा समानार्थी शब्द कोणता?`; }, function (w, s) { return `${w} = ${s}.`; }, "समानार्थी = सारखा अर्थ."));
+        extra.push.apply(extra, pairsToMCQs(MAR_LING_100, function (w) { return `'${w}' चे लिंग बदला:`; }, function (w, l) { return `${w} ↔ ${l}.`; }, "पुल्लिंग ↔ स्त्रीलिंग."));
+        extra.push.apply(extra, pairsToMCQs(MAR_SHABDA_SAMUH, function (w) { return `शब्दसमूहाबद्दल एक शब्द: '${w}'`; }, function (w, e) { return `${w} → ${e}.`; }, "अनेक शब्दांबद्दल एक अचूक शब्द!"));
+      } else if (subTopic === "mar_utara") {
+        MAR_UTARA_EXTRA.forEach(function (item) {
+          item[1].forEach(function (q) {
+            extra.push({ passage: item[0], q: q[0], opts: [q[1], q[2], q[3], q[4]], ans: q[1], steps: ["उताऱ्यातील योग्य ओळ वाचून अचूक उत्तर निवडा."], tip: "प्रश्नातील मुख्य शब्द उताऱ्यात शोधा!" });
+          });
+        });
+      } else {
+        // mar_lekhan: jumbles + shuddhalekhan + shabda samuh
+        MAR_JUMBLE_100.forEach(function (sent, idx) {
+          const clean = sent.replace(/\.$/, "");
+          const words = clean.split(" ");
+          const jumbled = words.slice().sort(function (a, b) { return ((a.charCodeAt(0) * 5 + idx) % 17) - ((b.charCodeAt(0) * 5 + idx) % 17); });
+          if (jumbled.join(" ") === clean && jumbled.length > 1) { const t = jumbled[0]; jumbled[0] = jumbled[jumbled.length - 1]; jumbled[jumbled.length - 1] = t; }
+          const w1 = words.slice().reverse().join(" ") + ".";
+          const w2 = words.slice(1).concat([words[0]]).join(" ") + ".";
+          const w3 = (words.length > 2 ? [words[1], words[0]].concat(words.slice(2)) : words.slice().reverse()).join(" ") + ".";
+          extra.push({ q: `योग्य वाक्यरचना निवडा: [ ${jumbled.join(" / ")} ]`, opts: [sent, w1, w2, w3], ans: sent, steps: ["मराठीत कर्ता सुरुवातीला व क्रियापद शेवटी येते."], tip: "कर्ता + कर्म + क्रियापद!" });
+        });
+        MAR_SPELLING_100.forEach(function (s) {
+          extra.push({ q: "शुद्धलेखनानुसार अचूक शब्द निवडा:", opts: [s[0], s[1], s[2], s[3]], ans: s[0], steps: [`अचूक शुद्धलेखन: '${s[0]}'.`], tip: "ऱ्हस्व-दीर्घ वेलांटी व उकार नीट तपासा!" });
+        });
+        extra.push.apply(extra, pairsToMCQs(MAR_SHABDA_SAMUH, function (w) { return `लेखन कौशल्य — एक शब्द निवडा: '${w}'`; }, function (w, e) { return `${w} → ${e}.`; }, "नेमक्या शब्दांमुळे लेखन सुंदर होते!"));
+      }
+      return dedupePool(base.concat(extra));
+    }
+
+    function getCachedPool(key, builderFn) {
+      if (!POOL_CACHE[key]) POOL_CACHE[key] = builderFn();
+      return POOL_CACHE[key];
+    }
+
     /* Master Dispatcher + Pool Size Helper */
     function getTopicBadgeText(cls, topicId) {
       const dynamicIds = ["place_value","data_handling","addition","subtraction","multiplication","division","tables","fractions","integers","exponents","algebra","shapes","measurements","patterns","puz_grid","puz_code","puz_odd","puz_logic","puz_mix","mega_all"];
       if (dynamicIds.indexOf(topicId) !== -1) return "∞ Dynamic";
       let pool = [];
-      if (topicId === "eng_mridang") pool = buildMridangBookPool();
-      else if (topicId === "eng_santoor") pool = buildSantoorBookPool();
-      else if (topicId === "eng_book") pool = buildNCERTBookPool(cls);
-      else if (topicId === "eng_grammar") pool = buildEnglishGrammarPool(cls);
-      else if (topicId === "eng_writing") pool = buildEnglishWritingPool(cls);
-      else if (topicId === "eng_passage") pool = buildEnglishPassagePool(cls);
-      else if (topicId === "eng_sequence") pool = buildEnglishSequencePool(cls);
+      if (topicId.indexOf("eng_") === 0) pool = getExpandedEnglishPool(cls, topicId);
       else if (topicId === "evs_all") pool = getFullEVSPool(cls);
-      else if (topicId.indexOf("sst_") === 0) pool = buildSSTPool(cls, topicId);
-      else if (topicId.indexOf("hin_") === 0) pool = buildHindiPool(cls, topicId);
-      else if (topicId.indexOf("mar_") === 0) pool = buildMarathiPool(cls, topicId);
+      else if (topicId.indexOf("sst_") === 0) pool = getExpandedSSTPool(cls, topicId);
+      else if (topicId.indexOf("hin_") === 0) pool = getExpandedHindiPool(cls, topicId);
+      else if (topicId.indexOf("mar_") === 0) pool = getExpandedMarathiPool(cls, topicId);
       const deckKey = topicId === "evs_all" ? `c${cls}_evs` : `c${cls}_${topicId}`;
       const fresh = NoRepeatEngine.getFreshCount(deckKey, pool);
       return `${fresh} fresh Qs`;
