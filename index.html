@@ -23,7 +23,7 @@
     h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
     p, ol, ul { margin: 0; padding: 0; }
     ol, ul { list-style: none; }
-    button, input { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; }
+    button, input, select { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; }
     button { background-color: transparent; background-image: none; cursor: pointer; text-transform: none; }
     button:disabled { cursor: default; }
     svg, canvas { display: block; vertical-align: middle; }
@@ -591,6 +591,21 @@
           </div>
         </div>
 
+        <!-- Class-Wise Saved Student Dropdown Picker -->
+        <div class="rounded-2xl bg-indigo-50/60 border border-indigo-100 p-3 flex flex-col sm:flex-row sm:items-end gap-2.5 text-left">
+          <div class="flex-1 min-w-0">
+            <label id="home-dropdown-label" for="home-student-dropdown" class="block text-[11px] font-bold uppercase tracking-wider text-indigo-700 mb-1">
+              📋 Pick Saved Student (Class 1)
+            </label>
+            <select id="home-student-dropdown" class="w-full px-3 py-2 text-xs sm:text-sm font-bold rounded-xl border border-indigo-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              <option value="">+ Add New Student for Class 1</option>
+            </select>
+          </div>
+          <button id="btn-save-student-seat" type="button" class="btn-3d shrink-0 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm">
+            💾 Save to Class 1
+          </button>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
           <div>
             <label for="home-student-name" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Student Name *</label>
@@ -1121,9 +1136,22 @@
       </button>
 
       <div class="space-y-2 text-left pt-2 border-t border-slate-100">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Registered Students</span>
-          <button id="btn-modal-export-csv" type="button" class="text-xs font-bold text-indigo-600 hover:text-indigo-800">📥 Download CSV</button>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Registered Students (Class-Wise)</span>
+          <div class="flex items-center gap-2">
+            <select id="select-roster-class-filter" class="px-2.5 py-1 text-xs font-bold rounded-lg border border-indigo-200 bg-slate-50 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              <option value="all">All Classes</option>
+              <option value="1">Class 1</option>
+              <option value="2">Class 2</option>
+              <option value="3">Class 3</option>
+              <option value="4">Class 4</option>
+              <option value="5">Class 5</option>
+              <option value="6">Class 6</option>
+              <option value="7">Class 7</option>
+              <option value="8">Class 8</option>
+            </select>
+            <button id="btn-modal-export-csv" type="button" class="text-xs font-bold text-indigo-600 hover:text-indigo-800">📥 Download CSV</button>
+          </div>
         </div>
         <div id="registered-students-list" class="max-h-44 overflow-y-auto space-y-1.5 text-xs">
           <div class="text-slate-400 italic">No student seats recorded yet.</div>
@@ -6353,7 +6381,7 @@
 
 
     /* =========================================================================
-       12B. STUDENT DETAILS (NAME & ROLL NO.) & SEAT LICENSE ENGINE
+       12B. CLASS-WISE STUDENT DETAILS (NAME & ROLL NO.) & SEAT LICENSE ENGINE
        ========================================================================= */
     const LICENSE_STORAGE_KEY = "edupop_student_license_v1";
 
@@ -6365,7 +6393,7 @@
     };
 
     const licenseState = {
-      currentStudent: { name: "", roll: "", school: "" },
+      currentStudent: { name: "", roll: "", school: "", studentClass: 1 },
       tier: "trial_5",
       licenseKey: "",
       students: []
@@ -6378,6 +6406,10 @@
       starsEarned: 0
     };
 
+    function normalizeStudentKey(cls, name, roll) {
+      return String(Number(cls) || 1) + "::" + String(name || "").trim().toLowerCase() + "::" + String(roll || "").trim().toLowerCase();
+    }
+
     function loadStudentLicenseState() {
       try {
         const raw = localStorage.getItem(LICENSE_STORAGE_KEY);
@@ -6388,10 +6420,26 @@
               licenseState.currentStudent.name = String(parsed.currentStudent.name || "");
               licenseState.currentStudent.roll = String(parsed.currentStudent.roll || "");
               licenseState.currentStudent.school = String(parsed.currentStudent.school || "");
+              licenseState.currentStudent.studentClass = Math.min(8, Math.max(1, Number(parsed.currentStudent.studentClass) || appState.selectedClass || 1));
             }
             if (parsed.tier && LICENSE_TIERS[parsed.tier]) licenseState.tier = parsed.tier;
             licenseState.licenseKey = String(parsed.licenseKey || "");
-            if (Array.isArray(parsed.students)) licenseState.students = parsed.students;
+            if (Array.isArray(parsed.students)) {
+              licenseState.students = parsed.students.map(function (st) {
+                const sCls = Math.min(8, Math.max(1, Number(st.studentClass || st.lastClass) || 1));
+                return {
+                  key: normalizeStudentKey(sCls, st.name, st.roll),
+                  studentClass: sCls,
+                  name: String(st.name || ""),
+                  roll: String(st.roll || ""),
+                  school: String(st.school || ""),
+                  lastClass: sCls,
+                  lastScore: String(st.lastScore || "-"),
+                  lastAccuracy: String(st.lastAccuracy || "-"),
+                  updatedAt: String(st.updatedAt || "")
+                };
+              });
+            }
           }
         }
       } catch (e) {}
@@ -6403,8 +6451,15 @@
       } catch (e) {}
     }
 
-    function normalizeStudentKey(name, roll) {
-      return String(name || "").trim().toLowerCase() + "::" + String(roll || "").trim().toLowerCase();
+    function getStudentsForClass(cls) {
+      const targetCls = Number(cls) || 1;
+      return licenseState.students
+        .filter(function (st) { return Number(st.studentClass || st.lastClass) === targetCls; })
+        .sort(function (a, b) {
+          const na = Number(a.roll), nb = Number(b.roll);
+          if (!isNaN(na) && !isNaN(nb) && na !== nb) return na - nb;
+          return String(a.name).localeCompare(String(b.name));
+        });
     }
 
     function syncStudentInputsFromState() {
@@ -6416,12 +6471,48 @@
       if (sEl && sEl.value !== licenseState.currentStudent.school) sEl.value = licenseState.currentStudent.school;
     }
 
+    function populateClassStudentDropdown() {
+      const cls = appState.selectedClass;
+      const dd = document.getElementById("home-student-dropdown");
+      const lbl = document.getElementById("home-dropdown-label");
+      const saveBtn = document.getElementById("btn-save-student-seat");
+
+      const classStudents = getStudentsForClass(cls);
+      if (lbl) lbl.textContent = `📋 Pick Saved Student (Class ${cls} — ${classStudents.length} saved)`;
+      if (saveBtn) saveBtn.textContent = `💾 Save to Class ${cls}`;
+      if (!dd) return;
+
+      const activeKey = (licenseState.currentStudent.name.trim() && licenseState.currentStudent.roll.trim())
+        ? normalizeStudentKey(cls, licenseState.currentStudent.name, licenseState.currentStudent.roll)
+        : "";
+
+      dd.innerHTML = "";
+      const addOpt = document.createElement("option");
+      addOpt.value = "";
+      addOpt.textContent = `+ Add New Student for Class ${cls}`;
+      dd.appendChild(addOpt);
+
+      classStudents.forEach(function (st) {
+        const opt = document.createElement("option");
+        opt.value = st.key;
+        const secPart = st.school ? ` • ${st.school}` : "";
+        opt.textContent = `${st.name} (Roll: ${st.roll}${secPart})`;
+        dd.appendChild(opt);
+      });
+
+      const hasMatch = classStudents.some(function (st) { return st.key === activeKey; });
+      dd.value = hasMatch ? activeKey : "";
+    }
+
     function updateStudentAndLicenseUI() {
       syncStudentInputsFromState();
+      populateClassStudentDropdown();
+      const cls = appState.selectedClass;
       const name = licenseState.currentStudent.name.trim();
       const roll = licenseState.currentStudent.roll.trim();
       const tierInfo = LICENSE_TIERS[licenseState.tier] || LICENSE_TIERS.trial_5;
       const usedSeats = licenseState.students.length;
+      const clsCount = getStudentsForClass(cls).length;
 
       const navLbl = document.getElementById("nav-student-label");
       if (navLbl) {
@@ -6438,18 +6529,19 @@
 
       const sumEl = document.getElementById("seat-roster-summary");
       if (sumEl) {
-        sumEl.innerHTML = `Registered Seats: <strong>${usedSeats} / ${tierInfo.maxSeats}</strong> (${tierInfo.label})`;
+        sumEl.innerHTML = `Total Seats: <strong>${usedSeats} / ${tierInfo.maxSeats}</strong> • Class ${cls} Saved: <strong>${clsCount}</strong>`;
       }
 
       const pillEl = document.getElementById("active-student-pill");
       if (pillEl) {
         pillEl.textContent = (name && roll)
-          ? `Active Seat: ${name} • Roll ${roll}`
-          : "Enter Student Name & Roll No. to start";
+          ? `Class ${cls}: ${name} • Roll ${roll}`
+          : `Pick or enter a Class ${cls} student`;
       }
     }
 
-    function ensureStudentSeatBeforeStart() {
+    function saveOrVerifyCurrentStudentSeat(silentSuccess) {
+      const cls = appState.selectedClass;
       const nEl = document.getElementById("home-student-name");
       const rEl = document.getElementById("home-student-roll");
       const sEl = document.getElementById("home-student-school");
@@ -6457,7 +6549,7 @@
       const roll = (rEl ? rEl.value : licenseState.currentStudent.roll).trim();
       const school = (sEl ? sEl.value : licenseState.currentStudent.school).trim();
 
-      licenseState.currentStudent = { name: name, roll: roll, school: school };
+      licenseState.currentStudent = { name: name, roll: roll, school: school, studentClass: cls };
 
       if (!name) {
         showToast("Please enter the Student Name first!");
@@ -6470,7 +6562,7 @@
         return false;
       }
 
-      const key = normalizeStudentKey(name, roll);
+      const key = normalizeStudentKey(cls, name, roll);
       const tierInfo = LICENSE_TIERS[licenseState.tier] || LICENSE_TIERS.trial_5;
       const existingIdx = licenseState.students.findIndex(function (st) { return st.key === key; });
 
@@ -6483,20 +6575,24 @@
       if (existingIdx === -1) {
         licenseState.students.push({
           key: key,
+          studentClass: cls,
           name: name,
           roll: roll,
           school: school,
-          lastClass: appState.selectedClass,
+          lastClass: cls,
           lastScore: "-",
           lastAccuracy: "-",
           updatedAt: new Date().toLocaleString("en-IN")
         });
+        if (!silentSuccess) showToast(`Saved ${name} (Roll ${roll}) to Class ${cls}!`);
       } else {
         licenseState.students[existingIdx].name = name;
         licenseState.students[existingIdx].roll = roll;
         licenseState.students[existingIdx].school = school;
-        licenseState.students[existingIdx].lastClass = appState.selectedClass;
+        licenseState.students[existingIdx].studentClass = cls;
+        licenseState.students[existingIdx].lastClass = cls;
         licenseState.students[existingIdx].updatedAt = new Date().toLocaleString("en-IN");
+        if (!silentSuccess) showToast(`Updated ${name} (Roll ${roll}) in Class ${cls}!`);
       }
 
       saveStudentLicenseState();
@@ -6504,14 +6600,20 @@
       return true;
     }
 
+    function ensureStudentSeatBeforeStart() {
+      return saveOrVerifyCurrentStudentSeat(true);
+    }
+
     function recordStudentRoundResult(scoreText, accText) {
+      const cls = appState.selectedClass;
       const name = licenseState.currentStudent.name.trim();
       const roll = licenseState.currentStudent.roll.trim();
       if (!name || !roll) return;
-      const key = normalizeStudentKey(name, roll);
+      const key = normalizeStudentKey(cls, name, roll);
       const idx = licenseState.students.findIndex(function (st) { return st.key === key; });
       if (idx !== -1) {
-        licenseState.students[idx].lastClass = appState.selectedClass;
+        licenseState.students[idx].studentClass = cls;
+        licenseState.students[idx].lastClass = cls;
         licenseState.students[idx].lastScore = scoreText;
         licenseState.students[idx].lastAccuracy = accText;
         licenseState.students[idx].updatedAt = new Date().toLocaleString("en-IN");
@@ -6529,7 +6631,7 @@
 
       const idEl = document.getElementById("sum-student-identity");
       if (idEl) {
-        idEl.textContent = `👤 ${name} • Roll No.: ${roll}${school ? " • " + school : ""}`;
+        idEl.textContent = `👤 ${name} • Class ${appState.selectedClass} • Roll No.: ${roll}${school ? " • " + school : ""}`;
       }
       const tagEl = document.getElementById("sum-license-tag");
       if (tagEl) {
@@ -6541,26 +6643,42 @@
       SFX.click();
       const sel = document.getElementById("select-license-tier");
       const inp = document.getElementById("input-license-key");
+      const flt = document.getElementById("select-roster-class-filter");
       if (sel) sel.value = licenseState.tier;
       if (inp) inp.value = licenseState.licenseKey;
+      if (flt) flt.value = String(appState.selectedClass);
       renderRegisteredStudentsList();
       document.getElementById("license-modal").classList.remove("hidden");
     }
 
     function renderRegisteredStudentsList() {
       const listEl = document.getElementById("registered-students-list");
+      const flt = document.getElementById("select-roster-class-filter");
+      const filterVal = flt ? flt.value : "all";
       if (!listEl) return;
-      if (!licenseState.students.length) {
-        listEl.innerHTML = `<div class="text-slate-400 italic">No student seats recorded yet. Enter Name &amp; Roll No. on the home screen and start a round.</div>`;
+
+      const filtered = licenseState.students.filter(function (st) {
+        if (filterVal === "all") return true;
+        return Number(st.studentClass || st.lastClass) === Number(filterVal);
+      });
+
+      if (!filtered.length) {
+        const scopeTxt = filterVal === "all" ? "any class" : `Class ${filterVal}`;
+        listEl.innerHTML = `<div class="text-slate-400 italic">No students saved for ${scopeTxt} yet. Enter Name &amp; Roll No. on the home screen and tap Save.</div>`;
         return;
       }
-      listEl.innerHTML = licenseState.students.map(function (st, idx) {
+
+      listEl.innerHTML = filtered.map(function (st, idx) {
+        const sCls = Number(st.studentClass || st.lastClass) || 1;
         return `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
           <div class="min-w-0">
             <div class="font-bold text-slate-800 truncate">${idx + 1}. ${st.name} <span class="text-indigo-600">(Roll: ${st.roll})</span></div>
-            <div class="text-[11px] text-slate-500 truncate">Class ${st.lastClass} • Score: ${st.lastScore} • Acc: ${st.lastAccuracy}${st.school ? " • " + st.school : ""}</div>
+            <div class="text-[11px] text-slate-500 truncate"><strong class="text-emerald-700">Class ${sCls}</strong> • Score: ${st.lastScore} • Acc: ${st.lastAccuracy}${st.school ? " • " + st.school : ""}</div>
           </div>
-          <button type="button" data-remove-seat="${idx}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] shrink-0">Remove</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-pick-seat="${st.key}" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-[11px]">Pick</button>
+            <button type="button" data-remove-key="${st.key}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px]">Remove</button>
+          </div>
         </div>`;
       }).join("");
     }
@@ -6573,12 +6691,19 @@
     function exportLicensedRosterCSV() {
       const tierInfo = LICENSE_TIERS[licenseState.tier] || LICENSE_TIERS.trial_5;
       const rows = [
-        ["Student Name", "Roll Number", "School/Section", "License Tier", "License Key", "Last Class", "Last Score", "Last Accuracy", "Updated At"]
+        ["Class", "Student Name", "Roll Number", "School/Section", "License Tier", "License Key", "Last Score", "Last Accuracy", "Updated At"]
       ];
-      licenseState.students.forEach(function (st) {
+      const sorted = licenseState.students.slice().sort(function (a, b) {
+        const ca = Number(a.studentClass || a.lastClass) || 1;
+        const cb = Number(b.studentClass || b.lastClass) || 1;
+        if (ca !== cb) return ca - cb;
+        return String(a.roll).localeCompare(String(b.roll));
+      });
+      sorted.forEach(function (st) {
+        const sCls = Number(st.studentClass || st.lastClass) || 1;
         rows.push([
-          st.name, st.roll, st.school || "", tierInfo.label, licenseState.licenseKey || "",
-          "Class " + st.lastClass, st.lastScore, st.lastAccuracy, st.updatedAt
+          "Class " + sCls, st.name, st.roll, st.school || "", tierInfo.label, licenseState.licenseKey || "",
+          st.lastScore, st.lastAccuracy, st.updatedAt
         ]);
       });
       const csv = rows.map(function (r) {
@@ -6588,12 +6713,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "edupop_licensed_students.csv";
+      a.download = "edupop_classwise_students.csv";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-      showToast("Exported edupop_licensed_students.csv!");
+      showToast("Exported edupop_classwise_students.csv!");
     }
 
     function copyFormattedStudentResult() {
@@ -6603,10 +6728,10 @@
       const school = licenseState.currentStudent.school.trim();
       const tierInfo = LICENSE_TIERS[licenseState.tier] || LICENSE_TIERS.trial_5;
       const msg = [
+        `Class: Class ${appState.selectedClass}`,
         `Student Name: ${name}`,
         `Roll Number: ${roll}`,
         school ? `School/Section: ${school}` : null,
-        `Class: Class ${appState.selectedClass}`,
         `Score: ${lastCompletedSummary.scoreText} | Accuracy: ${lastCompletedSummary.accText} | Stars: +${lastCompletedSummary.starsEarned}`,
         `License: ${tierInfo.label}`
       ].filter(Boolean).join("\n");
@@ -6636,9 +6761,16 @@
         const btn = e.target.closest("[data-class]");
         if (!btn) return;
         SFX.click();
-        appState.selectedClass = Number(btn.getAttribute("data-class"));
+        const newCls = Number(btn.getAttribute("data-class"));
+        const changed = newCls !== appState.selectedClass;
+        appState.selectedClass = newCls;
         saveState();
+        if (changed && Number(licenseState.currentStudent.studentClass) !== newCls) {
+          licenseState.currentStudent = { name: "", roll: "", school: "", studentClass: newCls };
+          saveStudentLicenseState();
+        }
         updateClassUI();
+        updateStudentAndLicenseUI();
       });
 
       document.getElementById("btn-reset-seen").addEventListener("click", function () {
@@ -6756,6 +6888,7 @@
         licenseState.currentStudent.name = document.getElementById("home-student-name").value;
         licenseState.currentStudent.roll = document.getElementById("home-student-roll").value;
         licenseState.currentStudent.school = document.getElementById("home-student-school").value;
+        licenseState.currentStudent.studentClass = appState.selectedClass;
         saveStudentLicenseState();
         updateStudentAndLicenseUI();
       }
@@ -6763,11 +6896,42 @@
       document.getElementById("home-student-roll").addEventListener("input", handleStudentFieldInput);
       document.getElementById("home-student-school").addEventListener("input", handleStudentFieldInput);
 
+      document.getElementById("home-student-dropdown").addEventListener("change", function (e) {
+        SFX.click();
+        const pickedKey = e.target.value;
+        if (!pickedKey) {
+          licenseState.currentStudent = { name: "", roll: "", school: "", studentClass: appState.selectedClass };
+          saveStudentLicenseState();
+          updateStudentAndLicenseUI();
+          const nEl = document.getElementById("home-student-name");
+          if (nEl) nEl.focus();
+          return;
+        }
+        const found = licenseState.students.find(function (st) { return st.key === pickedKey; });
+        if (found) {
+          licenseState.currentStudent = {
+            name: found.name,
+            roll: found.roll,
+            school: found.school || "",
+            studentClass: Number(found.studentClass || found.lastClass) || appState.selectedClass
+          };
+          saveStudentLicenseState();
+          updateStudentAndLicenseUI();
+          showToast(`Selected ${found.name} (Roll ${found.roll})`);
+        }
+      });
+
+      document.getElementById("btn-save-student-seat").addEventListener("click", function () {
+        SFX.click();
+        saveOrVerifyCurrentStudentSeat(false);
+      });
+
       document.getElementById("btn-student-profile-nav").addEventListener("click", openLicenseModal);
       document.getElementById("btn-open-license-modal").addEventListener("click", openLicenseModal);
       document.getElementById("btn-close-license-x").addEventListener("click", function () {
         document.getElementById("license-modal").classList.add("hidden");
       });
+      document.getElementById("select-roster-class-filter").addEventListener("change", renderRegisteredStudentsList);
       document.getElementById("btn-save-license").addEventListener("click", function () {
         SFX.click();
         const selVal = document.getElementById("select-license-tier").value;
@@ -6780,10 +6944,29 @@
         showToast(`Saved ${LICENSE_TIERS[licenseState.tier].label}!`);
       });
       document.getElementById("registered-students-list").addEventListener("click", function (e) {
-        const rmBtn = e.target.closest("[data-remove-seat]");
+        const pickBtn = e.target.closest("[data-pick-seat]");
+        if (pickBtn) {
+          SFX.click();
+          const key = pickBtn.getAttribute("data-pick-seat");
+          const found = licenseState.students.find(function (st) { return st.key === key; });
+          if (found) {
+            const sCls = Number(found.studentClass || found.lastClass) || 1;
+            appState.selectedClass = sCls;
+            saveState();
+            licenseState.currentStudent = { name: found.name, roll: found.roll, school: found.school || "", studentClass: sCls };
+            saveStudentLicenseState();
+            updateClassUI();
+            updateStudentAndLicenseUI();
+            document.getElementById("license-modal").classList.add("hidden");
+            showToast(`Switched to Class ${sCls} — ${found.name} (Roll ${found.roll})`);
+          }
+          return;
+        }
+        const rmBtn = e.target.closest("[data-remove-key]");
         if (!rmBtn) return;
-        const idx = Number(rmBtn.getAttribute("data-remove-seat"));
-        if (idx >= 0 && idx < licenseState.students.length) {
+        const rmKey = rmBtn.getAttribute("data-remove-key");
+        const idx = licenseState.students.findIndex(function (st) { return st.key === rmKey; });
+        if (idx !== -1) {
           licenseState.students.splice(idx, 1);
           saveStudentLicenseState();
           updateStudentAndLicenseUI();
